@@ -1,37 +1,19 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>진현이엔지 · 맞춤 입찰</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172942;font:14px/1.55 "Malgun Gothic",sans-serif;letter-spacing:-.35px}main,header{width:min(1100px,93%);margin:auto}header,.bar,.tools,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:76px}b{font-size:17px}a{color:#12635f;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit;border:1px solid #dae0e9;background:white;border-radius:9px;padding:10px 14px;cursor:pointer}button:hover{background:#edf4f6}input{cursor:text;width:260px}i{font-style:normal;display:inline-block;background:#057d73;color:white;padding:4px 9px;border-radius:8px;margin-right:8px}section{background:#112e4b;color:white;padding:28px 34px;border-radius:18px;position:relative;overflow:hidden}svg{position:absolute;right:0;bottom:0;width:46%;opacity:.62}section div{position:relative}h1{margin:6px 0;font-size:28px}section span{color:#83e4ce;font-weight:bold}p{margin:6px 0;color:#c9d8e6}.tools{margin:26px 0 14px;flex-wrap:wrap}nav{gap:4px}nav button{border:0;background:none;font-weight:bold}nav .active,nav .active:hover{background:#173550;color:white}.line{gap:8px}.row{display:grid;grid-template-columns:46px 1fr 180px 146px 54px;align-items:center;gap:10px;padding:19px 20px;background:white;border:1px solid #e1e6ee;border-radius:13px;margin-bottom:10px}.row:hover{border-color:#a5c8ca}.star{font-size:24px;line-height:1;color:#8697ab;border:none;padding:8px}.on{color:#d88b00}small,footer{color:#617288;font-size:13px}strong{display:block;font-size:16px;margin:4px 0}em{font-style:normal;font-weight:bold;color:#006f65;background:#e2f6f1;padding:4px 7px;border-radius:5px;margin-right:8px;font-size:12px}.fire{color:#ad501d;background:#fff0e6}.due{color:#14655f;font-weight:bold}.more{padding:7px 10px;font-size:13px}.detail{grid-column:2/-1;border-top:1px solid #e6ebef;padding:14px 0 0;line-height:2}.detail a{margin-right:20px;font-weight:bold}footer{margin:18px 0 32px}.bar{margin:0 2px 10px}#empty{text-align:center;padding:50px}
 @media(max-width:780px){.row{grid-template-columns:1fr 1fr auto;padding:15px;gap:6px}.star{grid-column:3;grid-row:1}.name{grid-column:1/3;grid-row:1}.detail{grid-column:1/-1}strong{font-size:14px}svg{opacity:.15;width:90%}section{padding:20px}nav button{padding:9px}input{min-width:0;width:100%}.line{width:100%}header{height:62px}small,footer{font-size:12px}h1{font-size:24px}.tools{margin-top:14px}select{max-width:125px}}
+.profile{background:white;padding:16px;margin-top:16px;border-radius:12px}.profile form{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.profile label{display:grid;gap:5px}.profile p{color:#617288;width:100%}.review{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.review textarea{font:inherit;min-height:70px;flex:1;min-width:180px;padding:8px;border:1px solid #dae0e9;border-radius:8px}.checks{padding-left:20px}.checks li{margin:3px 0}.badge{color:#8a5310;background:#fff3db;padding:3px 8px;border-radius:5px}#feedback{color:#12635f;margin:10px 0}.detail p{color:#31455f}summary{cursor:pointer}
 </style>
-<header><b><i>JH</i> (주)진현이엔지</b><div class="line" style="width:auto"><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">나라장터 ↗</a><form action="/logout" method="post"><button>로그아웃</button></form></div></header>
+<header><b><i>JH</i> (주)진현이엔지</b><div class="line" style="width:auto"><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">나라장터 ↗</a><form action="/logout" method="post"><button>잠그기</button></form></div></header>
 <main><section>
 <svg viewBox="0 0 500 190" fill="none" stroke="#61b4bc" aria-hidden="true"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" opacity=".24"/></pattern><pattern id="win" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M3 3h8v6H3z"/></pattern></defs><path fill="url(#grid)" d="M0 0h500v190H0z"/><path d="M28 190v-65h80v65m-63-65V99h38v26m-24-26V64h54v25M308 190V48h111v142m-85-142V34h57v14M420 94h80M0 175h500"/><path fill="url(#win)" d="M321 63h84v111h-84z"/><path fill="#112e4b" d="M97 190V89h203v101M115 89V72h51v17m11 0V72h53v17"/><g stroke-width="2"><circle cx="148" cy="138" r="34"/><circle cx="247" cy="138" r="34"/><path id="fan" d="M148 138q-37-28-4-29l4 29q28-37 29-4l-29 4q37 28 4 29l-4-29q-28 37-29 4z"/><use href="#fan" x="99"/></g></svg>
-<div><span>서울 강서구 · 119-81-35103</span><h1>맞춤 입찰공고</h1><p>서울 소재 기계설비·소방 공사를 선별했습니다.</p><p>2026. 12. 17. 수집본 · 실시간 갱신 없음</p></div></section>
+<div><span>서울 강서구 · 119-81-35103</span><h1>맞춤 입찰공고</h1><p>기계설비·소방 공고를 검토하고 판단 근거를 기록하세요.</p><p id="source">공고를 불러오는 중…</p></div></section>
+<details class="profile"><summary>회사 조건 설정 · 이 브라우저에 저장</summary>
+<form id="profile"><label>소재지 <input name="region" placeholder="예: 서울특별시" maxlength="80"></label><label>보유 면허·주력분야 <input name="licenses" placeholder="쉼표로 구분" maxlength="500"></label><label>증빙 확인일 <input type="date" name="verifiedAt"></label><p>증빙을 확인한 값만 입력하세요. 조건 일치는 참가 가능 확정을 뜻하지 않습니다.</p><button>회사 조건 저장</button></form></details>
+<div id="feedback" role="status" aria-live="polite"></div>
 <div class="tools"><nav id="tabs"></nav><div class="line"><input type="search" id="query" placeholder="공고명, 기관, 공고번호 검색" aria-label="공고 검색"><select id="sort" aria-label="정렬"><option>마감순</option><option>기초금액 높은순</option><option>기초금액 낮은순</option></select></div></div>
-<div class="bar"><b id="count" aria-live="polite"></b><small>투찰 마감 기준 · 한국시간</small></div><div id="list"></div>
+<label>검토 상태 <select id="reviewFilter"><option value="">전체</option><option>미검토</option><option>검토</option><option>보류</option><option>제외</option></select></label><div class="bar"><b id="count" aria-live="polite"></b><small>투찰 마감 기준 · 한국시간</small></div><div id="list"></div>
 <footer>공개된 <a href="https://seoul.bid/companies/1198135103">업체 투찰 이력 ↗</a>을 참고한 검토 후보입니다. 현재 보유 면허와 참가 자격은 확인되지 않았습니다.<br>상세에서 공고 출처를 열고, 투찰 전 나라장터에서 정정·취소 여부와 자격등록 기한을 확인하세요. 관심 공고는 이 브라우저에 저장됩니다.</footer></main>
-<script>
-const data=[
-['01908308','동일회관 급식실 환기시설 개선공사(기계)','동일여자고등학교',438985880,22,11,'기계설비공사 주력분야 등록 여부와 공사기간 55일을 확인하세요.','https://www.bidpro.co.kr/n0_ipchal/konggo/sisul/konggo_view.asp?num=3873081'],
-['01907665','서울세종고등학교 급식실 환기시설개선 기계공사','서울세종고등학교',343170000,22,11,'긴급 · 장기계속 계약. 참가자격 등록 마감 12/21 18:00, 공동수급 불허.','https://ipchal.kr/notice/G-R26BK01907665'],
-['01901333','광신고등학교 급식실 환기개선 기계설비공사','광신고등학교',285810000,23,10,'참가자격 등록 마감 12/22 18:00. 공고문에서 지역 제한과 적격심사 기준을 확인하세요.','https://g2b.dima.tools/list/R26BK01901333'],
-['01907482','본관동 및 신관동 화재위험시설개선 소방공사','영락중학교',374725000,23,10,'전문소방시설공사업 등록 여부를 확인하세요. 현장은 서울 은평구입니다.','https://bidpro.co.kr/n0_ipchal/konggo/sisul/konggo_view.asp?num=3872655']
-].map(([id,title,org,price,d,h,note,url])=>({id:'R26BK'+id+'-000',title,org,price,d,h,note,url,type:id==='01907482'?'소방':'기계설비',end:Date.UTC(2026,11,d,h-9)}))
-const $=id=>document.getElementById(id), tabs=['전체','기계설비','소방','관심'],saved=new Set(),opened=new Set()
-let tab=0
-window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-try{for(const id of JSON.parse(localStorage.jhBids||'[]'))saved.add(id)}catch{}
-function render(){
-$('tabs').innerHTML=tabs.map((t,i)=>`<button aria-pressed="${tab===i}" class="${tab===i?'active':''}" onclick="tab=${i};render()">${t} ${i===3?saved.size:''}</button>`).join('')
-const q=$('query').value.trim().toLowerCase(),s=$('sort').selectedIndex
-const rows=data.filter(x=>(!tab||(tab===3?saved.has(x.id):x.type===tabs[tab]))&&[x.id,x.title,x.org,x.type].join(' ').toLowerCase().includes(q)).sort((a,b)=>s?(a.price-b.price)*(s===1?-1:1):a.end-b.end)
-$('count').textContent='검토 후보 '+rows.length+'건'
-$('list').innerHTML=rows.map(x=>{
-const fav=saved.has(x.id),open=opened.has(x.id),left=Math.floor(Date.UTC(2026,11,x.d)/86400000)-Math.floor((Date.now()+32400000)/86400000)
-return `<article class="row"><button class="star ${fav?'on':''}" aria-label="${x.org} 관심 공고" aria-pressed="${fav}" onclick="toggle('${x.id}',saved)">${fav?'★':'☆'}</button><div class="name"><em class="${x.type==='소방'?'fire':''}">${x.type}</em><small>${x.org}</small><strong>${x.title}</strong><small>${x.id}</small></div><div><small>기초금액</small><strong>${x.price.toLocaleString('ko-KR')}원</strong></div><div><small class="due">${Date.now()>=x.end?'마감':left?'D-'+left:'오늘 마감'}</small><strong>12/${x.d} ${x.h}:00</strong></div><button class="more" aria-expanded="${open}" onclick="toggle('${x.id}',opened)">${open?'닫기':'상세'}</button>${open?`<div class="detail">${x.note}<br><a href="${x.url}" target="_blank" rel="noopener">공고 출처 ↗</a><a href="https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=${x.id.split('-')[0]}&bidPbancOrd=000" target="_blank" rel="noopener">나라장터 원문 ↗</a></div>`:''}</article>`}).join('')||'<div id="empty">조건에 맞는 공고가 없습니다.</div>'
-}
-function toggle(id,set){set.has(id)?set.delete(id):set.add(id);if(set===saved)try{localStorage.jhBids=JSON.stringify([...saved])}catch{alert('브라우저 저장이 제한되어 현재 페이지에서만 유지됩니다.')}render()}
-$('query').oninput=$('sort').onchange=render;render();setInterval(render,60000)
-</script></html>
+<script src="/app.js" defer></script></html>

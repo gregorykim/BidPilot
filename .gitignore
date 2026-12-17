@@ -3,3 +3,6 @@
 .env.*
 !.env.example
 node_modules/
+
+data/collected.json
+data/*.tmp

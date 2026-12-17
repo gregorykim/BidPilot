@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BidPilot · 개인 로그인</title>
+<title>BidPilot · 비밀번호 확인</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#eff4f7;color:#142e47;font:15px/1.6 "Malgun Gothic",sans-serif;letter-spacing:-.4px;display:grid;place-items:center;min-height:100svh;padding:22px}
@@ -39,15 +39,13 @@ small{display:block;text-align:center;margin:0}
 <path d="M-5 185Q94 158 167 101T365 23" stroke-dasharray="5 6"/><circle cx="365" cy="23" r="6" fill="#85efce"/><circle cx="365" cy="23" r="14"/>
 </svg></aside>
 <section>
-<h1>로그인</h1><p>개인 입찰 현황을 확인하세요.</p>
+<h1>비밀번호 입력</h1><p>입찰 현황을 열려면 비밀번호를 입력하세요.</p>
 <form method="post" action="/login">
-<label for="user">아이디</label>
-<input id="user" name="user" autocomplete="username" maxlength="64" required>
 <label for="pw">비밀번호</label>
-<div><input id="pw" name="pw" type="password" autocomplete="current-password" maxlength="256" required>
+<div><input id="pw" name="pw" type="password" autocomplete="current-password" required>
 <button type="button" aria-controls="pw" aria-label="비밀번호 표시 전환">보기</button></div>
 <p id="msg" role="alert"></p>
-<button type="submit" disabled>로그인</button>
+<button type="submit" disabled>입장하기</button>
 </form>
 <small>개인 전용 · 이 PC에서만 접속 가능</small>
 </section></main>
@@ -64,16 +62,15 @@ if(location.protocol==='file:'){
 }else{
   fetch('/status').then(r=>r.json()).then(({setup,error})=>{
     if(setup){
-      document.querySelector('h1').textContent='개인 계정 만들기'
-      document.querySelector('section p').textContent='처음 한 번만 아이디와 비밀번호를 설정하세요.'
-      submit.textContent='계정 만들고 시작하기'
+      document.querySelector('h1').textContent='비밀번호 설정'
+      document.querySelector('section p').textContent='처음 한 번만 비밀번호를 설정하세요.'
+      submit.textContent='비밀번호 설정하고 시작하기'
       pw.autocomplete='new-password'
-      pw.minLength=12
-      pw.placeholder='12자 이상'
+      pw.placeholder='비밀번호'
       document.querySelector('form').action='/setup'
     }
     submit.disabled=false
   }).catch(()=>message.textContent='BidPilot.cmd로 서버를 실행하세요.')
-  message.textContent=({invalid:'아이디와 비밀번호를 확인하세요.',limit:'시도가 많습니다. 1분 뒤 다시 시도하세요.',setup:'아이디와 12자 이상 비밀번호를 입력하세요.'})[location.search.slice(1)]||''
+  message.textContent=({invalid:'비밀번호를 확인하세요.',limit:'시도가 많습니다. 1분 뒤 다시 시도하세요.',setup:'비밀번호를 입력하세요.'})[location.search.slice(1)]||''
 }
 </script></html>

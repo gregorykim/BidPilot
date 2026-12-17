@@ -1,0 +1,66 @@
+{
+  "source": "sample",
+  "collectedAt": "2026-12-17T00:00:00+09:00",
+  "notices": [
+    {
+      "id": "R26BK01908308-000",
+      "number": "R26BK01908308",
+      "order": "000",
+      "title": "동일회관 급식실 환기시설 개선공사(기계)",
+      "org": "동일여자고등학교",
+      "price": 438985880,
+      "deadline": "2026-12-22T11:00:00+09:00",
+      "type": "기계설비",
+      "note": "기계설비공사 주력분야 등록 여부와 공사기간 55일을 확인하세요.",
+      "url": "https://www.bidpro.co.kr/n0_ipchal/konggo/sisul/konggo_view.asp?num=3873081",
+      "region": null,
+      "license": null,
+      "registrationDeadline": null
+    },
+    {
+      "id": "R26BK01907665-000",
+      "number": "R26BK01907665",
+      "order": "000",
+      "title": "서울세종고등학교 급식실 환기시설개선 기계공사",
+      "org": "서울세종고등학교",
+      "price": 343170000,
+      "deadline": "2026-12-22T11:00:00+09:00",
+      "type": "기계설비",
+      "note": "긴급 · 장기계속 계약. 참가자격 등록 마감 12/21 18:00, 공동수급 불허.",
+      "url": "https://ipchal.kr/notice/G-R26BK01907665",
+      "region": null,
+      "license": null,
+      "registrationDeadline": null
+    },
+    {
+      "id": "R26BK01901333-000",
+      "number": "R26BK01901333",
+      "order": "000",
+      "title": "광신고등학교 급식실 환기개선 기계설비공사",
+      "org": "광신고등학교",
+      "price": 285810000,
+      "deadline": "2026-12-23T10:00:00+09:00",
+      "type": "기계설비",
+      "note": "참가자격 등록 마감 12/22 18:00. 공고문에서 지역 제한과 적격심사 기준을 확인하세요.",
+      "url": "https://g2b.dima.tools/list/R26BK01901333",
+      "region": null,
+      "license": null,
+      "registrationDeadline": null
+    },
+    {
+      "id": "R26BK01907482-000",
+      "number": "R26BK01907482",
+      "order": "000",
+      "title": "본관동 및 신관동 화재위험시설개선 소방공사",
+      "org": "영락중학교",
+      "price": 374725000,
+      "deadline": "2026-12-23T10:00:00+09:00",
+      "type": "소방",
+      "note": "전문소방시설공사업 등록 여부를 확인하세요. 현장은 서울 은평구입니다.",
+      "url": "https://bidpro.co.kr/n0_ipchal/konggo/sisul/konggo_view.asp?num=3872655",
+      "region": null,
+      "license": null,
+      "registrationDeadline": null
+    }
+  ]
+}

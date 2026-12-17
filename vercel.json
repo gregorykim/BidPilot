@@ -1,11 +1,35 @@
 {
   "framework": null,
   "outputDirectory": "public",
-  "functions": {"api/portal.js":{"includeFiles":"{index,dashboard}.html"}},
+  "functions": {
+    "api/portal.js": {
+      "includeFiles": "{index.html,dashboard.html,app.js,data/*.json,lib/*.cjs}"
+    }
+  },
   "rewrites": [
-    {"source":"/","destination":"/api/portal"},
-    {"source":"/status","destination":"/api/portal?op=status"},
-    {"source":"/login","destination":"/api/portal?op=login"},
-    {"source":"/logout","destination":"/api/portal?op=logout"}
+    {
+      "source": "/",
+      "destination": "/api/portal"
+    },
+    {
+      "source": "/status",
+      "destination": "/api/portal?op=status"
+    },
+    {
+      "source": "/login",
+      "destination": "/api/portal?op=login"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api/portal?op=logout"
+    },
+    {
+      "source": "/app.js",
+      "destination": "/api/portal?op=app"
+    },
+    {
+      "source": "/notices",
+      "destination": "/api/portal?op=notices"
+    }
   ]
 }
