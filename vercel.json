@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {"api/portal.js":{"includeFiles":"{index,dashboard}.html"}},
+  "rewrites": [
+    {"source":"/","destination":"/api/portal"},
+    {"source":"/status","destination":"/api/portal?op=status"},
+    {"source":"/login","destination":"/api/portal?op=login"},
+    {"source":"/logout","destination":"/api/portal?op=logout"}
+  ]
+}
