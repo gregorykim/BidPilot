@@ -1,0 +1,184 @@
+{
+  "version": "materials-2026-12-21.1",
+  "checkedAt": "2026-12-21",
+  "sources": {
+    "yongsan2026": {
+      "title": "용산역 리모델링 공개 설계내역 · 재료비",
+      "publisher": "나라장터 공개 첨부 · R26BK01567284-000",
+      "year": 2026,
+      "yearBasis": "공고 공개연도(R26 기준). 원 견적 작성일·가격 기준연월 미기재",
+      "priceYear": null,
+      "checkedAt": "2026-12-21",
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-31",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01567284&bidPbancOrd=000&fileSeq=4&fileType=&prcmBsneSeCd=07",
+      "sha256": "5152eee887f18ea356b5f00640cfc95378b8943bdc06fbc4ea1437316c09f1bd",
+      "kind": "다른 공사의 설계 참고가격",
+      "taxBasis": "excluded",
+      "taxEvidence": "PDF 32쪽 재료비 열, 1쪽 원가계산서에서 부가가치세 별도 계상"
+    },
+    "hwasun2026": {
+      "title": "화순군 GHP 교체공사 단가대비표 · 적용단가",
+      "publisher": "나라장터 공개 첨부 · R26BK01832275-001",
+      "year": 2026,
+      "yearBasis": "공고 공개연도(R26 기준). 인용 유통물가의 발행연월 미기재",
+      "priceYear": null,
+      "checkedAt": "2026-12-21",
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-31",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01832275&bidPbancOrd=001&fileType=&fileSeq=4&prcmBsneSeCd=07",
+      "sha256": "b42ad911a2799e6f110c81a8ad9b2b8eb910ef2ee9e87e01b1435ae035ca7630",
+      "kind": "다른 공사의 설계 참고가격",
+      "taxBasis": "unknown",
+      "taxEvidence": "원문은 재료 적용단가이나 VAT 포함/별도 문구와 인용 간행물 발행월이 미기재. 세금 기준 미확인 참고금액으로 별도 표시."
+    },
+    "koaf2026": {
+      "title": "코아프 VCTF 1.5SQ 2C 100M 공개 판매가",
+      "publisher": "코아프 · 상품 5332",
+      "year": 2026,
+      "yearBasis": "2026-12-21 실제 상품 화면 확인연도. 고정 연간 단가표 아님",
+      "priceYear": 2026,
+      "checkedAt": "2026-12-21",
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-31",
+      "url": "https://koaf147.com/product/detail.html?product_no=5332",
+      "kind": "공개 소매 참고가격",
+      "taxBasis": "excluded",
+      "taxEvidence": "PC 상품 상세 판매가 98,000원 (부가세별도). 검색 색인 87,000/100,800과 달라 실제 화면 우선",
+      "observation": {
+        "method": "실제 브라우저 PC·모바일 상품 화면 대조",
+        "product": "전선 VCTF 1.5SQ 2C 100M",
+        "price": 98000,
+        "unit": "100m/롤",
+        "vat": "부가세별도",
+        "shipping": "1개 주문시 10,000원",
+        "availability": "구매 버튼 표시. 재고·대량공급 보장 아님"
+      }
+    }
+  },
+  "rates": [
+    {
+      "id": "awr-we13n",
+      "match": {
+        "names": [
+          "유선리모컨"
+        ],
+        "specs": [
+          "AWR-WE13N"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 53000,
+      "packLabel": "개",
+      "sourceId": "yongsan2026",
+      "location": "PDF 32쪽 · 유선리모컨 행 · 재료비 단가",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "설치·시운전",
+        "배송·양중",
+        "부가세"
+      ],
+      "note": "정확한 모델 일치. 다른 공사의 공개 설계 재료가격을 초안 참고값으로 연결하며 현재 공급 견적·재고를 보장하지 않습니다."
+    },
+    {
+      "id": "axj-ya2512m",
+      "match": {
+        "names": [
+          "Y형 분기관"
+        ],
+        "specs": [
+          "AXJ-YA2512M"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 59400,
+      "packLabel": "개",
+      "sourceId": "hwasun2026",
+      "location": "단가대비표!C57,D57,I57,O57",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "설치·시운전",
+        "배송·양중"
+      ],
+      "note": "정확한 모델 일치. 다른 공사의 공개 설계 재료가격을 초안 참고값으로 연결하며 현재 공급 견적·재고를 보장하지 않습니다. VAT 포함/별도는 원문에서 확인되지 않아 미확인으로 표시하며 일괄 부가세를 가산하지 않습니다."
+    },
+    {
+      "id": "axj-ya2812m",
+      "match": {
+        "names": [
+          "Y형 분기관"
+        ],
+        "specs": [
+          "AXJ-YA2812M"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 94600,
+      "packLabel": "개",
+      "sourceId": "hwasun2026",
+      "location": "단가대비표!C58,D58,I58,O58",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "설치·시운전",
+        "배송·양중"
+      ],
+      "note": "정확한 모델 일치. 다른 공사의 공개 설계 재료가격을 초안 참고값으로 연결하며 현재 공급 견적·재고를 보장하지 않습니다. VAT 포함/별도는 원문에서 확인되지 않아 미확인으로 표시하며 일괄 부가세를 가산하지 않습니다."
+    },
+    {
+      "id": "axj-ya2815m",
+      "match": {
+        "names": [
+          "Y형 분기관"
+        ],
+        "specs": [
+          "AXJ-YA2815M"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 110000,
+      "packLabel": "개",
+      "sourceId": "hwasun2026",
+      "location": "단가대비표!C59,D59,I59,O59",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "설치·시운전",
+        "배송·양중"
+      ],
+      "note": "정확한 모델 일치. 다른 공사의 공개 설계 재료가격을 초안 참고값으로 연결하며 현재 공급 견적·재고를 보장하지 않습니다. VAT 포함/별도는 원문에서 확인되지 않아 미확인으로 표시하며 일괄 부가세를 가산하지 않습니다."
+    },
+    {
+      "id": "vctf-2c-1.5sq",
+      "match": {
+        "names": [
+          "CABLE(통신선)"
+        ],
+        "specs": [
+          "VCTF 2C*1.5SQ"
+        ],
+        "unit": "M"
+      },
+      "packQuantity": 100,
+      "packPrice": 98000,
+      "packLabel": "100m 롤",
+      "sourceId": "koaf2026",
+      "location": "상품명·판매가·부가세별도·배송비 표시",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·단말 연결",
+        "롤 구매 잔량",
+        "배송비(롤당 표시 10,000원)",
+        "부가세"
+      ],
+      "note": "VCTF·2심·1.5SQ 정확 일치. 100m 롤 가격을 m로 환산한 소요량 기준. 롤 올림 구매금액은 별도 표시하며 제조사 지정·KS 승인·현장 적용성은 직원 확인 필요."
+    }
+  ]
+}

@@ -15,6 +15,7 @@
 | [시작 안내](../README.md) | 실행 방법과 기능 개요 |
 | [환경 설정](../SETUP.md) | API·LLM·파서·미리보기·운영 점검 |
 | [첨부 수량·견적](quantity-estimate.md) | 지원 형식·읽기 범위·중단/재개·수량 근거 |
+| [장비·자재 자료](material-price-sources.md) | 공식 엑셀 조회·확보 상태, 정확 규격·연월·세금 기준 |
 | [품셈·단가](estimate-pricing.md) | 직원 수정, 계산 범위, 출처·기준연도 갱신 |
 | [회사 참고값 갱신](company-reference-update.md) | 공개 회사 자료를 다시 찾는 출처와 절차 |
 | [회사 공개 자료 조사](company-public-research.md) | 수집한 공개 참고값과 증빙 한계 |
@@ -26,7 +27,7 @@
 |---|---|---|
 | 광신고 팬·후드 | [개선 후 검증](drawing-validation-improved-2026-12-21.md) | [개선 전 실패](drawing-validation-2026-12-21.md) |
 | 중앙대 GHP | [개선 후 검증·토큰](drawing-ghp-validation-2026-12-21.md) | [GHP 지원 전 별도 공고 평가 실패](drawing-holdout-cau-2026-12-21.md) |
-| 중앙대 단가 | [실제 적용 검증](estimate-pricing-validation-2026-12-21.md) | [초안 CSV](validation/cau-estimate-draft-2026-12-21.csv) |
+| 중앙대 단가 | [자재 추가 적용](material-pricing-validation-2026-12-21.md) · [현재 초안 CSV](validation/cau-material-estimate-draft-2026-12-21.csv) | [인건비만 연결한 최초 결과](estimate-pricing-validation-2026-12-21.md) |
 
 `validation/`의 JSON은 공개 원문 근거·실제 모델 추출·수동 확인 행을 고정한 재현 입력이다. `verify:*`는 이를 다시 계산하는 오프라인 회귀 검사다. 원본 PDF/XLSX를 새로 읽거나 모델을 다시 호출하는 검증과 구분한다.
 

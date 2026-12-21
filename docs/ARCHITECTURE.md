@@ -17,7 +17,7 @@
 | 문서 파서 | `scripts/parse_attachment.py`, `drawing_regions.py`, `drawing_layout.py` | 격자·PDF 좌표·시트/셀 출처 |
 | 도면 판독 | `drawing-scan.cjs` → `drawing-extract.cjs`, `drawing-page.cjs`, `drawing-sections.cjs`, `drawing-tables.cjs`, `drawing-ghp.cjs` | 페이지/표 진행·원문 근거·`llm-usage.cjs` |
 | 품목 연결·수량 비교 | `drawing-identity.cjs`, `drawing-reconcile.cjs`, `drawing-coverage.cjs` | 내역 원수량과 별도의 비교 후보 |
-| 가격 계산 | `estimate-pricing.cjs` + `data/pricing/catalog.json` → `estimate-math.js` | 공개 단가 기본값·직원 수정·CSV |
+| 가격 계산 | `estimate-pricing.cjs`, `material-pricing.cjs` + `data/pricing/` → `estimate-math.js` | 공개 단가 기본값·직원 수정·CSV |
 
 표의 `lib/` 내 파일명은 해당 디렉토리를 기준으로 한다. `estimate-math.js`는 Node 테스트와 브라우저가 공유한다. 계산 로직을 화면과 서버에 따로 복제하지 않는다. LLM은 후보/근거를 추출하고 수량 비교·가격 계산은 코드로 검증한다.
 

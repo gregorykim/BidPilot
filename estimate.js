@@ -10,9 +10,11 @@ function visionMarkup(v){
  const box=v.bbox?'<span style="position:absolute;border:3px solid #d94c18;left:'+v.bbox[0]*100+'%;top:'+v.bbox[1]*100+'%;width:'+(v.bbox[2]-v.bbox[0])*100+'%;height:'+(v.bbox[3]-v.bbox[1])*100+'%;pointer-events:none"></span>':''
  return '<p><b>'+escape(v.status)+'</b><br>'+(v.quantity===null?'수량 미제안':'제안 수량 '+escape(v.quantity)+' '+escape(v.unit))+'</p><p>'+escape(v.summary)+'</p><details><summary>도면 이미지 근거 · '+escape(v.location)+'</summary><ul>'+source(v)+'</ul><div style="position:relative;width:550px;max-width:100%"><img loading="lazy" alt="'+escape(v.fileName)+' '+v.page+'쪽" style="width:100%;display:block" src="'+escape(fileURL(v.fileId,v.page,true))+'">'+box+'</div></details>'
 }
+function purchaseText(p){return p?'공개 판매단가 기준 롤 구매 참고: '+p.packs+'롤 / '+p.quantity+'m / 자재 '+money(p.amount)+'원 · 잔량 '+p.unusedQuantity+'m. 소계는 소요량 기준이며 롤 잔량·배송비 별도.':'소요수량 미확인 · 롤 구매 참고 미산정'}
 function pricingMarkup(r){
  const p=r.pricing;if(!p)return ''
- const auto=p.source?'<p><b>'+escape(p.status)+' · '+escape(p.coverage)+'</b><br>'+escape(p.year)+'년 · 기준일 '+escape(p.basisDate)+'<br>'+escape(p.formula)+'<br><a target="_blank" rel="noopener" href="'+escape(p.source.url)+'">'+escape(p.source.publisher)+' 원문</a><br><small>'+escape(p.note)+'</small></p>':'<small>'+escape(p.note)+'</small>'
+ const research=p.research?'<details><summary>'+escape(p.research.status)+' · 조사 근거/보류 사유</summary><p>'+escape(p.research.reason)+'</p>'+(p.research.missing.length?'<p>필요 규격: '+escape(p.research.missing.join(', '))+'</p>':'')+'<small>조사 '+escape(p.research.checkedAt)+'</small>'+(p.research.references||[]).map(s=>'<p><a target="_blank" rel="noopener" href="'+escape(s.url)+'">'+escape(s.title)+'</a> · '+escape(s.location||'')+'<br>'+escape(s.note)+(s.yearBasis?'<br>'+escape(s.yearBasis):'')+'</p>').join('')+'</details>':''
+ const auto=(p.source?'<p><b>'+escape(p.status)+' · '+escape(p.coverage)+'</b><br>'+escape(p.yearLabel||p.year+'년')+' · 기준일 '+escape(p.basisDate)+'<br>'+escape(p.formula)+'<br><a target="_blank" rel="noopener" href="'+escape(p.source.url)+'">'+escape(p.source.publisher)+' 원문</a><br><small>'+escape(p.note)+'</small><br>'+escape(p.source.yearBasis||'')+(p.taxBasis?'<br><b>세금 기준: '+escape({excluded:'부가세 별도',included:'부가세 포함',unknown:'미확인 · 일괄 부가세 가산 금지'}[p.taxBasis])+'</b>':'')+(p.location?'<br>단가 위치: '+escape(p.location):'')+'</p>':'<small>'+escape(p.note)+'</small>')+research+(r.purchaseReference?'<p data-purchase-reference>'+escape(purchaseText(r.purchaseReference))+'</p>':'')
  const o=overrides[r.id]||{},recipes=p.candidates||[]
  if(!recipes.length)return auto
  const selected=recipes.find(c=>c.id===o.normRecipe)||recipes[0],calc=BidEstimate.normCost(selected,o.normInputs||{})
@@ -21,10 +23,10 @@ function pricingMarkup(r){
 function renderPricing(){
  const p=result.pricing;if(!p)return
  $('pricing-date').value=p.basisDate;$('pricing-apply').disabled=Boolean(result.running)||!result.items?.length
- $('pricing-status').textContent=p.autoFilled+'항목 공개 노임 연결 · '+p.normCandidates+'항목 품셈 후보 · '+p.scope
- $('pricing-sources').innerHTML='<p>카탈로그 '+escape(p.version)+' · 원문 확인 '+escape(p.checkedAt)+'</p>'+p.sources.map(s=>'<p><a target="_blank" rel="noopener" href="'+escape(s.url)+'">'+escape(s.title)+'</a> · '+s.year+'년 · '+escape(s.publisher)+'<br>자동 적용 범위 '+escape(s.validFrom)+' ~ '+escape(s.validTo)+(s.sha256?'<br><small>원문 SHA-256 '+escape(s.sha256)+'</small>':'')+'</p>').join('')
+ $('pricing-status').textContent=p.autoFilled+'항목 공개 단가 연결 (노임 '+p.laborFilled+' / 장비·자재 '+p.materialFilled+') · 조사 '+p.researched+'항목 · '+p.normCandidates+'항목 품셈 후보 · '+p.scope
+ $('pricing-sources').innerHTML='<p>카탈로그 '+escape(p.version)+' · 원문 확인 '+escape(p.checkedAt)+'</p>'+p.sources.map(s=>'<p><a target="_blank" rel="noopener" href="'+escape(s.url)+'">'+escape(s.title)+'</a> · '+escape(s.year??'미확인')+'년 자료 · '+escape(s.publisher)+'<br>자동 적용 범위 '+escape(s.validFrom)+' ~ '+escape(s.validTo)+(s.yearBasis?'<br>'+escape(s.yearBasis):'')+(s.sha256?'<br><small>원문 SHA-256 '+escape(s.sha256)+'</small>':'')+'</p>').join('')
 }
-function totals(){const t=BidEstimate.calculate(result?.items||[],overrides);$('summary').textContent='산정 소계 '+money(t.subtotal)+'원 · 단가 적용 '+t.priced+'건 / 미산정 '+t.unpriced+'건'+(!t.complete?' · 미산정 항목이 있어 총액으로 사용할 수 없습니다.':' · 간접비 등 별도 비용 미포함');$('scope').textContent=t.scope;return t}
+function totals(){const t=BidEstimate.calculate(result?.items||[],overrides);$('summary').textContent='산정 소계 '+money(t.subtotal)+'원 · 단가 적용 '+t.priced+'건 / 미산정 '+t.unpriced+'건'+(!t.complete?' · 미산정 항목이 있어 총액으로 사용할 수 없습니다.':' · 간접비 등 별도 비용 미포함');$('scope').textContent=t.scope+(t.taxUnknown?' (세금 기준 미확인 부분 '+money(t.taxUnknownSubtotal)+'원)':'');return t}
 function render(){
  if(!result)return
  $('title').textContent=(result.title||id)+' · '+id
@@ -52,7 +54,7 @@ $('items').oninput=e=>{
   row.querySelector('[data-norm-result]').textContent=c.formula+' · '+(c.complete?'적용 가능 단가 '+money(c.unitPrice)+'원':'미완성 · 산정 가능 부분 '+money(c.knownUnitPrice)+'원');row.querySelector('[data-norm-confirm]').checked=false;return
  }
  const field=e.target.dataset.field,row=e.target.closest('[data-id]');if(!field||!row)return
- const itemId=row.dataset.id;overrides[itemId]={...overrides[itemId],[field]:e.target.value,updatedAt:new Date().toISOString()};if(field==='unitPrice')delete overrides[itemId].normBasis;persist();const t=totals(),r=t.rows.find(r=>r.id===itemId);if(r)$('amount-'+itemId).textContent=money(r.amount);if(field==='quantity')$('edited-'+itemId).textContent='직원 수정 · 원수량 보존'
+ const itemId=row.dataset.id;overrides[itemId]={...overrides[itemId],[field]:e.target.value,updatedAt:new Date().toISOString()};if(field==='unitPrice')delete overrides[itemId].normBasis;persist();const t=totals(),r=t.rows.find(r=>r.id===itemId);if(r){$('amount-'+itemId).textContent=money(r.amount);const pack=row.querySelector('[data-purchase-reference]');if(pack)pack.textContent=purchaseText(r.purchaseReference)};if(field==='quantity')$('edited-'+itemId).textContent='직원 수정 · 원수량 보존'
 }
 $('items').onchange=e=>{if(e.target.hasAttribute('data-norm-recipe')){const itemId=e.target.closest('[data-id]').dataset.id;overrides[itemId]={...overrides[itemId],normRecipe:e.target.value};persist();render()}}
 $('items').onclick=e=>{
