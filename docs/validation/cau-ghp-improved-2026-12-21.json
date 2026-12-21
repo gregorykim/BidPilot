@@ -1,0 +1,5538 @@
+{
+  "noticeId": "R26BK01904697-000",
+  "title": "중앙대학교 서울캠퍼스 302관 3층 GHP 냉난방기 교체공사(기계설비공사)",
+  "sourceFiles": [
+    {
+      "id": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+      "name": "4. 공내역서(참고용).xlsx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904697&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=07",
+      "sha256": "6cf6745c0bd1e60ed1f6bd7143cba3b37ef0bde7bfe94cc5153f2fcc9c513bb9"
+    },
+    {
+      "id": "7318d6d60a6a34b4f2b891250439be0456445f850c130f21c266648a6aef91ff",
+      "name": "2. 현장설명서.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904697&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=07",
+      "sha256": "521557e3e5008a30834735a53bccf83512ad7d7fd17513a461480ac361315596"
+    },
+    {
+      "id": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "name": "3. 설계도면.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904697&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=07",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4"
+    }
+  ],
+  "manualCases": [
+    {
+      "model": "AM072BN4DBH1",
+      "quantity": 5,
+      "location": "내역서_GHP!D17",
+      "drawingPage": 2,
+      "drawingSection": "변경후 · 가스 히트 펌프 실내기 일람표"
+    },
+    {
+      "model": "AM100BN4DBH1",
+      "quantity": 4,
+      "location": "내역서_GHP!D18",
+      "drawingPage": 2,
+      "drawingSection": "변경후 · 가스 히트 펌프 실내기 일람표"
+    }
+  ],
+  "pages": [
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 1,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 1,
+        "sheet": {
+          "kind": "cover",
+          "discipline": "mechanical",
+          "number": null,
+          "revision": "unknown",
+          "area": "302관 3층"
+        },
+        "observations": [],
+        "coverage": "clear",
+        "warnings": [],
+        "regionReports": [
+          {
+            "id": "page",
+            "revision": "unknown",
+            "bbox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "status": "review"
+          }
+        ],
+        "tableReports": [],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:41:57.388Z"
+      },
+      "cacheHit": false
+    },
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 2,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 2,
+        "sheet": {
+          "kind": "schedule",
+          "discipline": "mechanical",
+          "number": null,
+          "revision": "unknown",
+          "area": "302관"
+        },
+        "observations": [
+          {
+            "id": "7066d01a96e2447cb133b7ed",
+            "name": "GHP 실외기",
+            "spec": "AM320NXGGBH1 · 냉방 90kW · 난방 100kW",
+            "unit": "대",
+            "quantity": 1,
+            "quantityMark": "number",
+            "basis": "explicit",
+            "scope": "install",
+            "aggregation": "summary",
+            "tags": [
+              "GHP-32"
+            ],
+            "tagKind": "equipment_type",
+            "attributes": {
+              "family": "ghp_outdoor",
+              "model": "AM320NXGGBH1",
+              "coolingKw": 90,
+              "heatingKw": 100
+            },
+            "verification": {
+              "method": "구역·행 확대 2회 판독 + PDF 모델명·수량 열 대조",
+              "reads": 2,
+              "agreed": true,
+              "conflicts": [],
+              "identityVerified": true,
+              "modelVerified": true,
+              "quantityAgreed": true,
+              "sourceQuantity": 1,
+              "sourceQuantityMark": "number",
+              "capacityVerified": true,
+              "sourceCoolingKw": 90,
+              "sourceHeatingKw": 100
+            },
+            "table": {
+              "id": "t1-after-0",
+              "row": 2,
+              "type": "ghp",
+              "family": "ghp_outdoor"
+            },
+            "region": {
+              "id": "after",
+              "revision": "after",
+              "caption": "● 가스 히트 펌프 - (실외기)"
+            },
+            "bbox": [
+              0.13708333333333333,
+              0.629345904537419,
+              0.7666666666666667,
+              0.6452563347083088
+            ],
+            "bboxSource": "변경 구역과 표 격자 행",
+            "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+            "fileName": "3. 설계도면.pdf",
+            "page": 2,
+            "sheet": {
+              "kind": "schedule",
+              "discipline": "mechanical",
+              "number": null,
+              "revision": "after",
+              "area": "302관"
+            },
+            "location": "변경후 · ● 가스 히트 펌프 - (실외기) · 행 3 · GHP-32",
+            "quote": "GHP | 32 | 1 | 실외기 | 냉,난방용 | 90.0 | 100.0 | AM320NXGGBH1 | 1.49 | 1.12 | 7.7 | 6.0 | 20 | 20 | 61.7 62.7 | 수냉입형 4사이클 | 4기통 OHV | 2.237 | 20.1 | AC/DC변환 | DC Starter | FL-10000G | 37 | Scroll Comp Propeller (607x1) | x 3 | x 2 | +(693x1) | 372 | R-410A 19.05/34.92 | 4 | 0.75~ | 1/2/220/60 | (접지별도) | 1,660 x 2,245 x 880 | 870 | 12.0(9.9) | -",
+            "model": "muse-glimmer-1.5:latest",
+            "textCorroborated": true,
+            "status": "GHP 원문 대조 제안 · 직원 검증 전",
+            "createdAt": "2026-12-21T04:46:53.219Z"
+          },
+          {
+            "id": "4f09640400a121610b43807a",
+            "name": "GHP 실내기",
+            "spec": "AM052BN4DBH1 · 냉방 5.2kW · 난방 6kW",
+            "unit": "대",
+            "quantity": 4,
+            "quantityMark": "number",
+            "basis": "explicit",
+            "scope": "install",
+            "aggregation": "summary",
+            "tags": [
+              "IU4-052"
+            ],
+            "tagKind": "equipment_type",
+            "attributes": {
+              "family": "ghp_indoor",
+              "model": "AM052BN4DBH1",
+              "coolingKw": 5.2,
+              "heatingKw": 6
+            },
+            "verification": {
+              "method": "구역·행 확대 2회 판독 + PDF 모델명·수량 열 대조",
+              "reads": 2,
+              "agreed": true,
+              "conflicts": [],
+              "identityVerified": true,
+              "modelVerified": true,
+              "quantityAgreed": true,
+              "sourceQuantity": 4,
+              "sourceQuantityMark": "number",
+              "capacityVerified": true,
+              "sourceCoolingKw": 5.2,
+              "sourceHeatingKw": 6
+            },
+            "table": {
+              "id": "t1-after-1",
+              "row": 2,
+              "type": "ghp",
+              "family": "ghp_indoor"
+            },
+            "region": {
+              "id": "after",
+              "revision": "after",
+              "caption": "● 가스 히트 펌프 - (실내기)"
+            },
+            "bbox": [
+              0.13708333333333333,
+              0.7902180318208604,
+              0.7666666666666667,
+              0.8061284619917501
+            ],
+            "bboxSource": "변경 구역과 표 격자 행",
+            "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+            "fileName": "3. 설계도면.pdf",
+            "page": 2,
+            "sheet": {
+              "kind": "schedule",
+              "discipline": "mechanical",
+              "number": null,
+              "revision": "after",
+              "area": "302관"
+            },
+            "location": "변경후 · ● 가스 히트 펌프 - (실내기) · 행 3 · IU4-052",
+            "quote": "052 | IU4 | 4 | 실내기(4-WAY) | 냉,난방용 | AM052BN4DBH1 | 5.2 | 6.0 | TURBO | 15.5/14.0/12.0 | (Pa) | - | 1/2/220/60 | 15.0 | 34 | 0.23 | 2.5 | 0.75 ~ 1.5 | R-410A | 840x204x840 | 6.35 / 12.70 | VP25 | 기타 표준 부속품 일체 구비",
+            "model": "muse-glimmer-1.5:latest",
+            "textCorroborated": true,
+            "status": "GHP 원문 대조 제안 · 직원 검증 전",
+            "createdAt": "2026-12-21T04:46:53.223Z"
+          },
+          {
+            "id": "e8eeddcdf5c2c36191beb63d",
+            "name": "GHP 실내기",
+            "spec": "AM072BN4DBH1 · 냉방 7.2kW · 난방 8.1kW",
+            "unit": "대",
+            "quantity": 5,
+            "quantityMark": "number",
+            "basis": "explicit",
+            "scope": "install",
+            "aggregation": "summary",
+            "tags": [
+              "IU4-072"
+            ],
+            "tagKind": "equipment_type",
+            "attributes": {
+              "family": "ghp_indoor",
+              "model": "AM072BN4DBH1",
+              "coolingKw": 7.2,
+              "heatingKw": 8.1
+            },
+            "verification": {
+              "method": "구역·행 확대 2회 판독 + PDF 모델명·수량 열 대조",
+              "reads": 2,
+              "agreed": true,
+              "conflicts": [],
+              "identityVerified": true,
+              "modelVerified": true,
+              "quantityAgreed": true,
+              "sourceQuantity": 5,
+              "sourceQuantityMark": "number",
+              "capacityVerified": true,
+              "sourceCoolingKw": 7.2,
+              "sourceHeatingKw": 8.1
+            },
+            "table": {
+              "id": "t1-after-1",
+              "row": 3,
+              "type": "ghp",
+              "family": "ghp_indoor"
+            },
+            "region": {
+              "id": "after",
+              "revision": "after",
+              "caption": "● 가스 히트 펌프 - (실내기)"
+            },
+            "bbox": [
+              0.13708333333333333,
+              0.8061284619917501,
+              0.7666666666666667,
+              0.8220388921626399
+            ],
+            "bboxSource": "변경 구역과 표 격자 행",
+            "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+            "fileName": "3. 설계도면.pdf",
+            "page": 2,
+            "sheet": {
+              "kind": "schedule",
+              "discipline": "mechanical",
+              "number": null,
+              "revision": "after",
+              "area": "302관"
+            },
+            "location": "변경후 · ● 가스 히트 펌프 - (실내기) · 행 4 · IU4-072",
+            "quote": "072 | IU4 | 5 | 실내기(4-WAY) | 냉,난방용 | AM072BN4DBH1 | 7.2 | 8.1 | TURBO | 17.5/16.0/14.0 | (Pa) | - | 1/2/220/60 | 15.0 | 42 | 0.29 | 2.5 | 0.75 ~ 1.5 | R-410A | 840x204x840 | 9.52 / 15.88 | VP25 | 기타 표준 부속품 일체 구비",
+            "model": "muse-glimmer-1.5:latest",
+            "textCorroborated": true,
+            "status": "GHP 원문 대조 제안 · 직원 검증 전",
+            "createdAt": "2026-12-21T04:46:53.223Z"
+          },
+          {
+            "id": "483500704bd6599a9a0f4a63",
+            "name": "GHP 실내기",
+            "spec": "AM083BN4DBH1 · 냉방 8.3kW · 난방 9.3kW",
+            "unit": "대",
+            "quantity": null,
+            "quantityMark": "dash",
+            "basis": "unreadable",
+            "scope": "install",
+            "aggregation": "summary",
+            "tags": [
+              "IU4-083"
+            ],
+            "tagKind": "equipment_type",
+            "attributes": {
+              "family": "ghp_indoor",
+              "model": "AM083BN4DBH1",
+              "coolingKw": 8.3,
+              "heatingKw": 9.3
+            },
+            "verification": {
+              "method": "구역·행 확대 2회 판독 + PDF 모델명·수량 열 대조",
+              "reads": 2,
+              "agreed": true,
+              "conflicts": [],
+              "identityVerified": true,
+              "modelVerified": true,
+              "quantityAgreed": false,
+              "sourceQuantity": null,
+              "sourceQuantityMark": "dash",
+              "capacityVerified": true,
+              "sourceCoolingKw": 8.3,
+              "sourceHeatingKw": 9.3
+            },
+            "table": {
+              "id": "t1-after-1",
+              "row": 4,
+              "type": "ghp",
+              "family": "ghp_indoor"
+            },
+            "region": {
+              "id": "after",
+              "revision": "after",
+              "caption": "● 가스 히트 펌프 - (실내기)"
+            },
+            "bbox": [
+              0.13708333333333333,
+              0.8220388921626399,
+              0.7666666666666667,
+              0.8385385975250442
+            ],
+            "bboxSource": "변경 구역과 표 격자 행",
+            "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+            "fileName": "3. 설계도면.pdf",
+            "page": 2,
+            "sheet": {
+              "kind": "schedule",
+              "discipline": "mechanical",
+              "number": null,
+              "revision": "after",
+              "area": "302관"
+            },
+            "location": "변경후 · ● 가스 히트 펌프 - (실내기) · 행 5 · IU4-083",
+            "quote": "083 | IU4 | - | 실내기(4-WAY) | 냉,난방용 | AM083BN4DBH1 | 8.3 | 9.3 | TURBO | 19.5/17.0/16.0 | (Pa) | - | 1/2/220/60 | 15.0 | 50 | 0.37 | 2.5 | 0.75 ~ 1.5 | R-410A | 840x204x840 | 9.52 / 15.88 | VP25 | 기타 표준 부속품 일체 구비",
+            "model": "muse-glimmer-1.5:latest",
+            "textCorroborated": false,
+            "status": "GHP 원문 대조 제안 · 직원 검증 전",
+            "createdAt": "2026-12-21T04:46:53.223Z"
+          },
+          {
+            "id": "eba07cc2f2e677dc85e7586d",
+            "name": "GHP 실내기",
+            "spec": "AM100BN4DBH1 · 냉방 10kW · 난방 11kW",
+            "unit": "대",
+            "quantity": 4,
+            "quantityMark": "number",
+            "basis": "explicit",
+            "scope": "install",
+            "aggregation": "summary",
+            "tags": [
+              "IU4-100"
+            ],
+            "tagKind": "equipment_type",
+            "attributes": {
+              "family": "ghp_indoor",
+              "model": "AM100BN4DBH1",
+              "coolingKw": 10,
+              "heatingKw": 11
+            },
+            "verification": {
+              "method": "구역·행 확대 2회 판독 + PDF 모델명·수량 열 대조",
+              "reads": 2,
+              "agreed": true,
+              "conflicts": [],
+              "identityVerified": true,
+              "modelVerified": true,
+              "quantityAgreed": true,
+              "sourceQuantity": 4,
+              "sourceQuantityMark": "number",
+              "capacityVerified": true,
+              "sourceCoolingKw": 10,
+              "sourceHeatingKw": 11
+            },
+            "table": {
+              "id": "t1-after-1",
+              "row": 5,
+              "type": "ghp",
+              "family": "ghp_indoor"
+            },
+            "region": {
+              "id": "after",
+              "revision": "after",
+              "caption": "● 가스 히트 펌프 - (실내기)"
+            },
+            "bbox": [
+              0.13708333333333333,
+              0.8385385975250442,
+              0.7666666666666667,
+              0.854449027695934
+            ],
+            "bboxSource": "변경 구역과 표 격자 행",
+            "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+            "fileName": "3. 설계도면.pdf",
+            "page": 2,
+            "sheet": {
+              "kind": "schedule",
+              "discipline": "mechanical",
+              "number": null,
+              "revision": "after",
+              "area": "302관"
+            },
+            "location": "변경후 · ● 가스 히트 펌프 - (실내기) · 행 6 · IU4-100",
+            "quote": "100 | IU4 | 4 | 실내기(4-WAY) | 냉,난방용 | AM100BN4DBH1 | 10.0 | 11.0 | TURBO | 22.0/19.5/17.0 | (Pa) | - | 1/2/220/60 | 15.0 | 73 | 0.50 | 2.5 | 0.75 ~ 1.5 | R-410A | 840x204x840 | 9.52 / 15.88 | VP25 | 기타 표준 부속품 일체 구비",
+            "model": "muse-glimmer-1.5:latest",
+            "textCorroborated": true,
+            "status": "GHP 원문 대조 제안 · 직원 검증 전",
+            "createdAt": "2026-12-21T04:46:53.223Z"
+          },
+          {
+            "id": "d4f97a27a8415d4a758025ca",
+            "name": "GHP 실내기",
+            "spec": "AM130BN4DBH1 · 냉방 13kW · 난방 14.5kW",
+            "unit": "대",
+            "quantity": null,
+            "quantityMark": "dash",
+            "basis": "unreadable",
+            "scope": "install",
+            "aggregation": "summary",
+            "tags": [
+              "IU4-130"
+            ],
+            "tagKind": "equipment_type",
+            "attributes": {
+              "family": "ghp_indoor",
+              "model": "AM130BN4DBH1",
+              "coolingKw": 13,
+              "heatingKw": 14.5
+            },
+            "verification": {
+              "method": "구역·행 확대 2회 판독 + PDF 모델명·수량 열 대조",
+              "reads": 2,
+              "agreed": true,
+              "conflicts": [],
+              "identityVerified": true,
+              "modelVerified": true,
+              "quantityAgreed": false,
+              "sourceQuantity": null,
+              "sourceQuantityMark": "dash",
+              "capacityVerified": true,
+              "sourceCoolingKw": 13,
+              "sourceHeatingKw": 14.5
+            },
+            "table": {
+              "id": "t1-after-1",
+              "row": 6,
+              "type": "ghp",
+              "family": "ghp_indoor"
+            },
+            "region": {
+              "id": "after",
+              "revision": "after",
+              "caption": "● 가스 히트 펌프 - (실내기)"
+            },
+            "bbox": [
+              0.13708333333333333,
+              0.854449027695934,
+              0.7666666666666667,
+              0.8703594578668238
+            ],
+            "bboxSource": "변경 구역과 표 격자 행",
+            "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+            "fileName": "3. 설계도면.pdf",
+            "page": 2,
+            "sheet": {
+              "kind": "schedule",
+              "discipline": "mechanical",
+              "number": null,
+              "revision": "after",
+              "area": "302관"
+            },
+            "location": "변경후 · ● 가스 히트 펌프 - (실내기) · 행 7 · IU4-130",
+            "quote": "130 | IU4 | - | 실내기(4-WAY) | 냉,난방용 | AM130BN4DBH1 | 13.0 | 14.5 | TURBO | 27.0/25.0/22.0 | (Pa) | - | 1/2/220/60 | 19.0 | 77 | 0.54 | 2.5 | 0.75 ~ 1.5 | R-410A | 840x288x840 | 9.52 / 15.88 | VP25 | 기타 표준 부속품 일체 구비",
+            "model": "muse-glimmer-1.5:latest",
+            "textCorroborated": false,
+            "status": "GHP 원문 대조 제안 · 직원 검증 전",
+            "createdAt": "2026-12-21T04:46:53.223Z"
+          },
+          {
+            "id": "f1f6f7fa382d97c229693567",
+            "name": "GHP 실내기",
+            "spec": "AM040BN1PBH1 · 냉방 4kW · 난방 4.5kW",
+            "unit": "대",
+            "quantity": null,
+            "quantityMark": "dash",
+            "basis": "unreadable",
+            "scope": "install",
+            "aggregation": "summary",
+            "tags": [
+              "IU1-040"
+            ],
+            "tagKind": "equipment_type",
+            "attributes": {
+              "family": "ghp_indoor",
+              "model": "AM040BN1PBH1",
+              "coolingKw": 4,
+              "heatingKw": 4.5
+            },
+            "verification": {
+              "method": "구역·행 확대 2회 판독 + PDF 모델명·수량 열 대조",
+              "reads": 2,
+              "agreed": true,
+              "conflicts": [],
+              "identityVerified": true,
+              "modelVerified": true,
+              "quantityAgreed": false,
+              "sourceQuantity": null,
+              "sourceQuantityMark": "dash",
+              "capacityVerified": true,
+              "sourceCoolingKw": 4,
+              "sourceHeatingKw": 4.5
+            },
+            "table": {
+              "id": "t1-after-1",
+              "row": 7,
+              "type": "ghp",
+              "family": "ghp_indoor"
+            },
+            "region": {
+              "id": "after",
+              "revision": "after",
+              "caption": "● 가스 히트 펌프 - (실내기)"
+            },
+            "bbox": [
+              0.13708333333333333,
+              0.8703594578668238,
+              0.7666666666666667,
+              0.8868591632292281
+            ],
+            "bboxSource": "변경 구역과 표 격자 행",
+            "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+            "fileName": "3. 설계도면.pdf",
+            "page": 2,
+            "sheet": {
+              "kind": "schedule",
+              "discipline": "mechanical",
+              "number": null,
+              "revision": "after",
+              "area": "302관"
+            },
+            "location": "변경후 · ● 가스 히트 펌프 - (실내기) · 행 8 · IU1-040",
+            "quote": "040 | IU1 | - | 실내기(1-WAY 무풍) | 중형 | 냉,난방용 | AM040BN1PBH1 | 4.0 | 4.5 | CROSS | 8.0/7.0/6.0 | - | 1/2/220/60 | 10.0 | 35 | 0.18/0.19 | 2.5 | 0.75 ~ 1.5 | R-410A | 970x135x410 | 6.35 / 12.70 | VP20 | 기타 표준 부속품 일체 구비",
+            "model": "muse-glimmer-1.5:latest",
+            "textCorroborated": false,
+            "status": "GHP 원문 대조 제안 · 직원 검증 전",
+            "createdAt": "2026-12-21T04:46:53.224Z"
+          }
+        ],
+        "coverage": "clear",
+        "warnings": [],
+        "regionReports": [
+          {
+            "id": "before",
+            "revision": "before",
+            "bbox": [
+              0,
+              0,
+              1,
+              0.4993753444180523
+            ],
+            "anchor": {
+              "text": "변경전",
+              "bbox": [
+                0.21853904282115866,
+                0.09520907363420426,
+                0.2667853904282116,
+                0.11795705463182898
+              ],
+              "revision": "before"
+            },
+            "status": "excluded"
+          },
+          {
+            "id": "after",
+            "revision": "after",
+            "bbox": [
+              0,
+              0.4993753444180523,
+              1,
+              1
+            ],
+            "anchor": {
+              "text": "변경후",
+              "bbox": [
+                0.21853904282115866,
+                0.5053753444180523,
+                0.2667853904282116,
+                0.528123325415677
+              ],
+              "revision": "after"
+            },
+            "status": "review"
+          }
+        ],
+        "tableReports": [
+          {
+            "id": "t1-after-0",
+            "bbox": [
+              0.13708333333333333,
+              0.5904537418974661,
+              0.7666666666666667,
+              0.7507365939893931
+            ],
+            "type": "ghp",
+            "family": "ghp_outdoor",
+            "regionId": "after",
+            "revision": "after",
+            "rows": 1,
+            "status": "complete",
+            "totals": {
+              "printed": 1,
+              "readSum": 1,
+              "numberedRows": 1,
+              "verifiedRows": 1,
+              "matches": true
+            },
+            "failures": []
+          },
+          {
+            "id": "t1-after-1",
+            "bbox": [
+              0.13708333333333333,
+              0.7507365939893931,
+              0.7666666666666667,
+              0.9027695934001179
+            ],
+            "type": "ghp",
+            "family": "ghp_indoor",
+            "regionId": "after",
+            "revision": "after",
+            "rows": 6,
+            "status": "complete",
+            "totals": {
+              "printed": 13,
+              "readSum": 13,
+              "numberedRows": 3,
+              "verifiedRows": 3,
+              "matches": true
+            },
+            "failures": []
+          }
+        ],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:46:53.224Z"
+      },
+      "cacheHit": false
+    },
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 3,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 3,
+        "sheet": {
+          "kind": "schematic",
+          "discipline": "mechanical",
+          "number": "M 021",
+          "revision": "before",
+          "area": "302관"
+        },
+        "observations": [],
+        "coverage": "clear",
+        "warnings": [],
+        "regionReports": [
+          {
+            "id": "page",
+            "revision": "before",
+            "bbox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "anchor": {
+              "text": "변경전",
+              "bbox": [
+                0.5697732997481109,
+                0.8814798574821853,
+                0.6180196473551638,
+                0.9042278384798099
+              ],
+              "revision": "before"
+            },
+            "status": "excluded"
+          }
+        ],
+        "tableReports": [],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:42:17.272Z"
+      },
+      "cacheHit": false
+    },
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 4,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 4,
+        "sheet": {
+          "kind": "schematic",
+          "discipline": "mechanical",
+          "number": "M 021",
+          "revision": "after",
+          "area": "지하2층"
+        },
+        "observations": [],
+        "coverage": "limited",
+        "warnings": [
+          "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+        ],
+        "regionReports": [
+          {
+            "id": "page",
+            "revision": "after",
+            "bbox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "anchor": {
+              "text": "변경후",
+              "bbox": [
+                0.5697732997481109,
+                0.8814798574821853,
+                0.6180196473551638,
+                0.9042278384798099
+              ],
+              "revision": "after"
+            },
+            "status": "review"
+          }
+        ],
+        "tableReports": [],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:42:17.560Z"
+      },
+      "cacheHit": false
+    },
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 5,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 5,
+        "sheet": {
+          "kind": "plan",
+          "discipline": "mechanical",
+          "number": "M 023",
+          "revision": "before",
+          "area": "지하3층"
+        },
+        "observations": [],
+        "coverage": "clear",
+        "warnings": [],
+        "regionReports": [
+          {
+            "id": "page",
+            "revision": "before",
+            "bbox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "anchor": {
+              "text": "변경전",
+              "bbox": [
+                0.5672544080604535,
+                0.7884157244655582,
+                0.6155007556675063,
+                0.8111637054631828
+              ],
+              "revision": "before"
+            },
+            "status": "excluded"
+          }
+        ],
+        "tableReports": [],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:42:17.840Z"
+      },
+      "cacheHit": false
+    },
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 6,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 6,
+        "sheet": {
+          "kind": "plan",
+          "discipline": "mechanical",
+          "number": "M 023",
+          "revision": "after",
+          "area": "지하3층"
+        },
+        "observations": [],
+        "coverage": "limited",
+        "warnings": [
+          "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+        ],
+        "regionReports": [
+          {
+            "id": "page",
+            "revision": "after",
+            "bbox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "anchor": {
+              "text": "[변경후]",
+              "bbox": [
+                0.8951133501259445,
+                0.858887257719715,
+                0.9272773803526448,
+                0.8702611769596199
+              ],
+              "revision": "after"
+            },
+            "status": "review"
+          }
+        ],
+        "tableReports": [],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:42:18.116Z"
+      },
+      "cacheHit": false
+    },
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 7,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 7,
+        "sheet": {
+          "kind": "plan",
+          "discipline": "mechanical",
+          "number": "M 123",
+          "revision": "unknown",
+          "area": "3층"
+        },
+        "observations": [],
+        "coverage": "limited",
+        "warnings": [
+          "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+        ],
+        "regionReports": [
+          {
+            "id": "before",
+            "revision": "before",
+            "bbox": [
+              0,
+              0,
+              1,
+              0.8838884085510689
+            ],
+            "anchor": {
+              "text": "변경전",
+              "bbox": [
+                0.4753652392947103,
+                0.45791691211401425,
+                0.5236115869017632,
+                0.4806648931116389
+              ],
+              "revision": "before"
+            },
+            "status": "excluded"
+          },
+          {
+            "id": "after",
+            "revision": "after",
+            "bbox": [
+              0,
+              0.8838884085510689,
+              1,
+              1
+            ],
+            "anchor": {
+              "text": "변경후",
+              "bbox": [
+                0.5524433249370277,
+                0.8898884085510689,
+                0.6006896725440806,
+                0.9126363895486936
+              ],
+              "revision": "after"
+            },
+            "status": "review"
+          }
+        ],
+        "tableReports": [],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:42:18.412Z"
+      },
+      "cacheHit": false
+    },
+    {
+      "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+      "page": 8,
+      "fileName": "3. 설계도면.pdf",
+      "status": "complete",
+      "result": {
+        "version": "drawing-extract-v3",
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "fileName": "3. 설계도면.pdf",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 8,
+        "sheet": {
+          "kind": "plan",
+          "discipline": "mechanical",
+          "number": "M D23",
+          "revision": "unknown",
+          "area": "4층"
+        },
+        "observations": [],
+        "coverage": "limited",
+        "warnings": [
+          "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+        ],
+        "regionReports": [
+          {
+            "id": "before",
+            "revision": "before",
+            "bbox": [
+              0,
+              0,
+              1,
+              0.8625107363420427
+            ],
+            "anchor": {
+              "text": "변경전",
+              "bbox": [
+                0.4910831234256927,
+                0.4368242755344418,
+                0.5393294710327456,
+                0.4595722565320665
+              ],
+              "revision": "before"
+            },
+            "status": "excluded"
+          },
+          {
+            "id": "after",
+            "revision": "after",
+            "bbox": [
+              0,
+              0.8625107363420427,
+              1,
+              1
+            ],
+            "anchor": {
+              "text": "변경후",
+              "bbox": [
+                0.4988413098236776,
+                0.8685107363420427,
+                0.5470876574307305,
+                0.8912587173396674
+              ],
+              "revision": "after"
+            },
+            "status": "review"
+          }
+        ],
+        "tableReports": [],
+        "coordinateEvidence": {
+          "pdfTextAvailable": true,
+          "rotationAdjusted": true
+        },
+        "incomplete": false,
+        "metadataReused": true,
+        "model": "muse-glimmer-1.5:latest",
+        "createdAt": "2026-12-21T04:42:18.712Z"
+      },
+      "cacheHit": false
+    }
+  ],
+  "billItems": [
+    {
+      "id": "20e2cc8d38af9c34d02e",
+      "name": "삼성GHP(고효율) 32HP",
+      "spec": "AM320JXGGBH2",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 14,
+        "cells": {
+          "name": "A14",
+          "spec": "B14",
+          "unit": "C14",
+          "quantity": "D14",
+          "unitPrice": "K14"
+        },
+        "location": "내역서_GHP!D14",
+        "quote": "A14: 삼성GHP(고효율) 32HP | B14: AM320JXGGBH2 | C14: 대 | D14: 1"
+      }
+    },
+    {
+      "id": "c814c0c5710743ff156d",
+      "name": "무풍 4Way실내기",
+      "spec": "AM052BN1PBH1",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 16,
+        "cells": {
+          "name": "A16",
+          "spec": "B16",
+          "unit": "C16",
+          "quantity": "D16",
+          "unitPrice": "K16"
+        },
+        "location": "내역서_GHP!D16",
+        "quote": "A16: 무풍 4Way실내기 | B16: AM052BN1PBH1 | C16: 대 | D16: 4"
+      }
+    },
+    {
+      "id": "83f72cf60461f52cb5f6",
+      "name": "무풍 4Way실내기",
+      "spec": "AM072BN4DBH1",
+      "unit": "대",
+      "quantity": 5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 17,
+        "cells": {
+          "name": "A17",
+          "spec": "B17",
+          "unit": "C17",
+          "quantity": "D17",
+          "unitPrice": "K17"
+        },
+        "location": "내역서_GHP!D17",
+        "quote": "A17: 무풍 4Way실내기 | B17: AM072BN4DBH1 | C17: 대 | D17: 5"
+      }
+    },
+    {
+      "id": "be548a54562f078d0be1",
+      "name": "무풍 4Way실내기",
+      "spec": "AM100BN4DBH1",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 18,
+        "cells": {
+          "name": "A18",
+          "spec": "B18",
+          "unit": "C18",
+          "quantity": "D18",
+          "unitPrice": "K18"
+        },
+        "location": "내역서_GHP!D18",
+        "quote": "A18: 무풍 4Way실내기 | B18: AM100BN4DBH1 | C18: 대 | D18: 4"
+      }
+    },
+    {
+      "id": "ccd3ca35efe5d40a0546",
+      "name": "4WAY판넬 (무풍)",
+      "spec": "PC4SUFK1N",
+      "unit": "대",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 19,
+        "cells": {
+          "name": "A19",
+          "spec": "B19",
+          "unit": "C19",
+          "quantity": "D19",
+          "unitPrice": "K19"
+        },
+        "location": "내역서_GHP!D19",
+        "quote": "A19: 4WAY판넬 (무풍) | B19: PC4SUFK1N | C19: 대 | D19: 13"
+      }
+    },
+    {
+      "id": "09099f74a8e031496b6b",
+      "name": "유선리모컨",
+      "spec": "AWR-WE13N",
+      "unit": "대",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 20,
+        "cells": {
+          "name": "A20",
+          "spec": "B20",
+          "unit": "C20",
+          "quantity": "D20",
+          "unitPrice": "K20"
+        },
+        "location": "내역서_GHP!D20",
+        "quote": "A20: 유선리모컨 | B20: AWR-WE13N | C20: 대 | D20: 13"
+      }
+    },
+    {
+      "id": "864533189ff18cabdffc",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA3419M",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 21,
+        "cells": {
+          "name": "A21",
+          "spec": "B21",
+          "unit": "C21",
+          "quantity": "D21",
+          "unitPrice": "K21"
+        },
+        "location": "내역서_GHP!D21",
+        "quote": "A21: Y형 분기관 | B21: AXJ-YA3419M | C21: 대 | D21: 4"
+      }
+    },
+    {
+      "id": "d715ef87007033fa55f3",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA2815M",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 22,
+        "cells": {
+          "name": "A22",
+          "spec": "B22",
+          "unit": "C22",
+          "quantity": "D22",
+          "unitPrice": "K22"
+        },
+        "location": "내역서_GHP!D22",
+        "quote": "A22: Y형 분기관 | B22: AXJ-YA2815M | C22: 대 | D22: 4"
+      }
+    },
+    {
+      "id": "867fa81affa5ce4e88ff",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA2812M",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 23,
+        "cells": {
+          "name": "A23",
+          "spec": "B23",
+          "unit": "C23",
+          "quantity": "D23",
+          "unitPrice": "K23"
+        },
+        "location": "내역서_GHP!D23",
+        "quote": "A23: Y형 분기관 | B23: AXJ-YA2812M | C23: 대 | D23: 1"
+      }
+    },
+    {
+      "id": "06f51055d5dfea3aa9a5",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA2512M",
+      "unit": "대",
+      "quantity": 3,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 24,
+        "cells": {
+          "name": "A24",
+          "spec": "B24",
+          "unit": "C24",
+          "quantity": "D24",
+          "unitPrice": "K24"
+        },
+        "location": "내역서_GHP!D24",
+        "quote": "A24: Y형 분기관 | B24: AXJ-YA2512M | C24: 대 | D24: 3"
+      }
+    },
+    {
+      "id": "81e97776c756e72aa13d",
+      "name": "방진가대",
+      "spec": "450~710용",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 25,
+        "cells": {
+          "name": "A25",
+          "spec": "B25",
+          "unit": "C25",
+          "quantity": "D25",
+          "unitPrice": "K25"
+        },
+        "location": "내역서_GHP!D25",
+        "quote": "A25: 방진가대 | B25: 450~710용 | C25: 대 | D25: 1"
+      }
+    },
+    {
+      "id": "0fe1281b80de6fd9a72e",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 6.35mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 42,
+        "cells": {
+          "name": "A42",
+          "spec": "B42",
+          "unit": "C42",
+          "quantity": "D42",
+          "unitPrice": "K42"
+        },
+        "location": "내역서_GHP!D42",
+        "quote": "A42: 동배관(L-TYPE) | B42: Ø 6.35mm | C42: M | D42: 34"
+      }
+    },
+    {
+      "id": "4aeb5b5bc7d1b1445157",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 9.52mm",
+      "unit": "M",
+      "quantity": 83,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 43,
+        "cells": {
+          "name": "A43",
+          "spec": "B43",
+          "unit": "C43",
+          "quantity": "D43",
+          "unitPrice": "K43"
+        },
+        "location": "내역서_GHP!D43",
+        "quote": "A43: 동배관(L-TYPE) | B43: Ø 9.52mm | C43: M | D43: 83"
+      }
+    },
+    {
+      "id": "72aed3bd1bcfced37faa",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 12.70mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 44,
+        "cells": {
+          "name": "A44",
+          "spec": "B44",
+          "unit": "C44",
+          "quantity": "D44",
+          "unitPrice": "K44"
+        },
+        "location": "내역서_GHP!D44",
+        "quote": "A44: 동배관(L-TYPE) | B44: Ø 12.70mm | C44: M | D44: 34"
+      }
+    },
+    {
+      "id": "339071b3e2b5e158ab28",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 15.88mm",
+      "unit": "M",
+      "quantity": 97,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 45,
+        "cells": {
+          "name": "A45",
+          "spec": "B45",
+          "unit": "C45",
+          "quantity": "D45",
+          "unitPrice": "K45"
+        },
+        "location": "내역서_GHP!D45",
+        "quote": "A45: 동배관(L-TYPE) | B45: Ø 15.88mm | C45: M | D45: 97"
+      }
+    },
+    {
+      "id": "ff5afe4a83b96edc9672",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 19.05mm",
+      "unit": "M",
+      "quantity": 22,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 46,
+        "cells": {
+          "name": "A46",
+          "spec": "B46",
+          "unit": "C46",
+          "quantity": "D46",
+          "unitPrice": "K46"
+        },
+        "location": "내역서_GHP!D46",
+        "quote": "A46: 동배관(L-TYPE) | B46: Ø 19.05mm | C46: M | D46: 22"
+      }
+    },
+    {
+      "id": "63c0b5a2ee08f77ce335",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 22.22mm",
+      "unit": "M",
+      "quantity": 8,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 47,
+        "cells": {
+          "name": "A47",
+          "spec": "B47",
+          "unit": "C47",
+          "quantity": "D47",
+          "unitPrice": "K47"
+        },
+        "location": "내역서_GHP!D47",
+        "quote": "A47: 동배관(L-TYPE) | B47: Ø 22.22mm | C47: M | D47: 8"
+      }
+    },
+    {
+      "id": "184f5a44226ae105396b",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 28.58mm",
+      "unit": "M",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 48,
+        "cells": {
+          "name": "A48",
+          "spec": "B48",
+          "unit": "C48",
+          "quantity": "D48",
+          "unitPrice": "K48"
+        },
+        "location": "내역서_GHP!D48",
+        "quote": "A48: 동배관(L-TYPE) | B48: Ø 28.58mm | C48: M | D48: 13"
+      }
+    },
+    {
+      "id": "604b72c6f2af0c4cc63f",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 34.92mm",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 49,
+        "cells": {
+          "name": "A49",
+          "spec": "B49",
+          "unit": "C49",
+          "quantity": "D49",
+          "unitPrice": "K49"
+        },
+        "location": "내역서_GHP!D49",
+        "quote": "A49: 동배관(L-TYPE) | B49: Ø 34.92mm | C49: M | D49: 29"
+      }
+    },
+    {
+      "id": "0f4787896803c39a9e9e",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 6.35mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 50,
+        "cells": {
+          "name": "A50",
+          "spec": "B50",
+          "unit": "C50",
+          "quantity": "D50",
+          "unitPrice": "K50"
+        },
+        "location": "내역서_GHP!D50",
+        "quote": "A50: EPDM 고무발포 관보온 | B50: Ø 6.35mm | C50: M | D50: 34"
+      }
+    },
+    {
+      "id": "282bf9686afb9482eb88",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 9.52mm",
+      "unit": "M",
+      "quantity": 83,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 51,
+        "cells": {
+          "name": "A51",
+          "spec": "B51",
+          "unit": "C51",
+          "quantity": "D51",
+          "unitPrice": "K51"
+        },
+        "location": "내역서_GHP!D51",
+        "quote": "A51: EPDM 고무발포 관보온 | B51: Ø 9.52mm | C51: M | D51: 83"
+      }
+    },
+    {
+      "id": "64b48a4e0230ab863ee0",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 12.70mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 52,
+        "cells": {
+          "name": "A52",
+          "spec": "B52",
+          "unit": "C52",
+          "quantity": "D52",
+          "unitPrice": "K52"
+        },
+        "location": "내역서_GHP!D52",
+        "quote": "A52: EPDM 고무발포 관보온 | B52: Ø 12.70mm | C52: M | D52: 34"
+      }
+    },
+    {
+      "id": "ff0581cdf103e2e4ef4b",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 15.88mm",
+      "unit": "M",
+      "quantity": 97,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 53,
+        "cells": {
+          "name": "A53",
+          "spec": "B53",
+          "unit": "C53",
+          "quantity": "D53",
+          "unitPrice": "K53"
+        },
+        "location": "내역서_GHP!D53",
+        "quote": "A53: EPDM 고무발포 관보온 | B53: Ø 15.88mm | C53: M | D53: 97"
+      }
+    },
+    {
+      "id": "a4fd069ff2aebaafb6ef",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 19.05mm",
+      "unit": "M",
+      "quantity": 22,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 54,
+        "cells": {
+          "name": "A54",
+          "spec": "B54",
+          "unit": "C54",
+          "quantity": "D54",
+          "unitPrice": "K54"
+        },
+        "location": "내역서_GHP!D54",
+        "quote": "A54: EPDM 고무발포 관보온 | B54: Ø 19.05mm | C54: M | D54: 22"
+      }
+    },
+    {
+      "id": "bfba6a46490ec243641c",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 22.22mm",
+      "unit": "M",
+      "quantity": 8,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 55,
+        "cells": {
+          "name": "A55",
+          "spec": "B55",
+          "unit": "C55",
+          "quantity": "D55",
+          "unitPrice": "K55"
+        },
+        "location": "내역서_GHP!D55",
+        "quote": "A55: EPDM 고무발포 관보온 | B55: Ø 22.22mm | C55: M | D55: 8"
+      }
+    },
+    {
+      "id": "077122ba7d5624af310d",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 28.58mm",
+      "unit": "M",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 56,
+        "cells": {
+          "name": "A56",
+          "spec": "B56",
+          "unit": "C56",
+          "quantity": "D56",
+          "unitPrice": "K56"
+        },
+        "location": "내역서_GHP!D56",
+        "quote": "A56: EPDM 고무발포 관보온 | B56: Ø 28.58mm | C56: M | D56: 13"
+      }
+    },
+    {
+      "id": "0264bd105ae14e422c33",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 34.92mm",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 57,
+        "cells": {
+          "name": "A57",
+          "spec": "B57",
+          "unit": "C57",
+          "quantity": "D57",
+          "unitPrice": "K57"
+        },
+        "location": "내역서_GHP!D57",
+        "quote": "A57: EPDM 고무발포 관보온 | B57: Ø 34.92mm | C57: M | D57: 29"
+      }
+    },
+    {
+      "id": "fa16855b48431bf61028",
+      "name": "동관 부속자재 일체",
+      "spec": "관의 10%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 58,
+        "cells": {
+          "name": "A58",
+          "spec": "B58",
+          "unit": "C58",
+          "quantity": "D58",
+          "unitPrice": "K58"
+        },
+        "location": "내역서_GHP!D58",
+        "quote": "A58: 동관 부속자재 일체 | B58: 관의 10% | C58: 식 | D58: 1"
+      }
+    },
+    {
+      "id": "6d14867ba334e1173add",
+      "name": "PVC 파이프",
+      "spec": "25A",
+      "unit": "M",
+      "quantity": 101,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 59,
+        "cells": {
+          "name": "A59",
+          "spec": "B59",
+          "unit": "C59",
+          "quantity": "D59",
+          "unitPrice": "K59"
+        },
+        "location": "내역서_GHP!D59",
+        "quote": "A59: PVC 파이프 | B59: 25A | C59: M | D59: 101"
+      }
+    },
+    {
+      "id": "35744da7abe819e8ef0a",
+      "name": "PVC 파이프",
+      "spec": "50A",
+      "unit": "M",
+      "quantity": 58,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 60,
+        "cells": {
+          "name": "A60",
+          "spec": "B60",
+          "unit": "C60",
+          "quantity": "D60",
+          "unitPrice": "K60"
+        },
+        "location": "내역서_GHP!D60",
+        "quote": "A60: PVC 파이프 | B60: 50A | C60: M | D60: 58"
+      }
+    },
+    {
+      "id": "93a9b9a4414c2de77437",
+      "name": "PVC 보온재(아티론)",
+      "spec": "25A",
+      "unit": "M",
+      "quantity": 101,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 61,
+        "cells": {
+          "name": "A61",
+          "spec": "B61",
+          "unit": "C61",
+          "quantity": "D61",
+          "unitPrice": "K61"
+        },
+        "location": "내역서_GHP!D61",
+        "quote": "A61: PVC 보온재(아티론) | B61: 25A | C61: M | D61: 101"
+      }
+    },
+    {
+      "id": "bfbd3b0f40ad290b60ed",
+      "name": "PVC 보온재(아티론)",
+      "spec": "50A",
+      "unit": "M",
+      "quantity": 58,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 62,
+        "cells": {
+          "name": "A62",
+          "spec": "B62",
+          "unit": "C62",
+          "quantity": "D62",
+          "unitPrice": "K62"
+        },
+        "location": "내역서_GHP!D62",
+        "quote": "A62: PVC 보온재(아티론) | B62: 50A | C62: M | D62: 58"
+      }
+    },
+    {
+      "id": "02aafe61d0200464a289",
+      "name": "PVC관 부속자재 일체",
+      "spec": "관의 10%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 63,
+        "cells": {
+          "name": "A63",
+          "spec": "B63",
+          "unit": "C63",
+          "quantity": "D63",
+          "unitPrice": "K63"
+        },
+        "location": "내역서_GHP!D63",
+        "quote": "A63: PVC관 부속자재 일체 | B63: 관의 10% | C63: 식 | D63: 1"
+      }
+    },
+    {
+      "id": "30eddb1e7ff18dd54c4d",
+      "name": "불연CD관",
+      "spec": "16C(불연) 실내용",
+      "unit": "M",
+      "quantity": 405,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 64,
+        "cells": {
+          "name": "A64",
+          "spec": "B64",
+          "unit": "C64",
+          "quantity": "D64",
+          "unitPrice": "K64"
+        },
+        "location": "내역서_GHP!D64",
+        "quote": "A64: 불연CD관 | B64: 16C(불연) 실내용 | C64: M | D64: 405"
+      }
+    },
+    {
+      "id": "feb791683445cbfc85a3",
+      "name": "CABLE(통신선)",
+      "spec": "VCTF 2C*1.5SQ",
+      "unit": "M",
+      "quantity": 420,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 65,
+        "cells": {
+          "name": "A65",
+          "spec": "B65",
+          "unit": "C65",
+          "quantity": "D65",
+          "unitPrice": "K65"
+        },
+        "location": "내역서_GHP!D65",
+        "quote": "A65: CABLE(통신선) | B65: VCTF 2C*1.5SQ | C65: M | D65: 420"
+      }
+    },
+    {
+      "id": "33bc21b96f079948e379",
+      "name": "CABLE",
+      "spec": "22AWG*2C",
+      "unit": "M",
+      "quantity": 260,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 66,
+        "cells": {
+          "name": "A66",
+          "spec": "B66",
+          "unit": "C66",
+          "quantity": "D66",
+          "unitPrice": "K66"
+        },
+        "location": "내역서_GHP!D66",
+        "quote": "A66: CABLE | B66: 22AWG*2C | C66: M | D66: 260"
+      }
+    },
+    {
+      "id": "dca0f13892468e328a00",
+      "name": "전선관 부속자재 일체",
+      "spec": "관의 10%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 67,
+        "cells": {
+          "name": "A67",
+          "spec": "B67",
+          "unit": "C67",
+          "quantity": "D67",
+          "unitPrice": "K67"
+        },
+        "location": "내역서_GHP!D67",
+        "quote": "A67: 전선관 부속자재 일체 | B67: 관의 10% | C67: 식 | D67: 1"
+      }
+    },
+    {
+      "id": "6e092ed61b7f55c99da5",
+      "name": "전산볼트",
+      "spec": "3/8\"",
+      "unit": "M",
+      "quantity": 100,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 68,
+        "cells": {
+          "name": "A68",
+          "spec": "B68",
+          "unit": "C68",
+          "quantity": "D68",
+          "unitPrice": "K68"
+        },
+        "location": "내역서_GHP!D68",
+        "quote": "A68: 전산볼트 | B68: 3/8\" | C68: M | D68: 100"
+      }
+    },
+    {
+      "id": "9ebcb48e11e48178070b",
+      "name": "셋트앙카",
+      "spec": "3/8\"*70mm",
+      "unit": "EA",
+      "quantity": 100,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 69,
+        "cells": {
+          "name": "A69",
+          "spec": "B69",
+          "unit": "C69",
+          "quantity": "D69",
+          "unitPrice": "K69"
+        },
+        "location": "내역서_GHP!D69",
+        "quote": "A69: 셋트앙카 | B69: 3/8\"*70mm | C69: EA | D69: 100"
+      }
+    },
+    {
+      "id": "d090dd0810d93e6c1eb6",
+      "name": "스트롱앙카",
+      "spec": "3/8\"",
+      "unit": "EA",
+      "quantity": 100,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 70,
+        "cells": {
+          "name": "A70",
+          "spec": "B70",
+          "unit": "C70",
+          "quantity": "D70",
+          "unitPrice": "K70"
+        },
+        "location": "내역서_GHP!D70",
+        "quote": "A70: 스트롱앙카 | B70: 3/8\" | C70: EA | D70: 100"
+      }
+    },
+    {
+      "id": "8db586f02eabaeea0420",
+      "name": "산소",
+      "spec": "",
+      "unit": "병",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 71,
+        "cells": {
+          "name": "A71",
+          "unit": "C71",
+          "quantity": "D71",
+          "unitPrice": "K71"
+        },
+        "location": "내역서_GHP!D71",
+        "quote": "A71: 산소 | C71: 병 | D71: 2"
+      }
+    },
+    {
+      "id": "51e9275b47cdb6ece4ab",
+      "name": "LPG",
+      "spec": "",
+      "unit": "병",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 72,
+        "cells": {
+          "name": "A72",
+          "unit": "C72",
+          "quantity": "D72",
+          "unitPrice": "K72"
+        },
+        "location": "내역서_GHP!D72",
+        "quote": "A72: LPG | C72: 병 | D72: 1"
+      }
+    },
+    {
+      "id": "a0b582b511cf88b909f8",
+      "name": "질소",
+      "spec": "",
+      "unit": "병",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 73,
+        "cells": {
+          "name": "A73",
+          "unit": "C73",
+          "quantity": "D73",
+          "unitPrice": "K73"
+        },
+        "location": "내역서_GHP!D73",
+        "quote": "A73: 질소 | C73: 병 | D73: 2"
+      }
+    },
+    {
+      "id": "f952388c3036b719fc12",
+      "name": "용접봉 EX-BCUP5",
+      "spec": "3.2￠ * 500mm (은 5%)",
+      "unit": "KG",
+      "quantity": 1.5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 74,
+        "cells": {
+          "name": "A74",
+          "spec": "B74",
+          "unit": "C74",
+          "quantity": "D74",
+          "unitPrice": "K74"
+        },
+        "location": "내역서_GHP!D74",
+        "quote": "A74: 용접봉 EX-BCUP5 | B74: 3.2￠ * 500mm (은 5%) | C74: KG | D74: 1.5"
+      }
+    },
+    {
+      "id": "8ef7e21d34b393ef5e71",
+      "name": "냉매(R410A)",
+      "spec": "10kg",
+      "unit": "통",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 75,
+        "cells": {
+          "name": "A75",
+          "spec": "B75",
+          "unit": "C75",
+          "quantity": "D75",
+          "unitPrice": "K75"
+        },
+        "location": "내역서_GHP!D75",
+        "quote": "A75: 냉매(R410A) | B75: 10kg | C75: 통 | D75: 2"
+      }
+    },
+    {
+      "id": "dc47ec3d853c5a92814b",
+      "name": "실외기 배관 TRAY+커버 세트",
+      "spec": "200*150*300, SUS커버",
+      "unit": "M",
+      "quantity": 5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 76,
+        "cells": {
+          "name": "A76",
+          "spec": "B76",
+          "unit": "C76",
+          "quantity": "D76",
+          "unitPrice": "K76"
+        },
+        "location": "내역서_GHP!D76",
+        "quote": "A76: 실외기 배관 TRAY+커버 세트 | B76: 200*150*300, SUS커버 | C76: M | D76: 5"
+      }
+    },
+    {
+      "id": "6a1bb6750d88f8018ace",
+      "name": "DMS세팅",
+      "spec": "DMS IP연결 세팅",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 77,
+        "cells": {
+          "name": "A77",
+          "spec": "B77",
+          "unit": "C77",
+          "quantity": "D77",
+          "unitPrice": "K77"
+        },
+        "location": "내역서_GHP!D77",
+        "quote": "A77: DMS세팅 | B77: DMS IP연결 세팅 | C77: 식 | D77: 1"
+      }
+    },
+    {
+      "id": "5f0920cb16ff01e0e934",
+      "name": "이동식 비계",
+      "spec": "소형",
+      "unit": "SET",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 78,
+        "cells": {
+          "name": "A78",
+          "spec": "B78",
+          "unit": "C78",
+          "quantity": "D78",
+          "unitPrice": "K78"
+        },
+        "location": "내역서_GHP!D78",
+        "quote": "A78: 이동식 비계 | B78: 소형 | C78: SET | D78: 1"
+      }
+    },
+    {
+      "id": "d19c743ac16e12076345",
+      "name": "크레인",
+      "spec": "50TON",
+      "unit": "일",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 79,
+        "cells": {
+          "name": "A79",
+          "spec": "B79",
+          "unit": "C79",
+          "quantity": "D79",
+          "unitPrice": "K79"
+        },
+        "location": "내역서_GHP!D79",
+        "quote": "A79: 크레인 | B79: 50TON | C79: 일 | D79: 1"
+      }
+    },
+    {
+      "id": "e39622b6746ff3a6c56d",
+      "name": "인건비",
+      "spec": "기계설비공",
+      "unit": "인",
+      "quantity": 6,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 80,
+        "cells": {
+          "name": "A80",
+          "spec": "B80",
+          "unit": "C80",
+          "quantity": "D80",
+          "unitPrice": "K80"
+        },
+        "location": "내역서_GHP!D80",
+        "quote": "A80: 인건비 | B80: 기계설비공 | C80: 인 | D80: 6"
+      }
+    },
+    {
+      "id": "629dde03191cae9dbd13",
+      "name": "인건비",
+      "spec": "용접공",
+      "unit": "인",
+      "quantity": 6,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 81,
+        "cells": {
+          "name": "A81",
+          "spec": "B81",
+          "unit": "C81",
+          "quantity": "D81",
+          "unitPrice": "K81"
+        },
+        "location": "내역서_GHP!D81",
+        "quote": "A81: 인건비 | B81: 용접공 | C81: 인 | D81: 6"
+      }
+    },
+    {
+      "id": "57ba43883f81b207b266",
+      "name": "인건비",
+      "spec": "배관공",
+      "unit": "인",
+      "quantity": 5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 82,
+        "cells": {
+          "name": "A82",
+          "spec": "B82",
+          "unit": "C82",
+          "quantity": "D82",
+          "unitPrice": "K82"
+        },
+        "location": "내역서_GHP!D82",
+        "quote": "A82: 인건비 | B82: 배관공 | C82: 인 | D82: 5"
+      }
+    },
+    {
+      "id": "e22318625c8634583c44",
+      "name": "인건비",
+      "spec": "보온공",
+      "unit": "인",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 83,
+        "cells": {
+          "name": "A83",
+          "spec": "B83",
+          "unit": "C83",
+          "quantity": "D83",
+          "unitPrice": "K83"
+        },
+        "location": "내역서_GHP!D83",
+        "quote": "A83: 인건비 | B83: 보온공 | C83: 인 | D83: 4"
+      }
+    },
+    {
+      "id": "ef0d1a9acb47961f8010",
+      "name": "인건비",
+      "spec": "보통인부",
+      "unit": "인",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 84,
+        "cells": {
+          "name": "A84",
+          "spec": "B84",
+          "unit": "C84",
+          "quantity": "D84",
+          "unitPrice": "K84"
+        },
+        "location": "내역서_GHP!D84",
+        "quote": "A84: 인건비 | B84: 보통인부 | C84: 인 | D84: 4"
+      }
+    },
+    {
+      "id": "f64cc12d9093b59a539d",
+      "name": "잡자재비 및 공구손료",
+      "spec": "",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 85,
+        "cells": {
+          "name": "A85",
+          "unit": "C85",
+          "quantity": "D85",
+          "unitPrice": "K85"
+        },
+        "location": "내역서_GHP!D85",
+        "quote": "A85: 잡자재비 및 공구손료 | C85: 식 | D85: 1"
+      }
+    },
+    {
+      "id": "0ad95de745c0007c2c33",
+      "name": "가스용 황동볼밸브",
+      "spec": "D 20",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 89,
+        "cells": {
+          "name": "A89",
+          "spec": "B89",
+          "unit": "C89",
+          "quantity": "D89",
+          "unitPrice": "K89"
+        },
+        "location": "내역서_GHP!D89",
+        "quote": "A89: 가스용 황동볼밸브 | B89: D 20 | C89: EA | D89: 1"
+      }
+    },
+    {
+      "id": "bcab315e3673d7f0b261",
+      "name": "플렉시블호스",
+      "spec": "저압용 D 20",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 90,
+        "cells": {
+          "name": "A90",
+          "spec": "B90",
+          "unit": "C90",
+          "quantity": "D90",
+          "unitPrice": "K90"
+        },
+        "location": "내역서_GHP!D90",
+        "quote": "A90: 플렉시블호스 | B90: 저압용 D 20 | C90: EA | D90: 1"
+      }
+    },
+    {
+      "id": "e70f93e2b258b6f9f526",
+      "name": "잡재료비",
+      "spec": "자재의 25%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 91,
+        "cells": {
+          "name": "A91",
+          "spec": "B91",
+          "unit": "C91",
+          "quantity": "D91",
+          "unitPrice": "K91"
+        },
+        "location": "내역서_GHP!D91",
+        "quote": "A91: 잡재료비 | B91: 자재의 25% | C91: 식 | D91: 1"
+      }
+    },
+    {
+      "id": "c2fc9d27b8a5a6bc0e64",
+      "name": "기밀시험",
+      "spec": "저압",
+      "unit": "개소",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 92,
+        "cells": {
+          "name": "A92",
+          "spec": "B92",
+          "unit": "C92",
+          "quantity": "D92",
+          "unitPrice": "K92"
+        },
+        "location": "내역서_GHP!D92",
+        "quote": "A92: 기밀시험 | B92: 저압 | C92: 개소 | D92: 1"
+      }
+    },
+    {
+      "id": "508a7b48eeec7a0dc256",
+      "name": "기술검토 및 완성검사(수수료포함) 한국가스안전공사",
+      "spec": "",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 93,
+        "cells": {
+          "name": "A93",
+          "unit": "C93",
+          "quantity": "D93",
+          "unitPrice": "K93"
+        },
+        "location": "내역서_GHP!D93",
+        "quote": "A93: 기술검토 및 완성검사(수수료포함) 한국가스안전공사 | C93: 식 | D93: 1"
+      }
+    },
+    {
+      "id": "52944950b00b6e71c525",
+      "name": "가스기사",
+      "spec": "",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 94,
+        "cells": {
+          "name": "A94",
+          "unit": "C94",
+          "quantity": "D94",
+          "unitPrice": "K94"
+        },
+        "location": "내역서_GHP!D94",
+        "quote": "A94: 가스기사 | C94: 인 | D94: 1"
+      }
+    },
+    {
+      "id": "95bbf62ecdb7f0cb731b",
+      "name": "공구손료",
+      "spec": "노무비의 3%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 95,
+        "cells": {
+          "name": "A95",
+          "spec": "B95",
+          "unit": "C95",
+          "quantity": "D95",
+          "unitPrice": "K95"
+        },
+        "location": "내역서_GHP!D95",
+        "quote": "A95: 공구손료 | B95: 노무비의 3% | C95: 식 | D95: 1"
+      }
+    },
+    {
+      "id": "459258594c932c10a69e",
+      "name": "인건비",
+      "spec": "기계설비공",
+      "unit": "인",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 98,
+        "cells": {
+          "name": "A98",
+          "spec": "B98",
+          "unit": "C98",
+          "quantity": "D98",
+          "unitPrice": "K98"
+        },
+        "location": "내역서_GHP!D98",
+        "quote": "A98: 인건비 | B98: 기계설비공 | C98: 인 | D98: 2"
+      }
+    },
+    {
+      "id": "1dbdd59d2b1f7cd8725f",
+      "name": "인건비",
+      "spec": "용접공",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 99,
+        "cells": {
+          "name": "A99",
+          "spec": "B99",
+          "unit": "C99",
+          "quantity": "D99",
+          "unitPrice": "K99"
+        },
+        "location": "내역서_GHP!D99",
+        "quote": "A99: 인건비 | B99: 용접공 | C99: 인 | D99: 1"
+      }
+    },
+    {
+      "id": "bdcae09fb5d1019e7dc6",
+      "name": "인건비",
+      "spec": "배관공",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 100,
+        "cells": {
+          "name": "A100",
+          "spec": "B100",
+          "unit": "C100",
+          "quantity": "D100",
+          "unitPrice": "K100"
+        },
+        "location": "내역서_GHP!D100",
+        "quote": "A100: 인건비 | B100: 배관공 | C100: 인 | D100: 1"
+      }
+    },
+    {
+      "id": "db5e9c009e0b4d1e6221",
+      "name": "인건비",
+      "spec": "보통인부",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 101,
+        "cells": {
+          "name": "A101",
+          "spec": "B101",
+          "unit": "C101",
+          "quantity": "D101",
+          "unitPrice": "K101"
+        },
+        "location": "내역서_GHP!D101",
+        "quote": "A101: 인건비 | B101: 보통인부 | C101: 인 | D101: 1"
+      }
+    },
+    {
+      "id": "e8351e30ee6cab550e6b",
+      "name": "잡자재비 및 공구손료",
+      "spec": "",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 102,
+        "cells": {
+          "name": "A102",
+          "unit": "C102",
+          "quantity": "D102",
+          "unitPrice": "K102"
+        },
+        "location": "내역서_GHP!D102",
+        "quote": "A102: 잡자재비 및 공구손료 | C102: 식 | D102: 1"
+      }
+    },
+    {
+      "id": "5096f61396927d7514b9",
+      "name": "바닥보양작업",
+      "spec": "",
+      "unit": "M2",
+      "quantity": 60,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 105,
+        "cells": {
+          "name": "A105",
+          "unit": "C105",
+          "quantity": "D105",
+          "unitPrice": "K105"
+        },
+        "location": "내역서_GHP!D105",
+        "quote": "A105: 바닥보양작업 | C105: M2 | D105: 60"
+      }
+    }
+  ],
+  "execution": {
+    "status": "complete",
+    "totalPages": 8,
+    "completedPages": 8,
+    "failedPages": 0,
+    "limitedPages": 4,
+    "startedAt": "2026-12-21T04:41:57.163Z",
+    "finishedAt": "2026-12-21T04:42:18.722Z"
+  },
+  "usage": {
+    "requests": 6,
+    "promptTokens": 10679,
+    "completionTokens": 1664,
+    "totalTokens": 12343,
+    "unknownUsageRequests": 0,
+    "calls": [
+      {
+        "page": 2,
+        "tableId": "t1-after-0",
+        "regionId": "after",
+        "rows": [
+          2
+        ],
+        "stage": "ghp-rows",
+        "status": 200,
+        "finishReason": "stop",
+        "durationMs": 8736,
+        "usage": {
+          "prompt_tokens": 1361,
+          "completion_tokens": 158,
+          "total_tokens": 1519
+        }
+      },
+      {
+        "page": 2,
+        "tableId": "t1-after-0",
+        "regionId": "after",
+        "rows": [
+          2
+        ],
+        "stage": "ghp-rows",
+        "status": 200,
+        "finishReason": "stop",
+        "durationMs": 1250,
+        "usage": {
+          "prompt_tokens": 1374,
+          "completion_tokens": 183,
+          "total_tokens": 1557
+        }
+      },
+      {
+        "page": 2,
+        "tableId": "t1-after-1",
+        "regionId": "after",
+        "rows": [
+          2,
+          3,
+          4
+        ],
+        "stage": "ghp-rows",
+        "status": 200,
+        "finishReason": "stop",
+        "durationMs": 2082,
+        "usage": {
+          "prompt_tokens": 1978,
+          "completion_tokens": 313,
+          "total_tokens": 2291
+        }
+      },
+      {
+        "page": 2,
+        "tableId": "t1-after-1",
+        "regionId": "after",
+        "rows": [
+          2,
+          3,
+          4
+        ],
+        "stage": "ghp-rows",
+        "status": 200,
+        "finishReason": "stop",
+        "durationMs": 2126,
+        "usage": {
+          "prompt_tokens": 1991,
+          "completion_tokens": 313,
+          "total_tokens": 2304
+        }
+      },
+      {
+        "page": 2,
+        "tableId": "t1-after-1",
+        "regionId": "after",
+        "rows": [
+          5,
+          6,
+          7
+        ],
+        "stage": "ghp-rows",
+        "status": 200,
+        "finishReason": "stop",
+        "durationMs": 2193,
+        "usage": {
+          "prompt_tokens": 1981,
+          "completion_tokens": 347,
+          "total_tokens": 2328
+        }
+      },
+      {
+        "page": 2,
+        "tableId": "t1-after-1",
+        "regionId": "after",
+        "rows": [
+          5,
+          6,
+          7
+        ],
+        "stage": "ghp-rows",
+        "status": 200,
+        "finishReason": "stop",
+        "durationMs": 2229,
+        "usage": {
+          "prompt_tokens": 1994,
+          "completion_tokens": 350,
+          "total_tokens": 2344
+        }
+      }
+    ]
+  },
+  "page2Source": {
+    "geometry": {
+      "width": 2400,
+      "height": 1697,
+      "tables": [
+        {
+          "id": "t0",
+          "bbox": [
+            0.14125,
+            0.14967589864466707,
+            0.7604166666666666,
+            0.427224513847967
+          ],
+          "rows": [
+            [
+              0.14125,
+              0.14967589864466707,
+              0.7604166666666666,
+              0.18267530936947554
+            ],
+            [
+              0.14125,
+              0.18267530936947554,
+              0.7604166666666666,
+              0.2168532704773129
+            ],
+            [
+              0.14125,
+              0.2168532704773129,
+              0.7604166666666666,
+              0.25987035945786685
+            ],
+            [
+              0.14125,
+              0.25987035945786685,
+              0.7604166666666666,
+              0.2922804949911609
+            ],
+            [
+              0.14125,
+              0.2922804949911609,
+              0.7604166666666666,
+              0.3264584560989982
+            ],
+            [
+              0.14125,
+              0.3264584560989982,
+              0.7604166666666666,
+              0.3606364172068356
+            ],
+            [
+              0.14125,
+              0.3606364172068356,
+              0.7604166666666666,
+              0.3936358279316441
+            ],
+            [
+              0.14125,
+              0.3936358279316441,
+              0.7604166666666666,
+              0.427224513847967
+            ]
+          ]
+        },
+        {
+          "id": "t1",
+          "bbox": [
+            0.13708333333333333,
+            0.5904537418974661,
+            0.7666666666666667,
+            0.9027695934001179
+          ],
+          "rows": [
+            [
+              0.13708333333333333,
+              0.5904537418974661,
+              0.7666666666666667,
+              0.6093105480259281
+            ],
+            [
+              0.13708333333333333,
+              0.6093105480259281,
+              0.7666666666666667,
+              0.629345904537419
+            ],
+            [
+              0.13708333333333333,
+              0.629345904537419,
+              0.7666666666666667,
+              0.6452563347083088
+            ],
+            [
+              0.13708333333333333,
+              0.6452563347083088,
+              0.7666666666666667,
+              0.6611667648791986
+            ],
+            [
+              0.13708333333333333,
+              0.6611667648791986,
+              0.7666666666666667,
+              0.6741308190925162
+            ],
+            [
+              0.13708333333333333,
+              0.6741308190925162,
+              0.7666666666666667,
+              0.6965232763700648
+            ],
+            [
+              0.13708333333333333,
+              0.6965232763700648,
+              0.7666666666666667,
+              0.7507365939893931
+            ],
+            [
+              0.13708333333333333,
+              0.7507365939893931,
+              0.7666666666666667,
+              0.7690041249263406
+            ],
+            [
+              0.13708333333333333,
+              0.7690041249263406,
+              0.7666666666666667,
+              0.7902180318208604
+            ],
+            [
+              0.13708333333333333,
+              0.7902180318208604,
+              0.7666666666666667,
+              0.8061284619917501
+            ],
+            [
+              0.13708333333333333,
+              0.8061284619917501,
+              0.7666666666666667,
+              0.8220388921626399
+            ],
+            [
+              0.13708333333333333,
+              0.8220388921626399,
+              0.7666666666666667,
+              0.8385385975250442
+            ],
+            [
+              0.13708333333333333,
+              0.8385385975250442,
+              0.7666666666666667,
+              0.854449027695934
+            ],
+            [
+              0.13708333333333333,
+              0.854449027695934,
+              0.7666666666666667,
+              0.8703594578668238
+            ],
+            [
+              0.13708333333333333,
+              0.8703594578668238,
+              0.7666666666666667,
+              0.8868591632292281
+            ],
+            [
+              0.13708333333333333,
+              0.8868591632292281,
+              0.7666666666666667,
+              0.9027695934001179
+            ]
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "width": 1191,
+      "height": 842,
+      "originalDimensions": [
+        842,
+        1191
+      ],
+      "lines": [
+        {
+          "text": "변경전",
+          "bbox": [
+            0.21853904282115866,
+            0.09520907363420426,
+            0.2667853904282116,
+            0.11795705463182898
+          ]
+        },
+        {
+          "text": "변경후",
+          "bbox": [
+            0.21853904282115866,
+            0.5053753444180523,
+            0.2667853904282116,
+            0.528123325415677
+          ]
+        },
+        {
+          "text": "장 비 일 람 표",
+          "bbox": [
+            0.41722921914357686,
+            0.5379767612826604,
+            0.48731527455919393,
+            0.5536232220902613
+          ]
+        },
+        {
+          "text": "● 가스 히트 펌프 - (실외기)",
+          "bbox": [
+            0.14347607052896724,
+            0.5969717315914489,
+            0.20469237363560033,
+            0.6034910665083135
+          ]
+        },
+        {
+          "text": "성능",
+          "bbox": [
+            0.21622166246851385,
+            0.610632041567696,
+            0.22359596977329974,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "기 호",
+          "bbox": [
+            0.13833753148614608,
+            0.616902825415677,
+            0.14694334844668344,
+            0.6221182648456057
+          ]
+        },
+        {
+          "text": "수 량",
+          "bbox": [
+            0.15153652392947103,
+            0.616902825415677,
+            0.1601423408900084,
+            0.6221182648456057
+          ]
+        },
+        {
+          "text": "32",
+          "bbox": [
+            0.1408564231738035,
+            0.6322947494061758,
+            0.14515564399664146,
+            0.6375101888361046
+          ]
+        },
+        {
+          "text": "GHP",
+          "bbox": [
+            0.13904282115869018,
+            0.6377104263657958,
+            0.14684483795130143,
+            0.6429258657957244
+          ]
+        },
+        {
+          "text": "1",
+          "bbox": [
+            0.15476070528967253,
+            0.6350025878859857,
+            0.15691031570109154,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "합계",
+          "bbox": [
+            0.13974811083123426,
+            0.6511071009501187,
+            0.14712241813602014,
+            0.6563225403800474
+          ]
+        },
+        {
+          "text": "1",
+          "bbox": [
+            0.15476070528967253,
+            0.6511071009501187,
+            0.15691031570109154,
+            0.6563225403800474
+          ]
+        },
+        {
+          "text": "참고",
+          "bbox": [
+            0.13934508816120908,
+            0.6834586448931116,
+            0.14671939546599494,
+            0.6886740843230403
+          ]
+        },
+        {
+          "text": "형 식",
+          "bbox": [
+            0.1683627204030227,
+            0.616902825415677,
+            0.17696853736356005,
+            0.6221182648456057
+          ]
+        },
+        {
+          "text": "실외기",
+          "bbox": [
+            0.1671536523929471,
+            0.6350025878859857,
+            0.17821511335012594,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "용 도",
+          "bbox": [
+            0.18780856423173803,
+            0.616902825415677,
+            0.1964143811922754,
+            0.6221182648456057
+          ]
+        },
+        {
+          "text": "냉,난방용",
+          "bbox": [
+            0.18397984886649874,
+            0.6350025878859857,
+            0.2001111460957179,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "냉방",
+          "bbox": [
+            0.20846347607052898,
+            0.6176154144893112,
+            0.21583778337531484,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "(kW)",
+          "bbox": [
+            0.20816120906801006,
+            0.6236011627078385,
+            0.21609965071368598,
+            0.6288166021377672
+          ]
+        },
+        {
+          "text": "90.0",
+          "bbox": [
+            0.20816120906801006,
+            0.6350025878859857,
+            0.21599272376154494,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "모델명",
+          "bbox": [
+            0.2469521410579345,
+            0.616902825415677,
+            0.25801360201511336,
+            0.6221182648456057
+          ]
+        },
+        {
+          "text": "난방",
+          "bbox": [
+            0.22377833753148613,
+            0.6176154144893112,
+            0.23115264483627204,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "(kW)",
+          "bbox": [
+            0.22357682619647354,
+            0.6236011627078385,
+            0.23151526784214946,
+            0.6288166021377672
+          ]
+        },
+        {
+          "text": "100.0",
+          "bbox": [
+            0.22287153652392946,
+            0.6350025878859857,
+            0.2328526616288833,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "AM320NXGGBH1",
+          "bbox": [
+            0.23768261964735515,
+            0.6350025878859857,
+            0.26722409487825355,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "소비 전력",
+          "bbox": [
+            0.27546599496221663,
+            0.610632041567696,
+            0.2914461192275399,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "냉방",
+          "bbox": [
+            0.2729471032745592,
+            0.6179004501187649,
+            0.28032141057934507,
+            0.6231158895486936
+          ]
+        },
+        {
+          "text": "난방",
+          "bbox": [
+            0.28624685138539047,
+            0.6179004501187649,
+            0.29362115869017635,
+            0.6231158895486936
+          ]
+        },
+        {
+          "text": "(kW) (kW)",
+          "bbox": [
+            0.27274559193954656,
+            0.6233161270783848,
+            0.29388302602854743,
+            0.6285315665083135
+          ]
+        },
+        {
+          "text": "1.49",
+          "bbox": [
+            0.27274559193954656,
+            0.6350025878859857,
+            0.28057710663308144,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "1.12",
+          "bbox": [
+            0.2859445843828715,
+            0.6350025878859857,
+            0.2937760990764064,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "- 1차측 전기용량(수전용량) 설계시에는 제품별",
+          "bbox": [
+            0.15385390428211587,
+            0.6797531817102137,
+            0.23223910411418974,
+            0.6849686211401425
+          ]
+        },
+        {
+          "text": "- 고효율제품사용",
+          "bbox": [
+            0.2469521410579345,
+            0.6797531817102137,
+            0.27616914693534844,
+            0.6849686211401425
+          ]
+        },
+        {
+          "text": "- 전원공사시 [MCCB & ELB] 를 동시 부착하세요.",
+          "bbox": [
+            0.1531486146095718,
+            0.6877341793349169,
+            0.23842141729638958,
+            0.6929496187648456
+          ]
+        },
+        {
+          "text": "- 통신선 : VCTF 0.75~1.25",
+          "bbox": [
+            0.24564231738035264,
+            0.6877341793349169,
+            0.2928784424853065,
+            0.6929496187648456
+          ]
+        },
+        {
+          "text": "운전 전류",
+          "bbox": [
+            0.3002518891687658,
+            0.610632041567696,
+            0.31623201343408897,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "연료 소비량",
+          "bbox": [
+            0.35133501259445843,
+            0.610632041567696,
+            0.37100229051217465,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "차단기 시동전류",
+          "bbox": [
+            0.32161209068010077,
+            0.614194986935867,
+            0.3487536523929471,
+            0.6194104263657958
+          ]
+        },
+        {
+          "text": "냉방 난방",
+          "bbox": [
+            0.2983375314861461,
+            0.6179004501187649,
+            0.31810478589420654,
+            0.6231158895486936
+          ]
+        },
+        {
+          "text": "냉방 난방",
+          "bbox": [
+            0.3523425692695214,
+            0.6179004501187649,
+            0.37079999999999996,
+            0.6231158895486936
+          ]
+        },
+        {
+          "text": "(A)",
+          "bbox": [
+            0.32453400503778335,
+            0.6197531817102138,
+            0.3297587019311503,
+            0.6249686211401425
+          ]
+        },
+        {
+          "text": "(A)",
+          "bbox": [
+            0.33874055415617127,
+            0.6197531817102138,
+            0.34396525104953823,
+            0.6249686211401425
+          ]
+        },
+        {
+          "text": "(A)",
+          "bbox": [
+            0.29944584382871536,
+            0.6233161270783848,
+            0.3046705407220823,
+            0.6285315665083135
+          ]
+        },
+        {
+          "text": "(A)",
+          "bbox": [
+            0.3118387909319899,
+            0.6233161270783848,
+            0.3170634878253568,
+            0.6285315665083135
+          ]
+        },
+        {
+          "text": "(kW) (kW)",
+          "bbox": [
+            0.3521410579345088,
+            0.6233161270783848,
+            0.37116262300587743,
+            0.6285315665083135
+          ]
+        },
+        {
+          "text": "7.7",
+          "bbox": [
+            0.29924433249370275,
+            0.6350025878859857,
+            0.30492623593618806,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "6.0",
+          "bbox": [
+            0.31163727959697735,
+            0.6350025878859857,
+            0.3173191830394626,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "20",
+          "bbox": [
+            0.32503778337531486,
+            0.6350025878859857,
+            0.3293370041981528,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "20",
+          "bbox": [
+            0.3391435768261965,
+            0.6350025878859857,
+            0.3434427976490344,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "배기량",
+          "bbox": [
+            0.4080604534005038,
+            0.6176154144893112,
+            0.4191219143576826,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "(ℓ)",
+          "bbox": [
+            0.41128463476070526,
+            0.6236011627078385,
+            0.4158935768261965,
+            0.6288166021377672
+          ]
+        },
+        {
+          "text": "종류",
+          "bbox": [
+            0.3855919395465995,
+            0.6206082885985749,
+            0.3929662468513854,
+            0.6258237280285036
+          ]
+        },
+        {
+          "text": "수냉입형 4사이클",
+          "bbox": [
+            0.37471032745591937,
+            0.6320097137767221,
+            0.40390152308984045,
+            0.6372251532066509
+          ]
+        },
+        {
+          "text": "61.7 62.7",
+          "bbox": [
+            0.3521410579345088,
+            0.6350025878859857,
+            0.37105569605373634,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "4기통 OHV",
+          "bbox": [
+            0.3800503778337531,
+            0.6381379798099762,
+            0.39845664903442485,
+            0.643353419239905
+          ]
+        },
+        {
+          "text": "엔진",
+          "bbox": [
+            0.4328463476070529,
+            0.610632041567696,
+            0.4402206549118388,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "정격출력 시동방식",
+          "bbox": [
+            0.4229722921914358,
+            0.6176154144893112,
+            0.4579727959697733,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "DC Starter",
+          "bbox": [
+            0.4417128463476071,
+            0.6218909489311163,
+            0.4595107371956339,
+            0.6271063883610452
+          ]
+        },
+        {
+          "text": "(kW)",
+          "bbox": [
+            0.4263979848866499,
+            0.6236011627078385,
+            0.43433642653232574,
+            0.6288166021377672
+          ]
+        },
+        {
+          "text": "2.237",
+          "bbox": [
+            0.4085642317380353,
+            0.6350025878859857,
+            0.4185453568429891,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "20.1",
+          "bbox": [
+            0.4263979848866499,
+            0.6350025878859857,
+            0.4342294995801847,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "윤활유",
+          "bbox": [
+            0.46629722921914357,
+            0.6176154144893112,
+            0.4773586901763225,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "종류",
+          "bbox": [
+            0.4681108312342569,
+            0.6236011627078385,
+            0.47548513853904284,
+            0.6288166021377672
+          ]
+        },
+        {
+          "text": "윤활유",
+          "bbox": [
+            0.48483627204030233,
+            0.6176154144893112,
+            0.4958977329974811,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "충진량(ℓ)",
+          "bbox": [
+            0.4825188916876574,
+            0.6236011627078385,
+            0.4981892947103274,
+            0.6288166021377672
+          ]
+        },
+        {
+          "text": "AC/DC변환",
+          "bbox": [
+            0.4409068010075567,
+            0.6320097137767221,
+            0.46026804450041986,
+            0.6372251532066509
+          ]
+        },
+        {
+          "text": "FL-10000G",
+          "bbox": [
+            0.4618639798488665,
+            0.6350025878859857,
+            0.4817598606213266,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "DC Starter",
+          "bbox": [
+            0.4417128463476071,
+            0.6381379798099762,
+            0.4595107371956339,
+            0.643353419239905
+          ]
+        },
+        {
+          "text": "37",
+          "bbox": [
+            0.4881612090680101,
+            0.6350025878859857,
+            0.492460429890848,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "압축기",
+          "bbox": [
+            0.5059949622166247,
+            0.610632041567696,
+            0.5170564231738035,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "종류",
+          "bbox": [
+            0.507808564231738,
+            0.6177579323040381,
+            0.515182871536524,
+            0.6229733717339667
+          ]
+        },
+        {
+          "text": "x 2",
+          "bbox": [
+            0.5090176322418136,
+            0.6218909489311163,
+            0.5141648984047019,
+            0.6271063883610452
+          ]
+        },
+        {
+          "text": "형식",
+          "bbox": [
+            0.52816120906801,
+            0.6179004501187649,
+            0.535535516372796,
+            0.6231158895486936
+          ]
+        },
+        {
+          "text": "x 2",
+          "bbox": [
+            0.5292695214105794,
+            0.6218909489311163,
+            0.5344167875734677,
+            0.6271063883610452
+          ]
+        },
+        {
+          "text": "송풍기",
+          "bbox": [
+            0.5447858942065491,
+            0.610632041567696,
+            0.555847355163728,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "출력 x n",
+          "bbox": [
+            0.5434760705289672,
+            0.6176154144893112,
+            0.5571738463476071,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "(W)",
+          "bbox": [
+            0.5473047858942066,
+            0.6237436805225653,
+            0.553362779177162,
+            0.6289591199524941
+          ]
+        },
+        {
+          "text": "풍량",
+          "bbox": [
+            0.5643324937027708,
+            0.6176154144893112,
+            0.5717068010075567,
+            0.62283085391924
+          ]
+        },
+        {
+          "text": "(CMM)",
+          "bbox": [
+            0.5623173803526449,
+            0.6237436805225653,
+            0.5737069983207389,
+            0.6289591199524941
+          ]
+        },
+        {
+          "text": "Scroll Comp Propeller (607x1)",
+          "bbox": [
+            0.5009571788413099,
+            0.6320097137767221,
+            0.5569082913518052,
+            0.6372251532066509
+          ]
+        },
+        {
+          "text": "x 3",
+          "bbox": [
+            0.5090176322418136,
+            0.6381379798099762,
+            0.5141648984047019,
+            0.643353419239905
+          ]
+        },
+        {
+          "text": "x 2",
+          "bbox": [
+            0.5292695214105794,
+            0.6381379798099762,
+            0.5344167875734677,
+            0.643353419239905
+          ]
+        },
+        {
+          "text": "+(693x1)",
+          "bbox": [
+            0.5426700251889169,
+            0.6381379798099762,
+            0.5579459026028547,
+            0.643353419239905
+          ]
+        },
+        {
+          "text": "372",
+          "bbox": [
+            0.564735516372796,
+            0.6350025878859857,
+            0.5711843484466835,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "냉매",
+          "bbox": [
+            0.5790428211586902,
+            0.614194986935867,
+            0.5864171284634762,
+            0.6194104263657958
+          ]
+        },
+        {
+          "text": "종류",
+          "bbox": [
+            0.5790428211586902,
+            0.6197531817102138,
+            0.5864171284634762,
+            0.6249686211401425
+          ]
+        },
+        {
+          "text": "배관",
+          "bbox": [
+            0.5982871536523929,
+            0.610632041567696,
+            0.6056614609571789,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "배선",
+          "bbox": [
+            0.626095717884131,
+            0.610632041567696,
+            0.6334700251889169,
+            0.6158474809976248
+          ]
+        },
+        {
+          "text": "전원사양",
+          "bbox": [
+            0.6519899244332493,
+            0.6109170771971497,
+            0.6667385390428212,
+            0.6161325166270785
+          ]
+        },
+        {
+          "text": "(ø/#/V/Hz)",
+          "bbox": [
+            0.6500755667506297,
+            0.6164752719714964,
+            0.6687251897565071,
+            0.6216907114014252
+          ]
+        },
+        {
+          "text": "액관/가스관 전원선 통신선",
+          "bbox": [
+            0.5922418136020151,
+            0.6173303788598575,
+            0.6441093198992442,
+            0.6231158895486936
+          ]
+        },
+        {
+          "text": "2",
+          "bbox": [
+            0.6443324937027708,
+            0.6225208752969121,
+            0.6458371914357682,
+            0.6261716116389549
+          ]
+        },
+        {
+          "text": "(접지별도)",
+          "bbox": [
+            0.651183879093199,
+            0.622189312351544,
+            0.6675301007556675,
+            0.6270570083135392
+          ]
+        },
+        {
+          "text": "(mm)",
+          "bbox": [
+            0.5974811083123426,
+            0.6230310914489311,
+            0.6070087136859781,
+            0.6282465308788598
+          ]
+        },
+        {
+          "text": "CV(mm 2 ) VCTF(mm)",
+          "bbox": [
+            0.6141057934508816,
+            0.6223783574821853,
+            0.6466310419815281,
+            0.6288499584323041
+          ]
+        },
+        {
+          "text": "R-410A 19.05/34.92",
+          "bbox": [
+            0.5760201511335012,
+            0.6350025878859857,
+            0.6127340495382032,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "4",
+          "bbox": [
+            0.6207556675062973,
+            0.6350025878859857,
+            0.6229052779177162,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "0.75~",
+          "bbox": [
+            0.6331486146095718,
+            0.6350025878859857,
+            0.6438966675062973,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "1/2/220/60",
+          "bbox": [
+            0.6495717884130983,
+            0.6320097137767221,
+            0.6692316918555835,
+            0.6372251532066509
+          ]
+        },
+        {
+          "text": "(접지별도)",
+          "bbox": [
+            0.651183879093199,
+            0.6382938254156769,
+            0.6675301007556675,
+            0.6431615213776722
+          ]
+        },
+        {
+          "text": "치수",
+          "bbox": [
+            0.6878589420654911,
+            0.611487148456057,
+            0.6952332493702771,
+            0.6167025878859858
+          ]
+        },
+        {
+          "text": "W x H x D",
+          "bbox": [
+            0.6830226700251889,
+            0.616902825415677,
+            0.7001126272040302,
+            0.6221182648456057
+          ]
+        },
+        {
+          "text": "(mm)",
+          "bbox": [
+            0.6867506297229219,
+            0.6224610201900237,
+            0.6962782350965575,
+            0.6276764596199524
+          ]
+        },
+        {
+          "text": "중량 법정 냉돈톤",
+          "bbox": [
+            0.7133501259445844,
+            0.614194986935867,
+            0.7427907036104114,
+            0.6194104263657958
+          ]
+        },
+        {
+          "text": "(kg)",
+          "bbox": [
+            0.713551637279597,
+            0.6197531817102138,
+            0.720402368597817,
+            0.6249686211401425
+          ]
+        },
+        {
+          "text": "(모듈)",
+          "bbox": [
+            0.7278589420654912,
+            0.6197531817102138,
+            0.7379986146095718,
+            0.6249686211401425
+          ]
+        },
+        {
+          "text": "1,660 x 2,245 x 880",
+          "bbox": [
+            0.6741561712846347,
+            0.6350025878859857,
+            0.709025583543241,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "870",
+          "bbox": [
+            0.7137531486146096,
+            0.6350025878859857,
+            0.7202019806884971,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "12.0(9.9)",
+          "bbox": [
+            0.724735516372796,
+            0.6350025878859857,
+            0.7410142997481108,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "비고",
+          "bbox": [
+            0.747808564231738,
+            0.616902825415677,
+            0.755182871536524,
+            0.6221182648456057
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.7504282115869018,
+            0.6350025878859857,
+            0.7526036322418136,
+            0.6402180273159145
+          ]
+        },
+        {
+          "text": "● 가스 히트 펌프 - (실내기)",
+          "bbox": [
+            0.14347607052896724,
+            0.757304273159145,
+            0.20469237363560033,
+            0.7638236080760096
+          ]
+        },
+        {
+          "text": "기 호",
+          "bbox": [
+            0.1388413098236776,
+            0.7779479560570072,
+            0.14744712678421495,
+            0.7831633954869359
+          ]
+        },
+        {
+          "text": "수 량",
+          "bbox": [
+            0.152544080604534,
+            0.778090473871734,
+            0.16114989756507136,
+            0.7833059133016628
+          ]
+        },
+        {
+          "text": "형 식",
+          "bbox": [
+            0.1848866498740554,
+            0.778090473871734,
+            0.19349246683459276,
+            0.7833059133016628
+          ]
+        },
+        {
+          "text": "용 도",
+          "bbox": [
+            0.2192443324937028,
+            0.778090473871734,
+            0.22785014945424015,
+            0.7833059133016628
+          ]
+        },
+        {
+          "text": "모 델 명",
+          "bbox": [
+            0.24826196473551637,
+            0.778090473871734,
+            0.2617864441645676,
+            0.7833059133016628
+          ]
+        },
+        {
+          "text": "냉방능력",
+          "bbox": [
+            0.28161209068010074,
+            0.7739574572446556,
+            0.29636070528967257,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "(kW)",
+          "bbox": [
+            0.28544080604534006,
+            0.7810833479809977,
+            0.293379247691016,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "난방능력",
+          "bbox": [
+            0.3048866498740554,
+            0.7739574572446556,
+            0.3196352644836272,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "(kW)",
+          "bbox": [
+            0.3087153652392947,
+            0.7810833479809977,
+            0.31665380688497063,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "송 풍 기",
+          "bbox": [
+            0.3519395465994962,
+            0.7713921365795724,
+            0.36792704450041985,
+            0.7766075760095013
+          ]
+        },
+        {
+          "text": "형 식",
+          "bbox": [
+            0.3297732997481108,
+            0.7812258657957245,
+            0.33961062552476906,
+            0.7864413052256533
+          ]
+        },
+        {
+          "text": "풍량(CMM)",
+          "bbox": [
+            0.3522418136020151,
+            0.7795156520190023,
+            0.3710057388748951,
+            0.784731091448931
+          ]
+        },
+        {
+          "text": "(강/약/미)",
+          "bbox": [
+            0.3520403022670025,
+            0.7850738467933492,
+            0.368942214945424,
+            0.7902892862232779
+          ]
+        },
+        {
+          "text": "전 원",
+          "bbox": [
+            0.4067506297229219,
+            0.7739574572446556,
+            0.4153564466834593,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "기외정압",
+          "bbox": [
+            0.37712846347607054,
+            0.7782329916864609,
+            0.3918770780856423,
+            0.7834484311163896
+          ]
+        },
+        {
+          "text": "(mmAq)",
+          "bbox": [
+            0.3797481108312342,
+            0.7822833456057008,
+            0.3896977010915197,
+            0.7859340819477434
+          ]
+        },
+        {
+          "text": "(ø / # / V /Hz)",
+          "bbox": [
+            0.39818639798488664,
+            0.7810833479809977,
+            0.4229935675902603,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "(표준/최대)",
+          "bbox": [
+            0.375919395465995,
+            0.7856439180522564,
+            0.39497091855583544,
+            0.7908593574821853
+          ]
+        },
+        {
+          "text": "중 량",
+          "bbox": [
+            0.42861460957178843,
+            0.7739574572446556,
+            0.43722042653232573,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "(kG)",
+          "bbox": [
+            0.4291183879093199,
+            0.7810833479809977,
+            0.4365295667506297,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "소비전력 (W)",
+          "bbox": [
+            0.44403022670025194,
+            0.778090473871734,
+            0.46606834424853066,
+            0.7833059133016628
+          ]
+        },
+        {
+          "text": "운전전류 (A)",
+          "bbox": [
+            0.47224181360201517,
+            0.7743850106888361,
+            0.4934466339210747,
+            0.7796004501187649
+          ]
+        },
+        {
+          "text": "(냉방/난방)",
+          "bbox": [
+            0.4732493702770781,
+            0.7813683836104514,
+            0.49230089336691857,
+            0.7865838230403801
+          ]
+        },
+        {
+          "text": "전 원 선",
+          "bbox": [
+            0.5011586901763224,
+            0.7739574572446556,
+            0.5146831696053736,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "2",
+          "bbox": [
+            0.5092191435768262,
+            0.7795755071258906,
+            0.5107238413098237,
+            0.7832262434679335
+          ]
+        },
+        {
+          "text": "CV (mm )",
+          "bbox": [
+            0.4994458438287154,
+            0.7810833479809977,
+            0.5163145717884131,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "통 신 선",
+          "bbox": [
+            0.5287657430730478,
+            0.7739574572446556,
+            0.5422902225020991,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "2",
+          "bbox": [
+            0.5428715365239294,
+            0.7795755071258906,
+            0.5443762342569269,
+            0.7832262434679335
+          ]
+        },
+        {
+          "text": "VCTF (mm )",
+          "bbox": [
+            0.5248362720403023,
+            0.7810833479809977,
+            0.5460669026028547,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "냉 매",
+          "bbox": [
+            0.5541561712846348,
+            0.778090473871734,
+            0.5627619882451722,
+            0.7833059133016628
+          ]
+        },
+        {
+          "text": "장 비 규 격",
+          "bbox": [
+            0.5771284634760705,
+            0.7739574572446556,
+            0.5955716062132662,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "(W X H X D)",
+          "bbox": [
+            0.5759193954659949,
+            0.7810833479809977,
+            0.5966965062972291,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "냉매배관(mm)",
+          "bbox": [
+            0.6151133501259446,
+            0.7739574572446556,
+            0.639389570109152,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "( 액관 / 가스관 )",
+          "bbox": [
+            0.6120906801007556,
+            0.7810833479809977,
+            0.6397553937867339,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "배 수 관",
+          "bbox": [
+            0.6545088161209068,
+            0.7739574572446556,
+            0.668033295549958,
+            0.7791728966745843
+          ]
+        },
+        {
+          "text": "(내경, mm)",
+          "bbox": [
+            0.6514861460957179,
+            0.7810833479809977,
+            0.6710022502099077,
+            0.7862987874109264
+          ]
+        },
+        {
+          "text": "비 고",
+          "bbox": [
+            0.7031738035264484,
+            0.778090473871734,
+            0.7117796204869857,
+            0.7833059133016628
+          ]
+        },
+        {
+          "text": "052",
+          "bbox": [
+            0.14055415617128464,
+            0.7929123266033253,
+            0.1470029882451721,
+            0.7981277660332542
+          ]
+        },
+        {
+          "text": "IU4",
+          "bbox": [
+            0.14075566750629723,
+            0.7986130391923991,
+            0.14652974979009237,
+            0.8038284786223278
+          ]
+        },
+        {
+          "text": "4",
+          "bbox": [
+            0.15536523929471033,
+            0.7961902363420428,
+            0.1575148497061293,
+            0.8014056757719715
+          ]
+        },
+        {
+          "text": "실내기(4-WAY)",
+          "bbox": [
+            0.17561712846347607,
+            0.7960477185273159,
+            0.2017406120906801,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "냉,난방용",
+          "bbox": [
+            0.2157178841309824,
+            0.7960477185273159,
+            0.23184918136020152,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "AM052BN4DBH1",
+          "bbox": [
+            0.2407052896725441,
+            0.7960477185273159,
+            0.26981905457598654,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "5.2",
+          "bbox": [
+            0.28634760705289675,
+            0.7961902363420428,
+            0.292029510495382,
+            0.8014056757719715
+          ]
+        },
+        {
+          "text": "6.0",
+          "bbox": [
+            0.31042821158690176,
+            0.7957626828978622,
+            0.3161101150293871,
+            0.800978122327791
+          ]
+        },
+        {
+          "text": "TURBO",
+          "bbox": [
+            0.3288664987405542,
+            0.7960477185273159,
+            0.3414249437447523,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "15.5/14.0/12.0",
+          "bbox": [
+            0.34639798488664986,
+            0.7933398800475059,
+            0.37296761376994125,
+            0.7985553194774347
+          ]
+        },
+        {
+          "text": "(Pa)",
+          "bbox": [
+            0.3560705289672544,
+            0.7994681460807601,
+            0.36335634424853064,
+            0.8046835855106889
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.38377833753148616,
+            0.7960477185273159,
+            0.385953758186398,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "1/2/220/60",
+          "bbox": [
+            0.40030226700251886,
+            0.7960477185273159,
+            0.41996217044500417,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "15.0",
+          "bbox": [
+            0.42881612090680105,
+            0.7960477185273159,
+            0.4366476356003358,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "34",
+          "bbox": [
+            0.4517884130982368,
+            0.7960477185273159,
+            0.45608763392107476,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "0.23",
+          "bbox": [
+            0.47889168765743073,
+            0.7960477185273159,
+            0.48672320235096556,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "2.5",
+          "bbox": [
+            0.5052896725440805,
+            0.7960477185273159,
+            0.5109715759865658,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "0.75 ~ 1.5",
+          "bbox": [
+            0.5255415617128463,
+            0.7960477185273159,
+            0.54443453736356,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "R-410A",
+          "bbox": [
+            0.55183879093199,
+            0.7960477185273159,
+            0.5653853937867338,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "840x204x840",
+          "bbox": [
+            0.5745088161209068,
+            0.7960477185273159,
+            0.5973876045340051,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "6.35 / 12.70",
+          "bbox": [
+            0.6152141057934509,
+            0.7960477185273159,
+            0.6370273064651554,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "VP25",
+          "bbox": [
+            0.6571284634760706,
+            0.7960477185273159,
+            0.6660181905961376,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "기타 표준 부속품 일체 구비",
+          "bbox": [
+            0.6835264483627205,
+            0.7960477185273159,
+            0.7290111754827876,
+            0.8012631579572447
+          ]
+        },
+        {
+          "text": "072",
+          "bbox": [
+            0.14055415617128464,
+            0.8091593574821853,
+            0.1470029882451721,
+            0.814374796912114
+          ]
+        },
+        {
+          "text": "IU4",
+          "bbox": [
+            0.14095717884130982,
+            0.814717552256532,
+            0.14673126112510496,
+            0.8199329916864608
+          ]
+        },
+        {
+          "text": "5",
+          "bbox": [
+            0.15536523929471033,
+            0.8122947494061757,
+            0.1575148497061293,
+            0.8175101888361045
+          ]
+        },
+        {
+          "text": "실내기(4-WAY)",
+          "bbox": [
+            0.17561712846347607,
+            0.8121522315914489,
+            0.2017406120906801,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "냉,난방용",
+          "bbox": [
+            0.2157178841309824,
+            0.8121522315914489,
+            0.23184918136020152,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "AM072BN4DBH1",
+          "bbox": [
+            0.2407052896725441,
+            0.8121522315914489,
+            0.26981905457598654,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "7.2",
+          "bbox": [
+            0.28634760705289675,
+            0.8122947494061757,
+            0.292029510495382,
+            0.8175101888361045
+          ]
+        },
+        {
+          "text": "8.1",
+          "bbox": [
+            0.31012594458438286,
+            0.8118671959619952,
+            0.3158078480268682,
+            0.8170826353919239
+          ]
+        },
+        {
+          "text": "TURBO",
+          "bbox": [
+            0.3288664987405542,
+            0.8121522315914489,
+            0.3414249437447523,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "17.5/16.0/14.0",
+          "bbox": [
+            0.34639798488664986,
+            0.809444393111639,
+            0.37296761376994125,
+            0.8146598325415677
+          ]
+        },
+        {
+          "text": "(Pa)",
+          "bbox": [
+            0.3560705289672544,
+            0.8155726591448931,
+            0.36335634424853064,
+            0.8207880985748218
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.38377833753148616,
+            0.8121522315914489,
+            0.385953758186398,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "1/2/220/60",
+          "bbox": [
+            0.40030226700251886,
+            0.8121522315914489,
+            0.41996217044500417,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "15.0",
+          "bbox": [
+            0.42881612090680105,
+            0.8121522315914489,
+            0.4366476356003358,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "42",
+          "bbox": [
+            0.4517884130982368,
+            0.8121522315914489,
+            0.45608763392107476,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "0.29",
+          "bbox": [
+            0.47889168765743073,
+            0.8121522315914489,
+            0.48672320235096556,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "2.5",
+          "bbox": [
+            0.5052896725440805,
+            0.8121522315914489,
+            0.5109715759865658,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "0.75 ~ 1.5",
+          "bbox": [
+            0.5255415617128463,
+            0.8121522315914489,
+            0.54443453736356,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "R-410A",
+          "bbox": [
+            0.55183879093199,
+            0.8121522315914489,
+            0.5653853937867338,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "840x204x840",
+          "bbox": [
+            0.5745088161209068,
+            0.8121522315914489,
+            0.5973876045340051,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "9.52 / 15.88",
+          "bbox": [
+            0.6152141057934509,
+            0.8121522315914489,
+            0.6370273064651554,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "VP25",
+          "bbox": [
+            0.6571284634760706,
+            0.8121522315914489,
+            0.6660181905961376,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "기타 표준 부속품 일체 구비",
+          "bbox": [
+            0.6835264483627205,
+            0.8121522315914489,
+            0.7290111754827876,
+            0.8173676710213776
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.38377833753148616,
+            0.828256744655582,
+            0.385953758186398,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "1/2/220/60",
+          "bbox": [
+            0.40030226700251886,
+            0.828256744655582,
+            0.41996217044500417,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "15.0",
+          "bbox": [
+            0.42881612090680105,
+            0.828256744655582,
+            0.4366476356003358,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "50",
+          "bbox": [
+            0.4517884130982368,
+            0.828256744655582,
+            0.45608763392107476,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "0.37",
+          "bbox": [
+            0.47889168765743073,
+            0.828256744655582,
+            0.48672320235096556,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "2.5",
+          "bbox": [
+            0.5052896725440805,
+            0.828256744655582,
+            0.5109715759865658,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "0.75 ~ 1.5",
+          "bbox": [
+            0.5255415617128463,
+            0.828256744655582,
+            0.54443453736356,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "R-410A",
+          "bbox": [
+            0.55183879093199,
+            0.828256744655582,
+            0.5653853937867338,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "840x204x840",
+          "bbox": [
+            0.5745088161209068,
+            0.828256744655582,
+            0.5973876045340051,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "9.52 / 15.88",
+          "bbox": [
+            0.6152141057934509,
+            0.828256744655582,
+            0.6370273064651554,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "VP25",
+          "bbox": [
+            0.6571284634760706,
+            0.828256744655582,
+            0.6660181905961376,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "기타 표준 부속품 일체 구비",
+          "bbox": [
+            0.6835264483627205,
+            0.828256744655582,
+            0.7290111754827876,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "083",
+          "bbox": [
+            0.14055415617128464,
+            0.8251213527315914,
+            0.1470029882451721,
+            0.8303367921615202
+          ]
+        },
+        {
+          "text": "IU4",
+          "bbox": [
+            0.14095717884130982,
+            0.8308220653206652,
+            0.14673126112510496,
+            0.8360375047505938
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.15536523929471033,
+            0.8283992624703087,
+            0.15754065994962216,
+            0.8336147019002376
+          ]
+        },
+        {
+          "text": "실내기(4-WAY)",
+          "bbox": [
+            0.17561712846347607,
+            0.828256744655582,
+            0.2017406120906801,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "냉,난방용",
+          "bbox": [
+            0.2157178841309824,
+            0.828256744655582,
+            0.23184918136020152,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "AM083BN4DBH1",
+          "bbox": [
+            0.2407052896725441,
+            0.828256744655582,
+            0.26981905457598654,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "8.3",
+          "bbox": [
+            0.2865491183879093,
+            0.8283992624703087,
+            0.2922310218303946,
+            0.8336147019002376
+          ]
+        },
+        {
+          "text": "9.3",
+          "bbox": [
+            0.31012594458438286,
+            0.8281142268408551,
+            0.3158078480268682,
+            0.8333296662707839
+          ]
+        },
+        {
+          "text": "TURBO",
+          "bbox": [
+            0.3288664987405542,
+            0.828256744655582,
+            0.3414249437447523,
+            0.8334721840855107
+          ]
+        },
+        {
+          "text": "19.5/17.0/16.0",
+          "bbox": [
+            0.34639798488664986,
+            0.8255489061757719,
+            0.37296761376994125,
+            0.8307643456057007
+          ]
+        },
+        {
+          "text": "(Pa)",
+          "bbox": [
+            0.3560705289672544,
+            0.8316771722090261,
+            0.36335634424853064,
+            0.8368926116389549
+          ]
+        },
+        {
+          "text": "100",
+          "bbox": [
+            0.14055415617128464,
+            0.8413683836104513,
+            0.1470029882451721,
+            0.84658382304038
+          ]
+        },
+        {
+          "text": "IU4",
+          "bbox": [
+            0.14095717884130982,
+            0.846926578384798,
+            0.14673126112510496,
+            0.8521420178147268
+          ]
+        },
+        {
+          "text": "4",
+          "bbox": [
+            0.15536523929471033,
+            0.8445037755344418,
+            0.1575148497061293,
+            0.8497192149643705
+          ]
+        },
+        {
+          "text": "실내기(4-WAY)",
+          "bbox": [
+            0.17561712846347607,
+            0.8443612577197149,
+            0.2017406120906801,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "냉,난방용",
+          "bbox": [
+            0.2157178841309824,
+            0.8443612577197149,
+            0.23184918136020152,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "AM100BN4DBH1",
+          "bbox": [
+            0.2407052896725441,
+            0.8443612577197149,
+            0.26981905457598654,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "10.0",
+          "bbox": [
+            0.28624685138539047,
+            0.8445037755344418,
+            0.2940783660789253,
+            0.8497192149643705
+          ]
+        },
+        {
+          "text": "11.0",
+          "bbox": [
+            0.30911838790931995,
+            0.8442187399049881,
+            0.3169499026028547,
+            0.8494341793349168
+          ]
+        },
+        {
+          "text": "TURBO",
+          "bbox": [
+            0.3288664987405542,
+            0.8443612577197149,
+            0.3414249437447523,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "22.0/19.5/17.0",
+          "bbox": [
+            0.34639798488664986,
+            0.841653419239905,
+            0.37296761376994125,
+            0.8468688586698337
+          ]
+        },
+        {
+          "text": "(Pa)",
+          "bbox": [
+            0.3560705289672544,
+            0.8477816852731591,
+            0.36335634424853064,
+            0.8529971247030879
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.38377833753148616,
+            0.8443612577197149,
+            0.385953758186398,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "1/2/220/60",
+          "bbox": [
+            0.40030226700251886,
+            0.8443612577197149,
+            0.41996217044500417,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "15.0",
+          "bbox": [
+            0.42881612090680105,
+            0.8443612577197149,
+            0.4366476356003358,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "73",
+          "bbox": [
+            0.4517884130982368,
+            0.8443612577197149,
+            0.45608763392107476,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "0.50",
+          "bbox": [
+            0.47889168765743073,
+            0.8443612577197149,
+            0.48672320235096556,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "2.5",
+          "bbox": [
+            0.5052896725440805,
+            0.8443612577197149,
+            0.5109715759865658,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "0.75 ~ 1.5",
+          "bbox": [
+            0.5255415617128463,
+            0.8443612577197149,
+            0.54443453736356,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "R-410A",
+          "bbox": [
+            0.55183879093199,
+            0.8443612577197149,
+            0.5653853937867338,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "840x204x840",
+          "bbox": [
+            0.5745088161209068,
+            0.8443612577197149,
+            0.5973876045340051,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "9.52 / 15.88",
+          "bbox": [
+            0.6152141057934509,
+            0.8443612577197149,
+            0.6370273064651554,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "VP25",
+          "bbox": [
+            0.6571284634760706,
+            0.8443612577197149,
+            0.6660181905961376,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "기타 표준 부속품 일체 구비",
+          "bbox": [
+            0.6835264483627205,
+            0.8443612577197149,
+            0.7290111754827876,
+            0.8495766971496437
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.38377833753148616,
+            0.8604657707838479,
+            0.385953758186398,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "1/2/220/60",
+          "bbox": [
+            0.40030226700251886,
+            0.8604657707838479,
+            0.41996217044500417,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "19.0",
+          "bbox": [
+            0.42881612090680105,
+            0.8604657707838479,
+            0.4366476356003358,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "77",
+          "bbox": [
+            0.4517884130982368,
+            0.8604657707838479,
+            0.45608763392107476,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "0.54",
+          "bbox": [
+            0.47889168765743073,
+            0.8604657707838479,
+            0.48672320235096556,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "2.5",
+          "bbox": [
+            0.5052896725440805,
+            0.8604657707838479,
+            0.5109715759865658,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "0.75 ~ 1.5",
+          "bbox": [
+            0.5255415617128463,
+            0.8604657707838479,
+            0.54443453736356,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "R-410A",
+          "bbox": [
+            0.55183879093199,
+            0.8604657707838479,
+            0.5653853937867338,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "840x288x840",
+          "bbox": [
+            0.5745088161209068,
+            0.8604657707838479,
+            0.5973876045340051,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "9.52 / 15.88",
+          "bbox": [
+            0.6152141057934509,
+            0.8604657707838479,
+            0.6370273064651554,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "VP25",
+          "bbox": [
+            0.6571284634760706,
+            0.8604657707838479,
+            0.6660181905961376,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "기타 표준 부속품 일체 구비",
+          "bbox": [
+            0.6835264483627205,
+            0.8604657707838479,
+            0.7290111754827876,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.38377833753148616,
+            0.876570283847981,
+            0.385953758186398,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "1/2/220/60",
+          "bbox": [
+            0.40030226700251886,
+            0.876570283847981,
+            0.41996217044500417,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "10.0",
+          "bbox": [
+            0.42881612090680105,
+            0.876570283847981,
+            0.4366476356003358,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "35",
+          "bbox": [
+            0.4517884130982368,
+            0.876570283847981,
+            0.45608763392107476,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "0.18/0.19",
+          "bbox": [
+            0.4741561712846348,
+            0.876570283847981,
+            0.49135674307304783,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "2.5",
+          "bbox": [
+            0.5052896725440805,
+            0.876570283847981,
+            0.5109715759865658,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "0.75 ~ 1.5",
+          "bbox": [
+            0.5255415617128463,
+            0.876570283847981,
+            0.54443453736356,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "R-410A",
+          "bbox": [
+            0.55183879093199,
+            0.876570283847981,
+            0.5653853937867338,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "970x135x410",
+          "bbox": [
+            0.5745088161209068,
+            0.876570283847981,
+            0.5973876045340051,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "6.35 / 12.70",
+          "bbox": [
+            0.6152141057934509,
+            0.876570283847981,
+            0.6370273064651554,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "VP20",
+          "bbox": [
+            0.6571284634760706,
+            0.876570283847981,
+            0.6660181905961376,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "기타 표준 부속품 일체 구비",
+          "bbox": [
+            0.6835264483627205,
+            0.876570283847981,
+            0.7290111754827876,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "130",
+          "bbox": [
+            0.14055415617128464,
+            0.8573303788598574,
+            0.1470029882451721,
+            0.8625458182897863
+          ]
+        },
+        {
+          "text": "IU4",
+          "bbox": [
+            0.14095717884130982,
+            0.8630310914489312,
+            0.14673126112510496,
+            0.8682465308788598
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.15536523929471033,
+            0.8606082885985747,
+            0.15754065994962216,
+            0.8658237280285036
+          ]
+        },
+        {
+          "text": "실내기(4-WAY)",
+          "bbox": [
+            0.17561712846347607,
+            0.8604657707838479,
+            0.2017406120906801,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "냉,난방용",
+          "bbox": [
+            0.2157178841309824,
+            0.8604657707838479,
+            0.23184918136020152,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "AM130BN4DBH1",
+          "bbox": [
+            0.2407052896725441,
+            0.8604657707838479,
+            0.26981905457598654,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "13.0",
+          "bbox": [
+            0.28624685138539047,
+            0.8606082885985747,
+            0.2940783660789253,
+            0.8658237280285036
+          ]
+        },
+        {
+          "text": "14.5",
+          "bbox": [
+            0.30911838790931995,
+            0.8603232529691212,
+            0.3169499026028547,
+            0.8655386923990499
+          ]
+        },
+        {
+          "text": "TURBO",
+          "bbox": [
+            0.3288664987405542,
+            0.8604657707838479,
+            0.3414249437447523,
+            0.8656812102137768
+          ]
+        },
+        {
+          "text": "27.0/25.0/22.0",
+          "bbox": [
+            0.34639798488664986,
+            0.8579004501187648,
+            0.37296761376994125,
+            0.8631158895486936
+          ]
+        },
+        {
+          "text": "(Pa)",
+          "bbox": [
+            0.3560705289672544,
+            0.8638861983372922,
+            0.36335634424853064,
+            0.8691016377672209
+          ]
+        },
+        {
+          "text": "040",
+          "bbox": [
+            0.14055415617128464,
+            0.8735774097387173,
+            0.1470029882451721,
+            0.8787928491686461
+          ]
+        },
+        {
+          "text": "IU1",
+          "bbox": [
+            0.14065491183879095,
+            0.879135604513064,
+            0.14642899412258606,
+            0.8843510439429928
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.15536523929471033,
+            0.8767128016627078,
+            0.15754065994962216,
+            0.8819282410926366
+          ]
+        },
+        {
+          "text": "실내기(1-WAY 무풍)",
+          "bbox": [
+            0.17088161209068012,
+            0.8742899988123516,
+            0.2056109126784215,
+            0.8795054382422803
+          ]
+        },
+        {
+          "text": "중형",
+          "bbox": [
+            0.18458438287153653,
+            0.8804182648456057,
+            0.19195869017632242,
+            0.8856337042755345
+          ]
+        },
+        {
+          "text": "냉,난방용",
+          "bbox": [
+            0.2157178841309824,
+            0.876570283847981,
+            0.23184918136020152,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "AM040BN1PBH1",
+          "bbox": [
+            0.2408060453400504,
+            0.876570283847981,
+            0.2696174643157011,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "4.0",
+          "bbox": [
+            0.286448362720403,
+            0.8767128016627078,
+            0.29213026616288834,
+            0.8819282410926366
+          ]
+        },
+        {
+          "text": "4.5",
+          "bbox": [
+            0.31052896725440804,
+            0.8764277660332541,
+            0.31621087069689335,
+            0.8816432054631829
+          ]
+        },
+        {
+          "text": "CROSS",
+          "bbox": [
+            0.3288664987405542,
+            0.876570283847981,
+            0.341465502938707,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "8.0/7.0/6.0",
+          "bbox": [
+            0.3496221662468514,
+            0.876570283847981,
+            0.36974296389588585,
+            0.8817857232779097
+          ]
+        },
+        {
+          "text": "합계",
+          "bbox": [
+            0.13974811083123426,
+            0.8926747969121139,
+            0.14712241813602014,
+            0.8978902363420428
+          ]
+        },
+        {
+          "text": "13",
+          "bbox": [
+            0.15455919395465997,
+            0.8926747969121139,
+            0.1588584147774979,
+            0.8978902363420428
+          ]
+        },
+        {
+          "text": "302관",
+          "bbox": [
+            0.9001511335012594,
+            0.8097186116389548,
+            0.920253652392947,
+            0.8210925308788599
+          ]
+        },
+        {
+          "text": "장비일람표",
+          "bbox": [
+            0.8885642317380352,
+            0.8491960463182897,
+            0.9287692695214105,
+            0.8605699655581948
+          ]
+        },
+        {
+          "text": "-",
+          "bbox": [
+            0.8919899244332493,
+            0.9199838669833729,
+            0.8952063476070529,
+            0.9290830593824227
+          ]
+        },
+        {
+          "text": "2026.11.25",
+          "bbox": [
+            0.8759697732997481,
+            0.9363734156769596,
+            0.9081340050377834,
+            0.9454726080760095
+          ]
+        }
+      ]
+    }
+  },
+  "codeSha256": {
+    "lib/drawing-extract.cjs": "53bcdbc7f93286588c19505c7014c4a224620518b9b1e0e6ebc684739517da5e",
+    "lib/drawing-sections.cjs": "c815a0c15b1d36a937fe94aa0b2fbd673b838fd35a2cc9abe971150bf003fc48",
+    "lib/drawing-ghp.cjs": "dd3f288ce8ce2e4a1249e1c138930877b228b56c451423fab8ec205ebe41271e",
+    "lib/drawing-identity.cjs": "be7848f09d3951934e839f02619db9b6c7a28d3a22176c6cbfb232330dd0989f",
+    "lib/drawing-reconcile.cjs": "4594f8f9540732c6d87cbf4ec296f975413528fff536457435d50ff2fd69dcb4",
+    "lib/llm-usage.cjs": "e7ed41252ce671420abd26be98354ab4fccdb99835d8fb18ac3461e59a68cccd",
+    "scripts/drawing_layout.py": "871981892aaa38786974a572c92ad9c2b7c96256b5bfcbca80916310a4462bed"
+  }
+}

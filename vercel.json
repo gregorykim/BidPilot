@@ -3,7 +3,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/portal.js": {
-      "includeFiles": "{index.html,dashboard.html,app.js,data/*.json,lib/*.cjs}"
+      "includeFiles": "{index.html,dashboard.html,app.js,eligibility.js,company.html,company.js,estimate.html,estimate.js,estimate-math.js,data/*.json,data/knowledge/*.json,lib/*.cjs}"
     }
   },
   "rewrites": [
@@ -30,6 +30,90 @@
     {
       "source": "/notices",
       "destination": "/api/portal?op=notices"
+    },
+    {
+      "source": "/eligibility.js",
+      "destination": "/api/portal?op=eligibility"
+    },
+    {
+      "source": "/analysis",
+      "destination": "/api/portal?op=analysis"
+    },
+    {
+      "source": "/company",
+      "destination": "/api/portal?op=company"
+    },
+    {
+      "source": "/company.html",
+      "destination": "/api/portal?op=company"
+    },
+    {
+      "source": "/company.js",
+      "destination": "/api/portal?op=company-script"
+    },
+    {
+      "source": "/company-info",
+      "destination": "/api/portal?op=company-info"
+    },
+    {
+      "source": "/company-references",
+      "destination": "/api/portal?op=company-references"
+    },
+    {
+      "source": "/notice-details",
+      "destination": "/api/portal?op=notice-details"
+    },
+    {
+      "source": "/api-usage",
+      "destination": "/api/portal?op=api-usage"
+    },
+    {
+      "source": "/collection-status",
+      "destination": "/api/portal?op=collection-status"
+    },
+    {
+      "source": "/recommendations",
+      "destination": "/api/portal?op=recommendations"
+    },
+    {
+      "source": "/estimate-view",
+      "destination": "/api/portal?op=estimate-view"
+    },
+    {
+      "source": "/estimate.html",
+      "destination": "/api/portal?op=estimate-view"
+    },
+    {
+      "source": "/estimate.js",
+      "destination": "/api/portal?op=estimate-script"
+    },
+    {
+      "source": "/estimate-math.js",
+      "destination": "/api/portal?op=estimate-math"
+    },
+    {
+      "source": "/estimate",
+      "destination": "/api/portal?op=estimate"
+    },
+    {
+      "source": "/estimate-compare",
+      "destination": "/api/portal?op=estimate-compare"
+    },
+    {
+      "source": "/estimate-file",
+      "destination": "/api/portal?op=estimate-file"
+    },
+    {
+      "source": "/estimate-vision",
+      "destination": "/api/portal?op=estimate-vision"
+    },
+    {
+      "source": "/estimate-scan",
+      "destination": "/api/portal?op=estimate-scan"
+    },
+    {
+      "source": "/estimate-pricing",
+      "destination": "/api/portal?op=estimate-pricing"
     }
   ]
 }

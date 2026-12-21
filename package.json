@@ -2,10 +2,17 @@
   "name": "bidpilot",
   "private": true,
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
     "collect": "node --env-file-if-exists=.env scripts/collect.mjs",
     "test": "node --test",
-    "collect:watch": "node --env-file-if-exists=.env scripts/watch.mjs"
+    "collect:watch": "node --env-file-if-exists=.env scripts/watch.mjs",
+    "doctor": "node --env-file-if-exists=.env scripts/doctor.mjs",
+    "enrich": "node --env-file-if-exists=.env scripts/enrich.mjs",
+    "analyze": "node --env-file-if-exists=.env scripts/analyze.mjs",
+    "refresh": "node --env-file-if-exists=.env scripts/refresh.mjs",
+    "verify:drawings": "node --env-file-if-exists=.env scripts/verify-drawing-case.mjs",
+    "verify:ghp": "node --env-file-if-exists=.env scripts/verify-ghp-case.mjs",
+    "verify:pricing": "node --env-file-if-exists=.env scripts/verify-estimate-pricing.mjs"
   },
   "engines": {
     "node": ">=22"

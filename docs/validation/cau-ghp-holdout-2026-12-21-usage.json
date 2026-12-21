@@ -1,0 +1,200 @@
+{
+  "noticeId": "R26BK01904697-000",
+  "model": "muse-glimmer-1.5:latest",
+  "startedAt": "2026-12-21T03:35:15.455Z",
+  "codeSha256": {
+    "lib/drawing-extract.cjs": "d7451cc5e611c5c628af263ae63e7d7c83f6b63d37965330cf1974e9ca82c5d8",
+    "lib/drawing-tables.cjs": "cee057b7e2ff8eece4bdd34899c52d33626e1e66fa163a9f556b306924778d5d",
+    "lib/drawing-identity.cjs": "00d56f971aa98be1c076be8714cc2582c3ccdc7a4cf11fa19eb0f41f53c5d34d",
+    "lib/drawing-reconcile.cjs": "92d446cb93bdfd3cbd7e0917dba735d38345471cad718ca6fb4e1c83f1e6646d",
+    "scripts/drawing_regions.py": "122f5ec658b8c20b16584ad6e94fb60aba1e753ec2d294359ac4b2675bd83d37"
+  },
+  "measurement": "OpenAI-compatible API usage reported by configured Ollama. Image compute and GPU time may not be fully represented by token counts.",
+  "calls": [
+    {
+      "page": 1,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 9308,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 271,
+        "total_tokens": 1561
+      }
+    },
+    {
+      "page": 2,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2207,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 265
+        },
+        "completion_tokens": 319,
+        "total_tokens": 1609
+      }
+    },
+    {
+      "page": 2,
+      "tableId": "t0",
+      "rows": null,
+      "phase": "table-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 8221,
+      "usage": {
+        "prompt_tokens": 1374,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 1346,
+        "total_tokens": 2720
+      }
+    },
+    {
+      "page": 2,
+      "tableId": "t1",
+      "rows": null,
+      "phase": "table-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 5617,
+      "usage": {
+        "prompt_tokens": 1338,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 976,
+        "total_tokens": 2314
+      }
+    },
+    {
+      "page": 3,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2196,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 316,
+        "total_tokens": 1606
+      }
+    },
+    {
+      "page": 4,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2221,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 265
+        },
+        "completion_tokens": 339,
+        "total_tokens": 1629
+      }
+    },
+    {
+      "page": 5,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2123,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 265
+        },
+        "completion_tokens": 317,
+        "total_tokens": 1607
+      }
+    },
+    {
+      "page": 6,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 1907,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 265
+        },
+        "completion_tokens": 259,
+        "total_tokens": 1549
+      }
+    },
+    {
+      "page": 7,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2328,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 265
+        },
+        "completion_tokens": 354,
+        "total_tokens": 1644
+      }
+    },
+    {
+      "page": 8,
+      "tableId": null,
+      "rows": null,
+      "phase": "page-layout",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2195,
+      "usage": {
+        "prompt_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 265
+        },
+        "completion_tokens": 314,
+        "total_tokens": 1604
+      }
+    }
+  ],
+  "finishedAt": "2026-12-21T03:36:01.989Z",
+  "totals": {
+    "requests": 10,
+    "promptTokens": 13032,
+    "completionTokens": 4811,
+    "unknownUsageCalls": 0
+  },
+  "cacheReplay": {
+    "additionalRequests": 0
+  },
+  "postCoverageGuardReplay": {
+    "additionalRequests": 0,
+    "status": "partial",
+    "reason": "미지원 장비 일람표는 미확인 범위로 표시"
+  }
+}

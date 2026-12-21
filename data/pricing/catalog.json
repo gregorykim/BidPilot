@@ -1,0 +1,162 @@
+{
+  "version": "2026-12-21.1",
+  "checkedAt": "2026-12-21",
+  "sources": {
+    "norm2026": {
+      "title": "2026 건설공사 표준품셈",
+      "publisher": "국토교통부·한국건설기술연구원 / 대한건설협회 배포",
+      "year": 2026,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "url": "https://info.cak.or.kr/download.do?uuid=acdb99aa-864e-4fa8-ae4e-e2bccee1c313.pdf",
+      "landingUrl": "https://info.cak.or.kr/lay1/bbs/S1T43C46/A/15/view.do?article_seq=153443&mode=view",
+      "sha256": "828ce4abeeaa9ae7596d0316e8e6bfc19c88544d881d83b1d633ac1421a2b0da"
+    },
+    "wage2026h2": {
+      "title": "2026년 하반기 공사부문 시중노임",
+      "publisher": "대한건설협회 거래가격",
+      "year": 2026,
+      "validFrom": "2026-09-01",
+      "validTo": "2026-12-31",
+      "url": "https://cmpi.or.kr/sub_new/noim.asp?bpage=2&n_date=20262&n_type=gong&ser=&user_id=",
+      "note": "1일 8시간 기준. 인 단위는 초안에서 인·일로 가정하며 직원이 공수 기준을 확인해야 합니다. 제수당·보험료·간접노무비 등 별도."
+    }
+  },
+  "wages": [
+    {
+      "trade": "기계설비공",
+      "code": "1051",
+      "unit": "인·일",
+      "price": 242647,
+      "sourceId": "wage2026h2",
+      "url": "https://cmpi.or.kr/sub_new/noim.asp?bpage=2&n_date=20262&n_type=gong&ser=&user_id="
+    },
+    {
+      "trade": "용접공",
+      "code": "1012",
+      "unit": "인·일",
+      "price": 286330,
+      "sourceId": "wage2026h2",
+      "url": "https://cmpi.or.kr/sub_new/noim.asp?bpage=1&n_date=20262&n_type=gong&ser=&user_id="
+    },
+    {
+      "trade": "배관공",
+      "code": "1039",
+      "unit": "인·일",
+      "price": 249073,
+      "sourceId": "wage2026h2",
+      "url": "https://cmpi.or.kr/sub_new/noim.asp?bpage=2&n_date=20262&n_type=gong&ser=&user_id="
+    },
+    {
+      "trade": "보온공",
+      "code": "1044",
+      "unit": "인·일",
+      "price": 222151,
+      "sourceId": "wage2026h2",
+      "url": "https://cmpi.or.kr/sub_new/noim.asp?bpage=2&n_date=20262&n_type=gong&ser=&user_id="
+    },
+    {
+      "trade": "보통인부",
+      "code": "1002",
+      "unit": "인·일",
+      "price": 172698,
+      "sourceId": "wage2026h2",
+      "url": "https://cmpi.or.kr/sub_new/noim.asp?bpage=1&n_date=20262&n_type=gong&ser=&user_id="
+    }
+  ],
+  "recipes": [
+    {
+      "id": "ceiling-indoor-16",
+      "name": "천장형 에어컨 실내기 설치 · 냉방능력 16kW 이하",
+      "code": "기계설비 8-2-4",
+      "unit": "대",
+      "sourceId": "norm2026",
+      "page": 751,
+      "printedPage": 695,
+      "labor": [
+        {
+          "trade": "기계설비공",
+          "quantity": 0.45
+        },
+        {
+          "trade": "보통인부",
+          "quantity": 0.22
+        }
+      ],
+      "materials": [
+        {
+          "name": "실내기 본체·커버",
+          "unit": "대",
+          "quantity": 1
+        }
+      ],
+      "toolPercent": 2,
+      "exclusions": [
+        "배관·보온",
+        "전기·통신배선",
+        "크레인·냉매가스 충전기",
+        "철거"
+      ],
+      "conditions": "천장형 신설 설치, 냉방능력 16kW 이하 확인 필요. 위치선정·앵커·달대·커버·제어부 결선·배관접합 포함. 기존 인건비 및 공구손료와 중복 적용 금지. 본체·커버 가격은 해당 모델의 직원 확인 견적을 입력합니다."
+    },
+    {
+      "id": "floor-fabric",
+      "name": "건축물 보양 · 부직포 깔기",
+      "code": "공통 2-11-1",
+      "unit": "M2",
+      "sourceId": "norm2026",
+      "page": 117,
+      "printedPage": 61,
+      "labor": [
+        {
+          "trade": "보통인부",
+          "quantity": 0.003
+        }
+      ],
+      "materials": [
+        {
+          "name": "부직포",
+          "unit": "M2",
+          "quantity": 1.1
+        }
+      ],
+      "toolPercent": 0,
+      "exclusions": [
+        "간접비·보험료·부가세"
+      ],
+      "conditions": "바닥 부직포 설치·철거 기준. 재료 신품, 손율 100%. 보양재 종류를 직원이 선택해야 합니다."
+    },
+    {
+      "id": "floor-paper",
+      "name": "건축물 보양 · 보양지 붙이기",
+      "code": "공통 2-11-1",
+      "unit": "M2",
+      "sourceId": "norm2026",
+      "page": 117,
+      "printedPage": 61,
+      "labor": [
+        {
+          "trade": "보통인부",
+          "quantity": 0.01
+        }
+      ],
+      "materials": [
+        {
+          "name": "하드롱지",
+          "unit": "M2",
+          "quantity": 1.2
+        },
+        {
+          "name": "풀",
+          "unit": "kg",
+          "quantity": 0.06
+        }
+      ],
+      "toolPercent": 0,
+      "exclusions": [
+        "간접비·보험료·부가세"
+      ],
+      "conditions": "천막지·골판지 등 절단 및 테이프 붙임 기준. 재료 신품, 손율 100%. 실제 보양 방식 확인 필요."
+    }
+  ]
+}

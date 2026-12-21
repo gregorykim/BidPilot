@@ -1,0 +1,3340 @@
+{
+  "noticeId": "R26BK01904697-000",
+  "title": "중앙대학교 서울캠퍼스 302관 3층 GHP 냉난방기 교체공사(기계설비공사)",
+  "sourceFiles": [
+    {
+      "id": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+      "name": "4. 공내역서(참고용).xlsx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904697&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=07",
+      "sha256": "6cf6745c0bd1e60ed1f6bd7143cba3b37ef0bde7bfe94cc5153f2fcc9c513bb9"
+    },
+    {
+      "id": "7318d6d60a6a34b4f2b891250439be0456445f850c130f21c266648a6aef91ff",
+      "name": "2. 현장설명서.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904697&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=07",
+      "sha256": "521557e3e5008a30834735a53bccf83512ad7d7fd17513a461480ac361315596"
+    },
+    {
+      "id": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+      "name": "3. 설계도면.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904697&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=07",
+      "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4"
+    }
+  ],
+  "baselineCodeSha256": {
+    "lib/drawing-extract.cjs": "d7451cc5e611c5c628af263ae63e7d7c83f6b63d37965330cf1974e9ca82c5d8",
+    "lib/drawing-tables.cjs": "cee057b7e2ff8eece4bdd34899c52d33626e1e66fa163a9f556b306924778d5d",
+    "lib/drawing-identity.cjs": "00d56f971aa98be1c076be8714cc2582c3ccdc7a4cf11fa19eb0f41f53c5d34d",
+    "lib/drawing-reconcile.cjs": "92d446cb93bdfd3cbd7e0917dba735d38345471cad718ca6fb4e1c83f1e6646d",
+    "scripts/drawing_regions.py": "122f5ec658b8c20b16584ad6e94fb60aba1e753ec2d294359ac4b2675bd83d37"
+  },
+  "baselineScan": {
+    "fingerprint": "ff8b03995a35c623d8dfb58c7254b7e142c91c5c7560548119fc527ee993c866",
+    "status": "complete",
+    "pages": [
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 1,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 1,
+          "sheet": {
+            "kind": "cover",
+            "discipline": "mechanical",
+            "number": null,
+            "revision": "unknown",
+            "area": "302관 3층"
+          },
+          "observations": [],
+          "coverage": "clear",
+          "warnings": [],
+          "tableReports": [],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:35:25.642Z"
+        },
+        "cacheHit": false
+      },
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 2,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 2,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": null,
+            "revision": "unknown",
+            "area": "302관"
+          },
+          "observations": [],
+          "coverage": "clear",
+          "warnings": [],
+          "tableReports": [
+            {
+              "id": "t0",
+              "bbox": [
+                0.14125,
+                0.14967589864466707,
+                0.7604166666666666,
+                0.427224513847967
+              ],
+              "type": "other",
+              "rows": 0,
+              "status": "complete"
+            },
+            {
+              "id": "t1",
+              "bbox": [
+                0.13708333333333333,
+                0.5904537418974661,
+                0.7666666666666667,
+                0.9027695934001179
+              ],
+              "type": "other",
+              "rows": 0,
+              "status": "complete"
+            }
+          ],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:35:43.389Z"
+        },
+        "cacheHit": false
+      },
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 3,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 3,
+          "sheet": {
+            "kind": "schematic",
+            "discipline": "mechanical",
+            "number": "M 021",
+            "revision": "before",
+            "area": "302관"
+          },
+          "observations": [],
+          "coverage": "clear",
+          "warnings": [],
+          "tableReports": [],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:35:46.468Z"
+        },
+        "cacheHit": false
+      },
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 4,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 4,
+          "sheet": {
+            "kind": "schematic",
+            "discipline": "mechanical",
+            "number": "M 021",
+            "revision": "after",
+            "area": "지하2층"
+          },
+          "observations": [],
+          "coverage": "limited",
+          "warnings": [
+            "표 밖 기호·길이·면적은 수량 미산출 · 상세 원문 확인 필요",
+            "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+          ],
+          "tableReports": [],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:35:49.626Z"
+        },
+        "cacheHit": false
+      },
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 5,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 5,
+          "sheet": {
+            "kind": "plan",
+            "discipline": "mechanical",
+            "number": "M 023",
+            "revision": "before",
+            "area": "지하3층"
+          },
+          "observations": [],
+          "coverage": "clear",
+          "warnings": [],
+          "tableReports": [],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:35:52.549Z"
+        },
+        "cacheHit": false
+      },
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 6,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 6,
+          "sheet": {
+            "kind": "plan",
+            "discipline": "mechanical",
+            "number": "M 023",
+            "revision": "after",
+            "area": "지하3층"
+          },
+          "observations": [],
+          "coverage": "limited",
+          "warnings": [
+            "표 밖 기호·길이·면적은 수량 미산출 · 상세 원문 확인 필요",
+            "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+          ],
+          "tableReports": [],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:35:55.259Z"
+        },
+        "cacheHit": false
+      },
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 7,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 7,
+          "sheet": {
+            "kind": "plan",
+            "discipline": "mechanical",
+            "number": "M 123",
+            "revision": "unknown",
+            "area": "3층"
+          },
+          "observations": [],
+          "coverage": "limited",
+          "warnings": [
+            "표 밖 기호·길이·면적은 수량 미산출 · 상세 원문 확인 필요",
+            "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+          ],
+          "tableReports": [],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:35:58.724Z"
+        },
+        "cacheHit": false
+      },
+      {
+        "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+        "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+        "page": 8,
+        "fileName": "3. 설계도면.pdf",
+        "status": "complete",
+        "result": {
+          "version": "drawing-extract-v2",
+          "fileId": "f410df3c7ca306639c86d782fe57549db6a8356f8215e9b68671f97c7ee7de8c",
+          "fileName": "3. 설계도면.pdf",
+          "sha256": "b059dd5e640d1902dfc3f732fccd9022f968103690ec75fc5ae6fed0e9e11eb4",
+          "page": 8,
+          "sheet": {
+            "kind": "plan",
+            "discipline": "mechanical",
+            "number": "M D23",
+            "revision": "unknown",
+            "area": "4층"
+          },
+          "observations": [],
+          "coverage": "limited",
+          "warnings": [
+            "표 밖 기호·길이·면적은 수량 미산출 · 상세 원문 확인 필요",
+            "확대 수량 판독은 발견한 일람표 범위 · 평면 형상 수량·축척 산출은 미확인"
+          ],
+          "tableReports": [],
+          "incomplete": false,
+          "metadataReused": false,
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T03:36:01.982Z"
+        },
+        "cacheHit": false
+      }
+    ],
+    "startedAt": "2026-12-21T03:35:15.894Z",
+    "totalPages": 8,
+    "plannedPages": 8,
+    "fileErrors": [],
+    "limitReached": false,
+    "model": "muse-glimmer-1.5:latest",
+    "completedPages": 8,
+    "failedPages": 0,
+    "limitedPages": 4,
+    "findings": [],
+    "excluded": [],
+    "unmatchedBill": [
+      {
+        "id": "20e2cc8d38af9c34d02e",
+        "name": "삼성GHP(고효율) 32HP",
+        "spec": "AM320JXGGBH2",
+        "quantity": 1,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 14,
+          "cells": {
+            "name": "A14",
+            "spec": "B14",
+            "unit": "C14",
+            "quantity": "D14",
+            "unitPrice": "K14"
+          },
+          "location": "내역서_GHP!D14",
+          "quote": "A14: 삼성GHP(고효율) 32HP | B14: AM320JXGGBH2 | C14: 대 | D14: 1"
+        }
+      },
+      {
+        "id": "c814c0c5710743ff156d",
+        "name": "무풍 4Way실내기",
+        "spec": "AM052BN1PBH1",
+        "quantity": 4,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 16,
+          "cells": {
+            "name": "A16",
+            "spec": "B16",
+            "unit": "C16",
+            "quantity": "D16",
+            "unitPrice": "K16"
+          },
+          "location": "내역서_GHP!D16",
+          "quote": "A16: 무풍 4Way실내기 | B16: AM052BN1PBH1 | C16: 대 | D16: 4"
+        }
+      },
+      {
+        "id": "83f72cf60461f52cb5f6",
+        "name": "무풍 4Way실내기",
+        "spec": "AM072BN4DBH1",
+        "quantity": 5,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 17,
+          "cells": {
+            "name": "A17",
+            "spec": "B17",
+            "unit": "C17",
+            "quantity": "D17",
+            "unitPrice": "K17"
+          },
+          "location": "내역서_GHP!D17",
+          "quote": "A17: 무풍 4Way실내기 | B17: AM072BN4DBH1 | C17: 대 | D17: 5"
+        }
+      },
+      {
+        "id": "be548a54562f078d0be1",
+        "name": "무풍 4Way실내기",
+        "spec": "AM100BN4DBH1",
+        "quantity": 4,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 18,
+          "cells": {
+            "name": "A18",
+            "spec": "B18",
+            "unit": "C18",
+            "quantity": "D18",
+            "unitPrice": "K18"
+          },
+          "location": "내역서_GHP!D18",
+          "quote": "A18: 무풍 4Way실내기 | B18: AM100BN4DBH1 | C18: 대 | D18: 4"
+        }
+      },
+      {
+        "id": "ccd3ca35efe5d40a0546",
+        "name": "4WAY판넬 (무풍)",
+        "spec": "PC4SUFK1N",
+        "quantity": 13,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 19,
+          "cells": {
+            "name": "A19",
+            "spec": "B19",
+            "unit": "C19",
+            "quantity": "D19",
+            "unitPrice": "K19"
+          },
+          "location": "내역서_GHP!D19",
+          "quote": "A19: 4WAY판넬 (무풍) | B19: PC4SUFK1N | C19: 대 | D19: 13"
+        }
+      },
+      {
+        "id": "09099f74a8e031496b6b",
+        "name": "유선리모컨",
+        "spec": "AWR-WE13N",
+        "quantity": 13,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 20,
+          "cells": {
+            "name": "A20",
+            "spec": "B20",
+            "unit": "C20",
+            "quantity": "D20",
+            "unitPrice": "K20"
+          },
+          "location": "내역서_GHP!D20",
+          "quote": "A20: 유선리모컨 | B20: AWR-WE13N | C20: 대 | D20: 13"
+        }
+      },
+      {
+        "id": "864533189ff18cabdffc",
+        "name": "Y형 분기관",
+        "spec": "AXJ-YA3419M",
+        "quantity": 4,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 21,
+          "cells": {
+            "name": "A21",
+            "spec": "B21",
+            "unit": "C21",
+            "quantity": "D21",
+            "unitPrice": "K21"
+          },
+          "location": "내역서_GHP!D21",
+          "quote": "A21: Y형 분기관 | B21: AXJ-YA3419M | C21: 대 | D21: 4"
+        }
+      },
+      {
+        "id": "d715ef87007033fa55f3",
+        "name": "Y형 분기관",
+        "spec": "AXJ-YA2815M",
+        "quantity": 4,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 22,
+          "cells": {
+            "name": "A22",
+            "spec": "B22",
+            "unit": "C22",
+            "quantity": "D22",
+            "unitPrice": "K22"
+          },
+          "location": "내역서_GHP!D22",
+          "quote": "A22: Y형 분기관 | B22: AXJ-YA2815M | C22: 대 | D22: 4"
+        }
+      },
+      {
+        "id": "867fa81affa5ce4e88ff",
+        "name": "Y형 분기관",
+        "spec": "AXJ-YA2812M",
+        "quantity": 1,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 23,
+          "cells": {
+            "name": "A23",
+            "spec": "B23",
+            "unit": "C23",
+            "quantity": "D23",
+            "unitPrice": "K23"
+          },
+          "location": "내역서_GHP!D23",
+          "quote": "A23: Y형 분기관 | B23: AXJ-YA2812M | C23: 대 | D23: 1"
+        }
+      },
+      {
+        "id": "06f51055d5dfea3aa9a5",
+        "name": "Y형 분기관",
+        "spec": "AXJ-YA2512M",
+        "quantity": 3,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 24,
+          "cells": {
+            "name": "A24",
+            "spec": "B24",
+            "unit": "C24",
+            "quantity": "D24",
+            "unitPrice": "K24"
+          },
+          "location": "내역서_GHP!D24",
+          "quote": "A24: Y형 분기관 | B24: AXJ-YA2512M | C24: 대 | D24: 3"
+        }
+      },
+      {
+        "id": "81e97776c756e72aa13d",
+        "name": "방진가대",
+        "spec": "450~710용",
+        "quantity": 1,
+        "unit": "대",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 25,
+          "cells": {
+            "name": "A25",
+            "spec": "B25",
+            "unit": "C25",
+            "quantity": "D25",
+            "unitPrice": "K25"
+          },
+          "location": "내역서_GHP!D25",
+          "quote": "A25: 방진가대 | B25: 450~710용 | C25: 대 | D25: 1"
+        }
+      },
+      {
+        "id": "0fe1281b80de6fd9a72e",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 6.35mm",
+        "quantity": 34,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 42,
+          "cells": {
+            "name": "A42",
+            "spec": "B42",
+            "unit": "C42",
+            "quantity": "D42",
+            "unitPrice": "K42"
+          },
+          "location": "내역서_GHP!D42",
+          "quote": "A42: 동배관(L-TYPE) | B42: Ø 6.35mm | C42: M | D42: 34"
+        }
+      },
+      {
+        "id": "4aeb5b5bc7d1b1445157",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 9.52mm",
+        "quantity": 83,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 43,
+          "cells": {
+            "name": "A43",
+            "spec": "B43",
+            "unit": "C43",
+            "quantity": "D43",
+            "unitPrice": "K43"
+          },
+          "location": "내역서_GHP!D43",
+          "quote": "A43: 동배관(L-TYPE) | B43: Ø 9.52mm | C43: M | D43: 83"
+        }
+      },
+      {
+        "id": "72aed3bd1bcfced37faa",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 12.70mm",
+        "quantity": 34,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 44,
+          "cells": {
+            "name": "A44",
+            "spec": "B44",
+            "unit": "C44",
+            "quantity": "D44",
+            "unitPrice": "K44"
+          },
+          "location": "내역서_GHP!D44",
+          "quote": "A44: 동배관(L-TYPE) | B44: Ø 12.70mm | C44: M | D44: 34"
+        }
+      },
+      {
+        "id": "339071b3e2b5e158ab28",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 15.88mm",
+        "quantity": 97,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 45,
+          "cells": {
+            "name": "A45",
+            "spec": "B45",
+            "unit": "C45",
+            "quantity": "D45",
+            "unitPrice": "K45"
+          },
+          "location": "내역서_GHP!D45",
+          "quote": "A45: 동배관(L-TYPE) | B45: Ø 15.88mm | C45: M | D45: 97"
+        }
+      },
+      {
+        "id": "ff5afe4a83b96edc9672",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 19.05mm",
+        "quantity": 22,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 46,
+          "cells": {
+            "name": "A46",
+            "spec": "B46",
+            "unit": "C46",
+            "quantity": "D46",
+            "unitPrice": "K46"
+          },
+          "location": "내역서_GHP!D46",
+          "quote": "A46: 동배관(L-TYPE) | B46: Ø 19.05mm | C46: M | D46: 22"
+        }
+      },
+      {
+        "id": "63c0b5a2ee08f77ce335",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 22.22mm",
+        "quantity": 8,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 47,
+          "cells": {
+            "name": "A47",
+            "spec": "B47",
+            "unit": "C47",
+            "quantity": "D47",
+            "unitPrice": "K47"
+          },
+          "location": "내역서_GHP!D47",
+          "quote": "A47: 동배관(L-TYPE) | B47: Ø 22.22mm | C47: M | D47: 8"
+        }
+      },
+      {
+        "id": "184f5a44226ae105396b",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 28.58mm",
+        "quantity": 13,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 48,
+          "cells": {
+            "name": "A48",
+            "spec": "B48",
+            "unit": "C48",
+            "quantity": "D48",
+            "unitPrice": "K48"
+          },
+          "location": "내역서_GHP!D48",
+          "quote": "A48: 동배관(L-TYPE) | B48: Ø 28.58mm | C48: M | D48: 13"
+        }
+      },
+      {
+        "id": "604b72c6f2af0c4cc63f",
+        "name": "동배관(L-TYPE)",
+        "spec": "Ø 34.92mm",
+        "quantity": 29,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 49,
+          "cells": {
+            "name": "A49",
+            "spec": "B49",
+            "unit": "C49",
+            "quantity": "D49",
+            "unitPrice": "K49"
+          },
+          "location": "내역서_GHP!D49",
+          "quote": "A49: 동배관(L-TYPE) | B49: Ø 34.92mm | C49: M | D49: 29"
+        }
+      },
+      {
+        "id": "0f4787896803c39a9e9e",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 6.35mm",
+        "quantity": 34,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 50,
+          "cells": {
+            "name": "A50",
+            "spec": "B50",
+            "unit": "C50",
+            "quantity": "D50",
+            "unitPrice": "K50"
+          },
+          "location": "내역서_GHP!D50",
+          "quote": "A50: EPDM 고무발포 관보온 | B50: Ø 6.35mm | C50: M | D50: 34"
+        }
+      },
+      {
+        "id": "282bf9686afb9482eb88",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 9.52mm",
+        "quantity": 83,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 51,
+          "cells": {
+            "name": "A51",
+            "spec": "B51",
+            "unit": "C51",
+            "quantity": "D51",
+            "unitPrice": "K51"
+          },
+          "location": "내역서_GHP!D51",
+          "quote": "A51: EPDM 고무발포 관보온 | B51: Ø 9.52mm | C51: M | D51: 83"
+        }
+      },
+      {
+        "id": "64b48a4e0230ab863ee0",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 12.70mm",
+        "quantity": 34,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 52,
+          "cells": {
+            "name": "A52",
+            "spec": "B52",
+            "unit": "C52",
+            "quantity": "D52",
+            "unitPrice": "K52"
+          },
+          "location": "내역서_GHP!D52",
+          "quote": "A52: EPDM 고무발포 관보온 | B52: Ø 12.70mm | C52: M | D52: 34"
+        }
+      },
+      {
+        "id": "ff0581cdf103e2e4ef4b",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 15.88mm",
+        "quantity": 97,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 53,
+          "cells": {
+            "name": "A53",
+            "spec": "B53",
+            "unit": "C53",
+            "quantity": "D53",
+            "unitPrice": "K53"
+          },
+          "location": "내역서_GHP!D53",
+          "quote": "A53: EPDM 고무발포 관보온 | B53: Ø 15.88mm | C53: M | D53: 97"
+        }
+      },
+      {
+        "id": "a4fd069ff2aebaafb6ef",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 19.05mm",
+        "quantity": 22,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 54,
+          "cells": {
+            "name": "A54",
+            "spec": "B54",
+            "unit": "C54",
+            "quantity": "D54",
+            "unitPrice": "K54"
+          },
+          "location": "내역서_GHP!D54",
+          "quote": "A54: EPDM 고무발포 관보온 | B54: Ø 19.05mm | C54: M | D54: 22"
+        }
+      },
+      {
+        "id": "bfba6a46490ec243641c",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 22.22mm",
+        "quantity": 8,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 55,
+          "cells": {
+            "name": "A55",
+            "spec": "B55",
+            "unit": "C55",
+            "quantity": "D55",
+            "unitPrice": "K55"
+          },
+          "location": "내역서_GHP!D55",
+          "quote": "A55: EPDM 고무발포 관보온 | B55: Ø 22.22mm | C55: M | D55: 8"
+        }
+      },
+      {
+        "id": "077122ba7d5624af310d",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 28.58mm",
+        "quantity": 13,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 56,
+          "cells": {
+            "name": "A56",
+            "spec": "B56",
+            "unit": "C56",
+            "quantity": "D56",
+            "unitPrice": "K56"
+          },
+          "location": "내역서_GHP!D56",
+          "quote": "A56: EPDM 고무발포 관보온 | B56: Ø 28.58mm | C56: M | D56: 13"
+        }
+      },
+      {
+        "id": "0264bd105ae14e422c33",
+        "name": "EPDM 고무발포 관보온",
+        "spec": "Ø 34.92mm",
+        "quantity": 29,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 57,
+          "cells": {
+            "name": "A57",
+            "spec": "B57",
+            "unit": "C57",
+            "quantity": "D57",
+            "unitPrice": "K57"
+          },
+          "location": "내역서_GHP!D57",
+          "quote": "A57: EPDM 고무발포 관보온 | B57: Ø 34.92mm | C57: M | D57: 29"
+        }
+      },
+      {
+        "id": "fa16855b48431bf61028",
+        "name": "동관 부속자재 일체",
+        "spec": "관의 10%",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 58,
+          "cells": {
+            "name": "A58",
+            "spec": "B58",
+            "unit": "C58",
+            "quantity": "D58",
+            "unitPrice": "K58"
+          },
+          "location": "내역서_GHP!D58",
+          "quote": "A58: 동관 부속자재 일체 | B58: 관의 10% | C58: 식 | D58: 1"
+        }
+      },
+      {
+        "id": "6d14867ba334e1173add",
+        "name": "PVC 파이프",
+        "spec": "25A",
+        "quantity": 101,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 59,
+          "cells": {
+            "name": "A59",
+            "spec": "B59",
+            "unit": "C59",
+            "quantity": "D59",
+            "unitPrice": "K59"
+          },
+          "location": "내역서_GHP!D59",
+          "quote": "A59: PVC 파이프 | B59: 25A | C59: M | D59: 101"
+        }
+      },
+      {
+        "id": "35744da7abe819e8ef0a",
+        "name": "PVC 파이프",
+        "spec": "50A",
+        "quantity": 58,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 60,
+          "cells": {
+            "name": "A60",
+            "spec": "B60",
+            "unit": "C60",
+            "quantity": "D60",
+            "unitPrice": "K60"
+          },
+          "location": "내역서_GHP!D60",
+          "quote": "A60: PVC 파이프 | B60: 50A | C60: M | D60: 58"
+        }
+      },
+      {
+        "id": "93a9b9a4414c2de77437",
+        "name": "PVC 보온재(아티론)",
+        "spec": "25A",
+        "quantity": 101,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 61,
+          "cells": {
+            "name": "A61",
+            "spec": "B61",
+            "unit": "C61",
+            "quantity": "D61",
+            "unitPrice": "K61"
+          },
+          "location": "내역서_GHP!D61",
+          "quote": "A61: PVC 보온재(아티론) | B61: 25A | C61: M | D61: 101"
+        }
+      },
+      {
+        "id": "bfbd3b0f40ad290b60ed",
+        "name": "PVC 보온재(아티론)",
+        "spec": "50A",
+        "quantity": 58,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 62,
+          "cells": {
+            "name": "A62",
+            "spec": "B62",
+            "unit": "C62",
+            "quantity": "D62",
+            "unitPrice": "K62"
+          },
+          "location": "내역서_GHP!D62",
+          "quote": "A62: PVC 보온재(아티론) | B62: 50A | C62: M | D62: 58"
+        }
+      },
+      {
+        "id": "02aafe61d0200464a289",
+        "name": "PVC관 부속자재 일체",
+        "spec": "관의 10%",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 63,
+          "cells": {
+            "name": "A63",
+            "spec": "B63",
+            "unit": "C63",
+            "quantity": "D63",
+            "unitPrice": "K63"
+          },
+          "location": "내역서_GHP!D63",
+          "quote": "A63: PVC관 부속자재 일체 | B63: 관의 10% | C63: 식 | D63: 1"
+        }
+      },
+      {
+        "id": "30eddb1e7ff18dd54c4d",
+        "name": "불연CD관",
+        "spec": "16C(불연) 실내용",
+        "quantity": 405,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 64,
+          "cells": {
+            "name": "A64",
+            "spec": "B64",
+            "unit": "C64",
+            "quantity": "D64",
+            "unitPrice": "K64"
+          },
+          "location": "내역서_GHP!D64",
+          "quote": "A64: 불연CD관 | B64: 16C(불연) 실내용 | C64: M | D64: 405"
+        }
+      },
+      {
+        "id": "feb791683445cbfc85a3",
+        "name": "CABLE(통신선)",
+        "spec": "VCTF 2C*1.5SQ",
+        "quantity": 420,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 65,
+          "cells": {
+            "name": "A65",
+            "spec": "B65",
+            "unit": "C65",
+            "quantity": "D65",
+            "unitPrice": "K65"
+          },
+          "location": "내역서_GHP!D65",
+          "quote": "A65: CABLE(통신선) | B65: VCTF 2C*1.5SQ | C65: M | D65: 420"
+        }
+      },
+      {
+        "id": "33bc21b96f079948e379",
+        "name": "CABLE",
+        "spec": "22AWG*2C",
+        "quantity": 260,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 66,
+          "cells": {
+            "name": "A66",
+            "spec": "B66",
+            "unit": "C66",
+            "quantity": "D66",
+            "unitPrice": "K66"
+          },
+          "location": "내역서_GHP!D66",
+          "quote": "A66: CABLE | B66: 22AWG*2C | C66: M | D66: 260"
+        }
+      },
+      {
+        "id": "dca0f13892468e328a00",
+        "name": "전선관 부속자재 일체",
+        "spec": "관의 10%",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 67,
+          "cells": {
+            "name": "A67",
+            "spec": "B67",
+            "unit": "C67",
+            "quantity": "D67",
+            "unitPrice": "K67"
+          },
+          "location": "내역서_GHP!D67",
+          "quote": "A67: 전선관 부속자재 일체 | B67: 관의 10% | C67: 식 | D67: 1"
+        }
+      },
+      {
+        "id": "6e092ed61b7f55c99da5",
+        "name": "전산볼트",
+        "spec": "3/8\"",
+        "quantity": 100,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 68,
+          "cells": {
+            "name": "A68",
+            "spec": "B68",
+            "unit": "C68",
+            "quantity": "D68",
+            "unitPrice": "K68"
+          },
+          "location": "내역서_GHP!D68",
+          "quote": "A68: 전산볼트 | B68: 3/8\" | C68: M | D68: 100"
+        }
+      },
+      {
+        "id": "9ebcb48e11e48178070b",
+        "name": "셋트앙카",
+        "spec": "3/8\"*70mm",
+        "quantity": 100,
+        "unit": "EA",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 69,
+          "cells": {
+            "name": "A69",
+            "spec": "B69",
+            "unit": "C69",
+            "quantity": "D69",
+            "unitPrice": "K69"
+          },
+          "location": "내역서_GHP!D69",
+          "quote": "A69: 셋트앙카 | B69: 3/8\"*70mm | C69: EA | D69: 100"
+        }
+      },
+      {
+        "id": "d090dd0810d93e6c1eb6",
+        "name": "스트롱앙카",
+        "spec": "3/8\"",
+        "quantity": 100,
+        "unit": "EA",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 70,
+          "cells": {
+            "name": "A70",
+            "spec": "B70",
+            "unit": "C70",
+            "quantity": "D70",
+            "unitPrice": "K70"
+          },
+          "location": "내역서_GHP!D70",
+          "quote": "A70: 스트롱앙카 | B70: 3/8\" | C70: EA | D70: 100"
+        }
+      },
+      {
+        "id": "8db586f02eabaeea0420",
+        "name": "산소",
+        "spec": "",
+        "quantity": 2,
+        "unit": "병",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 71,
+          "cells": {
+            "name": "A71",
+            "unit": "C71",
+            "quantity": "D71",
+            "unitPrice": "K71"
+          },
+          "location": "내역서_GHP!D71",
+          "quote": "A71: 산소 | C71: 병 | D71: 2"
+        }
+      },
+      {
+        "id": "51e9275b47cdb6ece4ab",
+        "name": "LPG",
+        "spec": "",
+        "quantity": 1,
+        "unit": "병",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 72,
+          "cells": {
+            "name": "A72",
+            "unit": "C72",
+            "quantity": "D72",
+            "unitPrice": "K72"
+          },
+          "location": "내역서_GHP!D72",
+          "quote": "A72: LPG | C72: 병 | D72: 1"
+        }
+      },
+      {
+        "id": "a0b582b511cf88b909f8",
+        "name": "질소",
+        "spec": "",
+        "quantity": 2,
+        "unit": "병",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 73,
+          "cells": {
+            "name": "A73",
+            "unit": "C73",
+            "quantity": "D73",
+            "unitPrice": "K73"
+          },
+          "location": "내역서_GHP!D73",
+          "quote": "A73: 질소 | C73: 병 | D73: 2"
+        }
+      },
+      {
+        "id": "f952388c3036b719fc12",
+        "name": "용접봉 EX-BCUP5",
+        "spec": "3.2￠ * 500mm (은 5%)",
+        "quantity": 1.5,
+        "unit": "KG",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 74,
+          "cells": {
+            "name": "A74",
+            "spec": "B74",
+            "unit": "C74",
+            "quantity": "D74",
+            "unitPrice": "K74"
+          },
+          "location": "내역서_GHP!D74",
+          "quote": "A74: 용접봉 EX-BCUP5 | B74: 3.2￠ * 500mm (은 5%) | C74: KG | D74: 1.5"
+        }
+      },
+      {
+        "id": "8ef7e21d34b393ef5e71",
+        "name": "냉매(R410A)",
+        "spec": "10kg",
+        "quantity": 2,
+        "unit": "통",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 75,
+          "cells": {
+            "name": "A75",
+            "spec": "B75",
+            "unit": "C75",
+            "quantity": "D75",
+            "unitPrice": "K75"
+          },
+          "location": "내역서_GHP!D75",
+          "quote": "A75: 냉매(R410A) | B75: 10kg | C75: 통 | D75: 2"
+        }
+      },
+      {
+        "id": "dc47ec3d853c5a92814b",
+        "name": "실외기 배관 TRAY+커버 세트",
+        "spec": "200*150*300, SUS커버",
+        "quantity": 5,
+        "unit": "M",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 76,
+          "cells": {
+            "name": "A76",
+            "spec": "B76",
+            "unit": "C76",
+            "quantity": "D76",
+            "unitPrice": "K76"
+          },
+          "location": "내역서_GHP!D76",
+          "quote": "A76: 실외기 배관 TRAY+커버 세트 | B76: 200*150*300, SUS커버 | C76: M | D76: 5"
+        }
+      },
+      {
+        "id": "6a1bb6750d88f8018ace",
+        "name": "DMS세팅",
+        "spec": "DMS IP연결 세팅",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 77,
+          "cells": {
+            "name": "A77",
+            "spec": "B77",
+            "unit": "C77",
+            "quantity": "D77",
+            "unitPrice": "K77"
+          },
+          "location": "내역서_GHP!D77",
+          "quote": "A77: DMS세팅 | B77: DMS IP연결 세팅 | C77: 식 | D77: 1"
+        }
+      },
+      {
+        "id": "5f0920cb16ff01e0e934",
+        "name": "이동식 비계",
+        "spec": "소형",
+        "quantity": 1,
+        "unit": "SET",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 78,
+          "cells": {
+            "name": "A78",
+            "spec": "B78",
+            "unit": "C78",
+            "quantity": "D78",
+            "unitPrice": "K78"
+          },
+          "location": "내역서_GHP!D78",
+          "quote": "A78: 이동식 비계 | B78: 소형 | C78: SET | D78: 1"
+        }
+      },
+      {
+        "id": "d19c743ac16e12076345",
+        "name": "크레인",
+        "spec": "50TON",
+        "quantity": 1,
+        "unit": "일",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 79,
+          "cells": {
+            "name": "A79",
+            "spec": "B79",
+            "unit": "C79",
+            "quantity": "D79",
+            "unitPrice": "K79"
+          },
+          "location": "내역서_GHP!D79",
+          "quote": "A79: 크레인 | B79: 50TON | C79: 일 | D79: 1"
+        }
+      },
+      {
+        "id": "e39622b6746ff3a6c56d",
+        "name": "인건비",
+        "spec": "기계설비공",
+        "quantity": 6,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 80,
+          "cells": {
+            "name": "A80",
+            "spec": "B80",
+            "unit": "C80",
+            "quantity": "D80",
+            "unitPrice": "K80"
+          },
+          "location": "내역서_GHP!D80",
+          "quote": "A80: 인건비 | B80: 기계설비공 | C80: 인 | D80: 6"
+        }
+      },
+      {
+        "id": "629dde03191cae9dbd13",
+        "name": "인건비",
+        "spec": "용접공",
+        "quantity": 6,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 81,
+          "cells": {
+            "name": "A81",
+            "spec": "B81",
+            "unit": "C81",
+            "quantity": "D81",
+            "unitPrice": "K81"
+          },
+          "location": "내역서_GHP!D81",
+          "quote": "A81: 인건비 | B81: 용접공 | C81: 인 | D81: 6"
+        }
+      },
+      {
+        "id": "57ba43883f81b207b266",
+        "name": "인건비",
+        "spec": "배관공",
+        "quantity": 5,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 82,
+          "cells": {
+            "name": "A82",
+            "spec": "B82",
+            "unit": "C82",
+            "quantity": "D82",
+            "unitPrice": "K82"
+          },
+          "location": "내역서_GHP!D82",
+          "quote": "A82: 인건비 | B82: 배관공 | C82: 인 | D82: 5"
+        }
+      },
+      {
+        "id": "e22318625c8634583c44",
+        "name": "인건비",
+        "spec": "보온공",
+        "quantity": 4,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 83,
+          "cells": {
+            "name": "A83",
+            "spec": "B83",
+            "unit": "C83",
+            "quantity": "D83",
+            "unitPrice": "K83"
+          },
+          "location": "내역서_GHP!D83",
+          "quote": "A83: 인건비 | B83: 보온공 | C83: 인 | D83: 4"
+        }
+      },
+      {
+        "id": "ef0d1a9acb47961f8010",
+        "name": "인건비",
+        "spec": "보통인부",
+        "quantity": 4,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 84,
+          "cells": {
+            "name": "A84",
+            "spec": "B84",
+            "unit": "C84",
+            "quantity": "D84",
+            "unitPrice": "K84"
+          },
+          "location": "내역서_GHP!D84",
+          "quote": "A84: 인건비 | B84: 보통인부 | C84: 인 | D84: 4"
+        }
+      },
+      {
+        "id": "f64cc12d9093b59a539d",
+        "name": "잡자재비 및 공구손료",
+        "spec": "",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 85,
+          "cells": {
+            "name": "A85",
+            "unit": "C85",
+            "quantity": "D85",
+            "unitPrice": "K85"
+          },
+          "location": "내역서_GHP!D85",
+          "quote": "A85: 잡자재비 및 공구손료 | C85: 식 | D85: 1"
+        }
+      },
+      {
+        "id": "0ad95de745c0007c2c33",
+        "name": "가스용 황동볼밸브",
+        "spec": "D 20",
+        "quantity": 1,
+        "unit": "EA",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 89,
+          "cells": {
+            "name": "A89",
+            "spec": "B89",
+            "unit": "C89",
+            "quantity": "D89",
+            "unitPrice": "K89"
+          },
+          "location": "내역서_GHP!D89",
+          "quote": "A89: 가스용 황동볼밸브 | B89: D 20 | C89: EA | D89: 1"
+        }
+      },
+      {
+        "id": "bcab315e3673d7f0b261",
+        "name": "플렉시블호스",
+        "spec": "저압용 D 20",
+        "quantity": 1,
+        "unit": "EA",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 90,
+          "cells": {
+            "name": "A90",
+            "spec": "B90",
+            "unit": "C90",
+            "quantity": "D90",
+            "unitPrice": "K90"
+          },
+          "location": "내역서_GHP!D90",
+          "quote": "A90: 플렉시블호스 | B90: 저압용 D 20 | C90: EA | D90: 1"
+        }
+      },
+      {
+        "id": "e70f93e2b258b6f9f526",
+        "name": "잡재료비",
+        "spec": "자재의 25%",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 91,
+          "cells": {
+            "name": "A91",
+            "spec": "B91",
+            "unit": "C91",
+            "quantity": "D91",
+            "unitPrice": "K91"
+          },
+          "location": "내역서_GHP!D91",
+          "quote": "A91: 잡재료비 | B91: 자재의 25% | C91: 식 | D91: 1"
+        }
+      },
+      {
+        "id": "c2fc9d27b8a5a6bc0e64",
+        "name": "기밀시험",
+        "spec": "저압",
+        "quantity": 1,
+        "unit": "개소",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 92,
+          "cells": {
+            "name": "A92",
+            "spec": "B92",
+            "unit": "C92",
+            "quantity": "D92",
+            "unitPrice": "K92"
+          },
+          "location": "내역서_GHP!D92",
+          "quote": "A92: 기밀시험 | B92: 저압 | C92: 개소 | D92: 1"
+        }
+      },
+      {
+        "id": "508a7b48eeec7a0dc256",
+        "name": "기술검토 및 완성검사(수수료포함) 한국가스안전공사",
+        "spec": "",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 93,
+          "cells": {
+            "name": "A93",
+            "unit": "C93",
+            "quantity": "D93",
+            "unitPrice": "K93"
+          },
+          "location": "내역서_GHP!D93",
+          "quote": "A93: 기술검토 및 완성검사(수수료포함) 한국가스안전공사 | C93: 식 | D93: 1"
+        }
+      },
+      {
+        "id": "52944950b00b6e71c525",
+        "name": "가스기사",
+        "spec": "",
+        "quantity": 1,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 94,
+          "cells": {
+            "name": "A94",
+            "unit": "C94",
+            "quantity": "D94",
+            "unitPrice": "K94"
+          },
+          "location": "내역서_GHP!D94",
+          "quote": "A94: 가스기사 | C94: 인 | D94: 1"
+        }
+      },
+      {
+        "id": "95bbf62ecdb7f0cb731b",
+        "name": "공구손료",
+        "spec": "노무비의 3%",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 95,
+          "cells": {
+            "name": "A95",
+            "spec": "B95",
+            "unit": "C95",
+            "quantity": "D95",
+            "unitPrice": "K95"
+          },
+          "location": "내역서_GHP!D95",
+          "quote": "A95: 공구손료 | B95: 노무비의 3% | C95: 식 | D95: 1"
+        }
+      },
+      {
+        "id": "459258594c932c10a69e",
+        "name": "인건비",
+        "spec": "기계설비공",
+        "quantity": 2,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 98,
+          "cells": {
+            "name": "A98",
+            "spec": "B98",
+            "unit": "C98",
+            "quantity": "D98",
+            "unitPrice": "K98"
+          },
+          "location": "내역서_GHP!D98",
+          "quote": "A98: 인건비 | B98: 기계설비공 | C98: 인 | D98: 2"
+        }
+      },
+      {
+        "id": "1dbdd59d2b1f7cd8725f",
+        "name": "인건비",
+        "spec": "용접공",
+        "quantity": 1,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 99,
+          "cells": {
+            "name": "A99",
+            "spec": "B99",
+            "unit": "C99",
+            "quantity": "D99",
+            "unitPrice": "K99"
+          },
+          "location": "내역서_GHP!D99",
+          "quote": "A99: 인건비 | B99: 용접공 | C99: 인 | D99: 1"
+        }
+      },
+      {
+        "id": "bdcae09fb5d1019e7dc6",
+        "name": "인건비",
+        "spec": "배관공",
+        "quantity": 1,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 100,
+          "cells": {
+            "name": "A100",
+            "spec": "B100",
+            "unit": "C100",
+            "quantity": "D100",
+            "unitPrice": "K100"
+          },
+          "location": "내역서_GHP!D100",
+          "quote": "A100: 인건비 | B100: 배관공 | C100: 인 | D100: 1"
+        }
+      },
+      {
+        "id": "db5e9c009e0b4d1e6221",
+        "name": "인건비",
+        "spec": "보통인부",
+        "quantity": 1,
+        "unit": "인",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 101,
+          "cells": {
+            "name": "A101",
+            "spec": "B101",
+            "unit": "C101",
+            "quantity": "D101",
+            "unitPrice": "K101"
+          },
+          "location": "내역서_GHP!D101",
+          "quote": "A101: 인건비 | B101: 보통인부 | C101: 인 | D101: 1"
+        }
+      },
+      {
+        "id": "e8351e30ee6cab550e6b",
+        "name": "잡자재비 및 공구손료",
+        "spec": "",
+        "quantity": 1,
+        "unit": "식",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 102,
+          "cells": {
+            "name": "A102",
+            "unit": "C102",
+            "quantity": "D102",
+            "unitPrice": "K102"
+          },
+          "location": "내역서_GHP!D102",
+          "quote": "A102: 잡자재비 및 공구손료 | C102: 식 | D102: 1"
+        }
+      },
+      {
+        "id": "5096f61396927d7514b9",
+        "name": "바닥보양작업",
+        "spec": "",
+        "quantity": 60,
+        "unit": "M2",
+        "source": {
+          "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+          "fileName": "4. 공내역서(참고용).xlsx",
+          "sheet": "내역서_GHP",
+          "row": 105,
+          "cells": {
+            "name": "A105",
+            "unit": "C105",
+            "quantity": "D105",
+            "unitPrice": "K105"
+          },
+          "location": "내역서_GHP!D105",
+          "quote": "A105: 바닥보양작업 | C105: M2 | D105: 60"
+        }
+      }
+    ],
+    "scope": "도면 독립 추출과 내역서 비교 제안. 도면 미확인 내역은 누락·과다계상의 확정이 아님.",
+    "expectedDiscipline": "mechanical",
+    "finishedAt": "2026-12-21T03:36:02.391Z"
+  },
+  "billItems": [
+    {
+      "id": "20e2cc8d38af9c34d02e",
+      "name": "삼성GHP(고효율) 32HP",
+      "spec": "AM320JXGGBH2",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 14,
+        "cells": {
+          "name": "A14",
+          "spec": "B14",
+          "unit": "C14",
+          "quantity": "D14",
+          "unitPrice": "K14"
+        },
+        "location": "내역서_GHP!D14",
+        "quote": "A14: 삼성GHP(고효율) 32HP | B14: AM320JXGGBH2 | C14: 대 | D14: 1"
+      }
+    },
+    {
+      "id": "c814c0c5710743ff156d",
+      "name": "무풍 4Way실내기",
+      "spec": "AM052BN1PBH1",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 16,
+        "cells": {
+          "name": "A16",
+          "spec": "B16",
+          "unit": "C16",
+          "quantity": "D16",
+          "unitPrice": "K16"
+        },
+        "location": "내역서_GHP!D16",
+        "quote": "A16: 무풍 4Way실내기 | B16: AM052BN1PBH1 | C16: 대 | D16: 4"
+      }
+    },
+    {
+      "id": "83f72cf60461f52cb5f6",
+      "name": "무풍 4Way실내기",
+      "spec": "AM072BN4DBH1",
+      "unit": "대",
+      "quantity": 5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 17,
+        "cells": {
+          "name": "A17",
+          "spec": "B17",
+          "unit": "C17",
+          "quantity": "D17",
+          "unitPrice": "K17"
+        },
+        "location": "내역서_GHP!D17",
+        "quote": "A17: 무풍 4Way실내기 | B17: AM072BN4DBH1 | C17: 대 | D17: 5"
+      }
+    },
+    {
+      "id": "be548a54562f078d0be1",
+      "name": "무풍 4Way실내기",
+      "spec": "AM100BN4DBH1",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 18,
+        "cells": {
+          "name": "A18",
+          "spec": "B18",
+          "unit": "C18",
+          "quantity": "D18",
+          "unitPrice": "K18"
+        },
+        "location": "내역서_GHP!D18",
+        "quote": "A18: 무풍 4Way실내기 | B18: AM100BN4DBH1 | C18: 대 | D18: 4"
+      }
+    },
+    {
+      "id": "ccd3ca35efe5d40a0546",
+      "name": "4WAY판넬 (무풍)",
+      "spec": "PC4SUFK1N",
+      "unit": "대",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 19,
+        "cells": {
+          "name": "A19",
+          "spec": "B19",
+          "unit": "C19",
+          "quantity": "D19",
+          "unitPrice": "K19"
+        },
+        "location": "내역서_GHP!D19",
+        "quote": "A19: 4WAY판넬 (무풍) | B19: PC4SUFK1N | C19: 대 | D19: 13"
+      }
+    },
+    {
+      "id": "09099f74a8e031496b6b",
+      "name": "유선리모컨",
+      "spec": "AWR-WE13N",
+      "unit": "대",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 20,
+        "cells": {
+          "name": "A20",
+          "spec": "B20",
+          "unit": "C20",
+          "quantity": "D20",
+          "unitPrice": "K20"
+        },
+        "location": "내역서_GHP!D20",
+        "quote": "A20: 유선리모컨 | B20: AWR-WE13N | C20: 대 | D20: 13"
+      }
+    },
+    {
+      "id": "864533189ff18cabdffc",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA3419M",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 21,
+        "cells": {
+          "name": "A21",
+          "spec": "B21",
+          "unit": "C21",
+          "quantity": "D21",
+          "unitPrice": "K21"
+        },
+        "location": "내역서_GHP!D21",
+        "quote": "A21: Y형 분기관 | B21: AXJ-YA3419M | C21: 대 | D21: 4"
+      }
+    },
+    {
+      "id": "d715ef87007033fa55f3",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA2815M",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 22,
+        "cells": {
+          "name": "A22",
+          "spec": "B22",
+          "unit": "C22",
+          "quantity": "D22",
+          "unitPrice": "K22"
+        },
+        "location": "내역서_GHP!D22",
+        "quote": "A22: Y형 분기관 | B22: AXJ-YA2815M | C22: 대 | D22: 4"
+      }
+    },
+    {
+      "id": "867fa81affa5ce4e88ff",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA2812M",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 23,
+        "cells": {
+          "name": "A23",
+          "spec": "B23",
+          "unit": "C23",
+          "quantity": "D23",
+          "unitPrice": "K23"
+        },
+        "location": "내역서_GHP!D23",
+        "quote": "A23: Y형 분기관 | B23: AXJ-YA2812M | C23: 대 | D23: 1"
+      }
+    },
+    {
+      "id": "06f51055d5dfea3aa9a5",
+      "name": "Y형 분기관",
+      "spec": "AXJ-YA2512M",
+      "unit": "대",
+      "quantity": 3,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 24,
+        "cells": {
+          "name": "A24",
+          "spec": "B24",
+          "unit": "C24",
+          "quantity": "D24",
+          "unitPrice": "K24"
+        },
+        "location": "내역서_GHP!D24",
+        "quote": "A24: Y형 분기관 | B24: AXJ-YA2512M | C24: 대 | D24: 3"
+      }
+    },
+    {
+      "id": "81e97776c756e72aa13d",
+      "name": "방진가대",
+      "spec": "450~710용",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 25,
+        "cells": {
+          "name": "A25",
+          "spec": "B25",
+          "unit": "C25",
+          "quantity": "D25",
+          "unitPrice": "K25"
+        },
+        "location": "내역서_GHP!D25",
+        "quote": "A25: 방진가대 | B25: 450~710용 | C25: 대 | D25: 1"
+      }
+    },
+    {
+      "id": "0fe1281b80de6fd9a72e",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 6.35mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 42,
+        "cells": {
+          "name": "A42",
+          "spec": "B42",
+          "unit": "C42",
+          "quantity": "D42",
+          "unitPrice": "K42"
+        },
+        "location": "내역서_GHP!D42",
+        "quote": "A42: 동배관(L-TYPE) | B42: Ø 6.35mm | C42: M | D42: 34"
+      }
+    },
+    {
+      "id": "4aeb5b5bc7d1b1445157",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 9.52mm",
+      "unit": "M",
+      "quantity": 83,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 43,
+        "cells": {
+          "name": "A43",
+          "spec": "B43",
+          "unit": "C43",
+          "quantity": "D43",
+          "unitPrice": "K43"
+        },
+        "location": "내역서_GHP!D43",
+        "quote": "A43: 동배관(L-TYPE) | B43: Ø 9.52mm | C43: M | D43: 83"
+      }
+    },
+    {
+      "id": "72aed3bd1bcfced37faa",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 12.70mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 44,
+        "cells": {
+          "name": "A44",
+          "spec": "B44",
+          "unit": "C44",
+          "quantity": "D44",
+          "unitPrice": "K44"
+        },
+        "location": "내역서_GHP!D44",
+        "quote": "A44: 동배관(L-TYPE) | B44: Ø 12.70mm | C44: M | D44: 34"
+      }
+    },
+    {
+      "id": "339071b3e2b5e158ab28",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 15.88mm",
+      "unit": "M",
+      "quantity": 97,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 45,
+        "cells": {
+          "name": "A45",
+          "spec": "B45",
+          "unit": "C45",
+          "quantity": "D45",
+          "unitPrice": "K45"
+        },
+        "location": "내역서_GHP!D45",
+        "quote": "A45: 동배관(L-TYPE) | B45: Ø 15.88mm | C45: M | D45: 97"
+      }
+    },
+    {
+      "id": "ff5afe4a83b96edc9672",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 19.05mm",
+      "unit": "M",
+      "quantity": 22,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 46,
+        "cells": {
+          "name": "A46",
+          "spec": "B46",
+          "unit": "C46",
+          "quantity": "D46",
+          "unitPrice": "K46"
+        },
+        "location": "내역서_GHP!D46",
+        "quote": "A46: 동배관(L-TYPE) | B46: Ø 19.05mm | C46: M | D46: 22"
+      }
+    },
+    {
+      "id": "63c0b5a2ee08f77ce335",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 22.22mm",
+      "unit": "M",
+      "quantity": 8,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 47,
+        "cells": {
+          "name": "A47",
+          "spec": "B47",
+          "unit": "C47",
+          "quantity": "D47",
+          "unitPrice": "K47"
+        },
+        "location": "내역서_GHP!D47",
+        "quote": "A47: 동배관(L-TYPE) | B47: Ø 22.22mm | C47: M | D47: 8"
+      }
+    },
+    {
+      "id": "184f5a44226ae105396b",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 28.58mm",
+      "unit": "M",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 48,
+        "cells": {
+          "name": "A48",
+          "spec": "B48",
+          "unit": "C48",
+          "quantity": "D48",
+          "unitPrice": "K48"
+        },
+        "location": "내역서_GHP!D48",
+        "quote": "A48: 동배관(L-TYPE) | B48: Ø 28.58mm | C48: M | D48: 13"
+      }
+    },
+    {
+      "id": "604b72c6f2af0c4cc63f",
+      "name": "동배관(L-TYPE)",
+      "spec": "Ø 34.92mm",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 49,
+        "cells": {
+          "name": "A49",
+          "spec": "B49",
+          "unit": "C49",
+          "quantity": "D49",
+          "unitPrice": "K49"
+        },
+        "location": "내역서_GHP!D49",
+        "quote": "A49: 동배관(L-TYPE) | B49: Ø 34.92mm | C49: M | D49: 29"
+      }
+    },
+    {
+      "id": "0f4787896803c39a9e9e",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 6.35mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 50,
+        "cells": {
+          "name": "A50",
+          "spec": "B50",
+          "unit": "C50",
+          "quantity": "D50",
+          "unitPrice": "K50"
+        },
+        "location": "내역서_GHP!D50",
+        "quote": "A50: EPDM 고무발포 관보온 | B50: Ø 6.35mm | C50: M | D50: 34"
+      }
+    },
+    {
+      "id": "282bf9686afb9482eb88",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 9.52mm",
+      "unit": "M",
+      "quantity": 83,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 51,
+        "cells": {
+          "name": "A51",
+          "spec": "B51",
+          "unit": "C51",
+          "quantity": "D51",
+          "unitPrice": "K51"
+        },
+        "location": "내역서_GHP!D51",
+        "quote": "A51: EPDM 고무발포 관보온 | B51: Ø 9.52mm | C51: M | D51: 83"
+      }
+    },
+    {
+      "id": "64b48a4e0230ab863ee0",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 12.70mm",
+      "unit": "M",
+      "quantity": 34,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 52,
+        "cells": {
+          "name": "A52",
+          "spec": "B52",
+          "unit": "C52",
+          "quantity": "D52",
+          "unitPrice": "K52"
+        },
+        "location": "내역서_GHP!D52",
+        "quote": "A52: EPDM 고무발포 관보온 | B52: Ø 12.70mm | C52: M | D52: 34"
+      }
+    },
+    {
+      "id": "ff0581cdf103e2e4ef4b",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 15.88mm",
+      "unit": "M",
+      "quantity": 97,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 53,
+        "cells": {
+          "name": "A53",
+          "spec": "B53",
+          "unit": "C53",
+          "quantity": "D53",
+          "unitPrice": "K53"
+        },
+        "location": "내역서_GHP!D53",
+        "quote": "A53: EPDM 고무발포 관보온 | B53: Ø 15.88mm | C53: M | D53: 97"
+      }
+    },
+    {
+      "id": "a4fd069ff2aebaafb6ef",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 19.05mm",
+      "unit": "M",
+      "quantity": 22,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 54,
+        "cells": {
+          "name": "A54",
+          "spec": "B54",
+          "unit": "C54",
+          "quantity": "D54",
+          "unitPrice": "K54"
+        },
+        "location": "내역서_GHP!D54",
+        "quote": "A54: EPDM 고무발포 관보온 | B54: Ø 19.05mm | C54: M | D54: 22"
+      }
+    },
+    {
+      "id": "bfba6a46490ec243641c",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 22.22mm",
+      "unit": "M",
+      "quantity": 8,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 55,
+        "cells": {
+          "name": "A55",
+          "spec": "B55",
+          "unit": "C55",
+          "quantity": "D55",
+          "unitPrice": "K55"
+        },
+        "location": "내역서_GHP!D55",
+        "quote": "A55: EPDM 고무발포 관보온 | B55: Ø 22.22mm | C55: M | D55: 8"
+      }
+    },
+    {
+      "id": "077122ba7d5624af310d",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 28.58mm",
+      "unit": "M",
+      "quantity": 13,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 56,
+        "cells": {
+          "name": "A56",
+          "spec": "B56",
+          "unit": "C56",
+          "quantity": "D56",
+          "unitPrice": "K56"
+        },
+        "location": "내역서_GHP!D56",
+        "quote": "A56: EPDM 고무발포 관보온 | B56: Ø 28.58mm | C56: M | D56: 13"
+      }
+    },
+    {
+      "id": "0264bd105ae14e422c33",
+      "name": "EPDM 고무발포 관보온",
+      "spec": "Ø 34.92mm",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 57,
+        "cells": {
+          "name": "A57",
+          "spec": "B57",
+          "unit": "C57",
+          "quantity": "D57",
+          "unitPrice": "K57"
+        },
+        "location": "내역서_GHP!D57",
+        "quote": "A57: EPDM 고무발포 관보온 | B57: Ø 34.92mm | C57: M | D57: 29"
+      }
+    },
+    {
+      "id": "fa16855b48431bf61028",
+      "name": "동관 부속자재 일체",
+      "spec": "관의 10%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 58,
+        "cells": {
+          "name": "A58",
+          "spec": "B58",
+          "unit": "C58",
+          "quantity": "D58",
+          "unitPrice": "K58"
+        },
+        "location": "내역서_GHP!D58",
+        "quote": "A58: 동관 부속자재 일체 | B58: 관의 10% | C58: 식 | D58: 1"
+      }
+    },
+    {
+      "id": "6d14867ba334e1173add",
+      "name": "PVC 파이프",
+      "spec": "25A",
+      "unit": "M",
+      "quantity": 101,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 59,
+        "cells": {
+          "name": "A59",
+          "spec": "B59",
+          "unit": "C59",
+          "quantity": "D59",
+          "unitPrice": "K59"
+        },
+        "location": "내역서_GHP!D59",
+        "quote": "A59: PVC 파이프 | B59: 25A | C59: M | D59: 101"
+      }
+    },
+    {
+      "id": "35744da7abe819e8ef0a",
+      "name": "PVC 파이프",
+      "spec": "50A",
+      "unit": "M",
+      "quantity": 58,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 60,
+        "cells": {
+          "name": "A60",
+          "spec": "B60",
+          "unit": "C60",
+          "quantity": "D60",
+          "unitPrice": "K60"
+        },
+        "location": "내역서_GHP!D60",
+        "quote": "A60: PVC 파이프 | B60: 50A | C60: M | D60: 58"
+      }
+    },
+    {
+      "id": "93a9b9a4414c2de77437",
+      "name": "PVC 보온재(아티론)",
+      "spec": "25A",
+      "unit": "M",
+      "quantity": 101,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 61,
+        "cells": {
+          "name": "A61",
+          "spec": "B61",
+          "unit": "C61",
+          "quantity": "D61",
+          "unitPrice": "K61"
+        },
+        "location": "내역서_GHP!D61",
+        "quote": "A61: PVC 보온재(아티론) | B61: 25A | C61: M | D61: 101"
+      }
+    },
+    {
+      "id": "bfbd3b0f40ad290b60ed",
+      "name": "PVC 보온재(아티론)",
+      "spec": "50A",
+      "unit": "M",
+      "quantity": 58,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 62,
+        "cells": {
+          "name": "A62",
+          "spec": "B62",
+          "unit": "C62",
+          "quantity": "D62",
+          "unitPrice": "K62"
+        },
+        "location": "내역서_GHP!D62",
+        "quote": "A62: PVC 보온재(아티론) | B62: 50A | C62: M | D62: 58"
+      }
+    },
+    {
+      "id": "02aafe61d0200464a289",
+      "name": "PVC관 부속자재 일체",
+      "spec": "관의 10%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 63,
+        "cells": {
+          "name": "A63",
+          "spec": "B63",
+          "unit": "C63",
+          "quantity": "D63",
+          "unitPrice": "K63"
+        },
+        "location": "내역서_GHP!D63",
+        "quote": "A63: PVC관 부속자재 일체 | B63: 관의 10% | C63: 식 | D63: 1"
+      }
+    },
+    {
+      "id": "30eddb1e7ff18dd54c4d",
+      "name": "불연CD관",
+      "spec": "16C(불연) 실내용",
+      "unit": "M",
+      "quantity": 405,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 64,
+        "cells": {
+          "name": "A64",
+          "spec": "B64",
+          "unit": "C64",
+          "quantity": "D64",
+          "unitPrice": "K64"
+        },
+        "location": "내역서_GHP!D64",
+        "quote": "A64: 불연CD관 | B64: 16C(불연) 실내용 | C64: M | D64: 405"
+      }
+    },
+    {
+      "id": "feb791683445cbfc85a3",
+      "name": "CABLE(통신선)",
+      "spec": "VCTF 2C*1.5SQ",
+      "unit": "M",
+      "quantity": 420,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 65,
+        "cells": {
+          "name": "A65",
+          "spec": "B65",
+          "unit": "C65",
+          "quantity": "D65",
+          "unitPrice": "K65"
+        },
+        "location": "내역서_GHP!D65",
+        "quote": "A65: CABLE(통신선) | B65: VCTF 2C*1.5SQ | C65: M | D65: 420"
+      }
+    },
+    {
+      "id": "33bc21b96f079948e379",
+      "name": "CABLE",
+      "spec": "22AWG*2C",
+      "unit": "M",
+      "quantity": 260,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 66,
+        "cells": {
+          "name": "A66",
+          "spec": "B66",
+          "unit": "C66",
+          "quantity": "D66",
+          "unitPrice": "K66"
+        },
+        "location": "내역서_GHP!D66",
+        "quote": "A66: CABLE | B66: 22AWG*2C | C66: M | D66: 260"
+      }
+    },
+    {
+      "id": "dca0f13892468e328a00",
+      "name": "전선관 부속자재 일체",
+      "spec": "관의 10%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 67,
+        "cells": {
+          "name": "A67",
+          "spec": "B67",
+          "unit": "C67",
+          "quantity": "D67",
+          "unitPrice": "K67"
+        },
+        "location": "내역서_GHP!D67",
+        "quote": "A67: 전선관 부속자재 일체 | B67: 관의 10% | C67: 식 | D67: 1"
+      }
+    },
+    {
+      "id": "6e092ed61b7f55c99da5",
+      "name": "전산볼트",
+      "spec": "3/8\"",
+      "unit": "M",
+      "quantity": 100,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 68,
+        "cells": {
+          "name": "A68",
+          "spec": "B68",
+          "unit": "C68",
+          "quantity": "D68",
+          "unitPrice": "K68"
+        },
+        "location": "내역서_GHP!D68",
+        "quote": "A68: 전산볼트 | B68: 3/8\" | C68: M | D68: 100"
+      }
+    },
+    {
+      "id": "9ebcb48e11e48178070b",
+      "name": "셋트앙카",
+      "spec": "3/8\"*70mm",
+      "unit": "EA",
+      "quantity": 100,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 69,
+        "cells": {
+          "name": "A69",
+          "spec": "B69",
+          "unit": "C69",
+          "quantity": "D69",
+          "unitPrice": "K69"
+        },
+        "location": "내역서_GHP!D69",
+        "quote": "A69: 셋트앙카 | B69: 3/8\"*70mm | C69: EA | D69: 100"
+      }
+    },
+    {
+      "id": "d090dd0810d93e6c1eb6",
+      "name": "스트롱앙카",
+      "spec": "3/8\"",
+      "unit": "EA",
+      "quantity": 100,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 70,
+        "cells": {
+          "name": "A70",
+          "spec": "B70",
+          "unit": "C70",
+          "quantity": "D70",
+          "unitPrice": "K70"
+        },
+        "location": "내역서_GHP!D70",
+        "quote": "A70: 스트롱앙카 | B70: 3/8\" | C70: EA | D70: 100"
+      }
+    },
+    {
+      "id": "8db586f02eabaeea0420",
+      "name": "산소",
+      "spec": "",
+      "unit": "병",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 71,
+        "cells": {
+          "name": "A71",
+          "unit": "C71",
+          "quantity": "D71",
+          "unitPrice": "K71"
+        },
+        "location": "내역서_GHP!D71",
+        "quote": "A71: 산소 | C71: 병 | D71: 2"
+      }
+    },
+    {
+      "id": "51e9275b47cdb6ece4ab",
+      "name": "LPG",
+      "spec": "",
+      "unit": "병",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 72,
+        "cells": {
+          "name": "A72",
+          "unit": "C72",
+          "quantity": "D72",
+          "unitPrice": "K72"
+        },
+        "location": "내역서_GHP!D72",
+        "quote": "A72: LPG | C72: 병 | D72: 1"
+      }
+    },
+    {
+      "id": "a0b582b511cf88b909f8",
+      "name": "질소",
+      "spec": "",
+      "unit": "병",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 73,
+        "cells": {
+          "name": "A73",
+          "unit": "C73",
+          "quantity": "D73",
+          "unitPrice": "K73"
+        },
+        "location": "내역서_GHP!D73",
+        "quote": "A73: 질소 | C73: 병 | D73: 2"
+      }
+    },
+    {
+      "id": "f952388c3036b719fc12",
+      "name": "용접봉 EX-BCUP5",
+      "spec": "3.2￠ * 500mm (은 5%)",
+      "unit": "KG",
+      "quantity": 1.5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 74,
+        "cells": {
+          "name": "A74",
+          "spec": "B74",
+          "unit": "C74",
+          "quantity": "D74",
+          "unitPrice": "K74"
+        },
+        "location": "내역서_GHP!D74",
+        "quote": "A74: 용접봉 EX-BCUP5 | B74: 3.2￠ * 500mm (은 5%) | C74: KG | D74: 1.5"
+      }
+    },
+    {
+      "id": "8ef7e21d34b393ef5e71",
+      "name": "냉매(R410A)",
+      "spec": "10kg",
+      "unit": "통",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 75,
+        "cells": {
+          "name": "A75",
+          "spec": "B75",
+          "unit": "C75",
+          "quantity": "D75",
+          "unitPrice": "K75"
+        },
+        "location": "내역서_GHP!D75",
+        "quote": "A75: 냉매(R410A) | B75: 10kg | C75: 통 | D75: 2"
+      }
+    },
+    {
+      "id": "dc47ec3d853c5a92814b",
+      "name": "실외기 배관 TRAY+커버 세트",
+      "spec": "200*150*300, SUS커버",
+      "unit": "M",
+      "quantity": 5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 76,
+        "cells": {
+          "name": "A76",
+          "spec": "B76",
+          "unit": "C76",
+          "quantity": "D76",
+          "unitPrice": "K76"
+        },
+        "location": "내역서_GHP!D76",
+        "quote": "A76: 실외기 배관 TRAY+커버 세트 | B76: 200*150*300, SUS커버 | C76: M | D76: 5"
+      }
+    },
+    {
+      "id": "6a1bb6750d88f8018ace",
+      "name": "DMS세팅",
+      "spec": "DMS IP연결 세팅",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 77,
+        "cells": {
+          "name": "A77",
+          "spec": "B77",
+          "unit": "C77",
+          "quantity": "D77",
+          "unitPrice": "K77"
+        },
+        "location": "내역서_GHP!D77",
+        "quote": "A77: DMS세팅 | B77: DMS IP연결 세팅 | C77: 식 | D77: 1"
+      }
+    },
+    {
+      "id": "5f0920cb16ff01e0e934",
+      "name": "이동식 비계",
+      "spec": "소형",
+      "unit": "SET",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 78,
+        "cells": {
+          "name": "A78",
+          "spec": "B78",
+          "unit": "C78",
+          "quantity": "D78",
+          "unitPrice": "K78"
+        },
+        "location": "내역서_GHP!D78",
+        "quote": "A78: 이동식 비계 | B78: 소형 | C78: SET | D78: 1"
+      }
+    },
+    {
+      "id": "d19c743ac16e12076345",
+      "name": "크레인",
+      "spec": "50TON",
+      "unit": "일",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 79,
+        "cells": {
+          "name": "A79",
+          "spec": "B79",
+          "unit": "C79",
+          "quantity": "D79",
+          "unitPrice": "K79"
+        },
+        "location": "내역서_GHP!D79",
+        "quote": "A79: 크레인 | B79: 50TON | C79: 일 | D79: 1"
+      }
+    },
+    {
+      "id": "e39622b6746ff3a6c56d",
+      "name": "인건비",
+      "spec": "기계설비공",
+      "unit": "인",
+      "quantity": 6,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 80,
+        "cells": {
+          "name": "A80",
+          "spec": "B80",
+          "unit": "C80",
+          "quantity": "D80",
+          "unitPrice": "K80"
+        },
+        "location": "내역서_GHP!D80",
+        "quote": "A80: 인건비 | B80: 기계설비공 | C80: 인 | D80: 6"
+      }
+    },
+    {
+      "id": "629dde03191cae9dbd13",
+      "name": "인건비",
+      "spec": "용접공",
+      "unit": "인",
+      "quantity": 6,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 81,
+        "cells": {
+          "name": "A81",
+          "spec": "B81",
+          "unit": "C81",
+          "quantity": "D81",
+          "unitPrice": "K81"
+        },
+        "location": "내역서_GHP!D81",
+        "quote": "A81: 인건비 | B81: 용접공 | C81: 인 | D81: 6"
+      }
+    },
+    {
+      "id": "57ba43883f81b207b266",
+      "name": "인건비",
+      "spec": "배관공",
+      "unit": "인",
+      "quantity": 5,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 82,
+        "cells": {
+          "name": "A82",
+          "spec": "B82",
+          "unit": "C82",
+          "quantity": "D82",
+          "unitPrice": "K82"
+        },
+        "location": "내역서_GHP!D82",
+        "quote": "A82: 인건비 | B82: 배관공 | C82: 인 | D82: 5"
+      }
+    },
+    {
+      "id": "e22318625c8634583c44",
+      "name": "인건비",
+      "spec": "보온공",
+      "unit": "인",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 83,
+        "cells": {
+          "name": "A83",
+          "spec": "B83",
+          "unit": "C83",
+          "quantity": "D83",
+          "unitPrice": "K83"
+        },
+        "location": "내역서_GHP!D83",
+        "quote": "A83: 인건비 | B83: 보온공 | C83: 인 | D83: 4"
+      }
+    },
+    {
+      "id": "ef0d1a9acb47961f8010",
+      "name": "인건비",
+      "spec": "보통인부",
+      "unit": "인",
+      "quantity": 4,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 84,
+        "cells": {
+          "name": "A84",
+          "spec": "B84",
+          "unit": "C84",
+          "quantity": "D84",
+          "unitPrice": "K84"
+        },
+        "location": "내역서_GHP!D84",
+        "quote": "A84: 인건비 | B84: 보통인부 | C84: 인 | D84: 4"
+      }
+    },
+    {
+      "id": "f64cc12d9093b59a539d",
+      "name": "잡자재비 및 공구손료",
+      "spec": "",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 85,
+        "cells": {
+          "name": "A85",
+          "unit": "C85",
+          "quantity": "D85",
+          "unitPrice": "K85"
+        },
+        "location": "내역서_GHP!D85",
+        "quote": "A85: 잡자재비 및 공구손료 | C85: 식 | D85: 1"
+      }
+    },
+    {
+      "id": "0ad95de745c0007c2c33",
+      "name": "가스용 황동볼밸브",
+      "spec": "D 20",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 89,
+        "cells": {
+          "name": "A89",
+          "spec": "B89",
+          "unit": "C89",
+          "quantity": "D89",
+          "unitPrice": "K89"
+        },
+        "location": "내역서_GHP!D89",
+        "quote": "A89: 가스용 황동볼밸브 | B89: D 20 | C89: EA | D89: 1"
+      }
+    },
+    {
+      "id": "bcab315e3673d7f0b261",
+      "name": "플렉시블호스",
+      "spec": "저압용 D 20",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 90,
+        "cells": {
+          "name": "A90",
+          "spec": "B90",
+          "unit": "C90",
+          "quantity": "D90",
+          "unitPrice": "K90"
+        },
+        "location": "내역서_GHP!D90",
+        "quote": "A90: 플렉시블호스 | B90: 저압용 D 20 | C90: EA | D90: 1"
+      }
+    },
+    {
+      "id": "e70f93e2b258b6f9f526",
+      "name": "잡재료비",
+      "spec": "자재의 25%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 91,
+        "cells": {
+          "name": "A91",
+          "spec": "B91",
+          "unit": "C91",
+          "quantity": "D91",
+          "unitPrice": "K91"
+        },
+        "location": "내역서_GHP!D91",
+        "quote": "A91: 잡재료비 | B91: 자재의 25% | C91: 식 | D91: 1"
+      }
+    },
+    {
+      "id": "c2fc9d27b8a5a6bc0e64",
+      "name": "기밀시험",
+      "spec": "저압",
+      "unit": "개소",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 92,
+        "cells": {
+          "name": "A92",
+          "spec": "B92",
+          "unit": "C92",
+          "quantity": "D92",
+          "unitPrice": "K92"
+        },
+        "location": "내역서_GHP!D92",
+        "quote": "A92: 기밀시험 | B92: 저압 | C92: 개소 | D92: 1"
+      }
+    },
+    {
+      "id": "508a7b48eeec7a0dc256",
+      "name": "기술검토 및 완성검사(수수료포함) 한국가스안전공사",
+      "spec": "",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 93,
+        "cells": {
+          "name": "A93",
+          "unit": "C93",
+          "quantity": "D93",
+          "unitPrice": "K93"
+        },
+        "location": "내역서_GHP!D93",
+        "quote": "A93: 기술검토 및 완성검사(수수료포함) 한국가스안전공사 | C93: 식 | D93: 1"
+      }
+    },
+    {
+      "id": "52944950b00b6e71c525",
+      "name": "가스기사",
+      "spec": "",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 94,
+        "cells": {
+          "name": "A94",
+          "unit": "C94",
+          "quantity": "D94",
+          "unitPrice": "K94"
+        },
+        "location": "내역서_GHP!D94",
+        "quote": "A94: 가스기사 | C94: 인 | D94: 1"
+      }
+    },
+    {
+      "id": "95bbf62ecdb7f0cb731b",
+      "name": "공구손료",
+      "spec": "노무비의 3%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 95,
+        "cells": {
+          "name": "A95",
+          "spec": "B95",
+          "unit": "C95",
+          "quantity": "D95",
+          "unitPrice": "K95"
+        },
+        "location": "내역서_GHP!D95",
+        "quote": "A95: 공구손료 | B95: 노무비의 3% | C95: 식 | D95: 1"
+      }
+    },
+    {
+      "id": "459258594c932c10a69e",
+      "name": "인건비",
+      "spec": "기계설비공",
+      "unit": "인",
+      "quantity": 2,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 98,
+        "cells": {
+          "name": "A98",
+          "spec": "B98",
+          "unit": "C98",
+          "quantity": "D98",
+          "unitPrice": "K98"
+        },
+        "location": "내역서_GHP!D98",
+        "quote": "A98: 인건비 | B98: 기계설비공 | C98: 인 | D98: 2"
+      }
+    },
+    {
+      "id": "1dbdd59d2b1f7cd8725f",
+      "name": "인건비",
+      "spec": "용접공",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 99,
+        "cells": {
+          "name": "A99",
+          "spec": "B99",
+          "unit": "C99",
+          "quantity": "D99",
+          "unitPrice": "K99"
+        },
+        "location": "내역서_GHP!D99",
+        "quote": "A99: 인건비 | B99: 용접공 | C99: 인 | D99: 1"
+      }
+    },
+    {
+      "id": "bdcae09fb5d1019e7dc6",
+      "name": "인건비",
+      "spec": "배관공",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 100,
+        "cells": {
+          "name": "A100",
+          "spec": "B100",
+          "unit": "C100",
+          "quantity": "D100",
+          "unitPrice": "K100"
+        },
+        "location": "내역서_GHP!D100",
+        "quote": "A100: 인건비 | B100: 배관공 | C100: 인 | D100: 1"
+      }
+    },
+    {
+      "id": "db5e9c009e0b4d1e6221",
+      "name": "인건비",
+      "spec": "보통인부",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 101,
+        "cells": {
+          "name": "A101",
+          "spec": "B101",
+          "unit": "C101",
+          "quantity": "D101",
+          "unitPrice": "K101"
+        },
+        "location": "내역서_GHP!D101",
+        "quote": "A101: 인건비 | B101: 보통인부 | C101: 인 | D101: 1"
+      }
+    },
+    {
+      "id": "e8351e30ee6cab550e6b",
+      "name": "잡자재비 및 공구손료",
+      "spec": "",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 102,
+        "cells": {
+          "name": "A102",
+          "unit": "C102",
+          "quantity": "D102",
+          "unitPrice": "K102"
+        },
+        "location": "내역서_GHP!D102",
+        "quote": "A102: 잡자재비 및 공구손료 | C102: 식 | D102: 1"
+      }
+    },
+    {
+      "id": "5096f61396927d7514b9",
+      "name": "바닥보양작업",
+      "spec": "",
+      "unit": "M2",
+      "quantity": 60,
+      "source": {
+        "fileId": "f5187b78a65f431eb8514097cff04f6ccc96c17db6b7976ac8037315c7fd7ea0",
+        "fileName": "4. 공내역서(참고용).xlsx",
+        "sheet": "내역서_GHP",
+        "row": 105,
+        "cells": {
+          "name": "A105",
+          "unit": "C105",
+          "quantity": "D105",
+          "unitPrice": "K105"
+        },
+        "location": "내역서_GHP!D105",
+        "quote": "A105: 바닥보양작업 | C105: M2 | D105: 60"
+      }
+    }
+  ],
+  "manualCases": [
+    {
+      "model": "AM072BN4DBH1",
+      "quantity": 5,
+      "location": "내역서_GHP!D17",
+      "drawingPage": 2,
+      "drawingSection": "변경후 · 가스 히트 펌프 실내기 일람표",
+      "billQuantity": 5,
+      "correctlyLinked": false,
+      "quantityMutation": 6,
+      "quantityChangeDetected": false,
+      "omissionDetected": false
+    },
+    {
+      "model": "AM100BN4DBH1",
+      "quantity": 4,
+      "location": "내역서_GHP!D18",
+      "drawingPage": 2,
+      "drawingSection": "변경후 · 가스 히트 펌프 실내기 일람표",
+      "billQuantity": 4,
+      "correctlyLinked": false,
+      "quantityMutation": 5,
+      "quantityChangeDetected": false,
+      "omissionDetected": false
+    }
+  ],
+  "checks": {
+    "correctlyLinked": 0,
+    "quantityChanges": 0,
+    "omissions": 0,
+    "totalCases": 2
+  }
+}

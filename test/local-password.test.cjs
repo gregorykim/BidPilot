@@ -17,9 +17,15 @@ test('비밀번호만으로 설정·입장, 외부 origin 검증, Secure 쿠키,
   const context=vm.createContext({Buffer,URL,URLSearchParams,Date,console:{log(){},error(){}},process:{env:{BIDPILOT_ACCOUNT_DIR:dir}},
    createServer:fn=>{handler=fn;return {on(){},listen(){}}},...crypto,...fs,...path,
    homedir:()=>dir,originConfig:{settings:()=>settings({BIDPILOT_PUBLIC_ORIGIN:'https://test.trycloudflare.com'})},
-   dataStore:{readNotices:()=>({notices:[]})}})
+   noticeDetailService:{noticeDetails:async()=>({status:200,body:{notice:{id:'n'}}})},
+   analysisService:{analysisFor:async()=>({status:200,body:{available:false}})},
+   estimateService:{applyPricing:async()=>({status:200,body:{pricing:{basisDate:'2026-12-21'}}}),state:async()=>({status:200,body:{status:'idle'}}),start:async()=>({status:202,body:{running:true}}),startComparison:async()=>({status:202,body:{running:true}}),startVision:async()=>({status:202,body:{running:true}}),startDrawingScan:async()=>({status:202,body:{running:true}})},
+   recommendationService:{recommend:async()=>({status:200,body:{rankings:[]}})},
+   collectionService:{status:()=>({running:false,due:false}),refresh:()=>({running:true}),stop(){}},
+   apiUsage:{summary:()=>({requests:0})},
+   dataStore:{readNotices:()=>({notices:[]}),readNotice:()=>({id:'n',info:[{label:'계약 방법',value:'제한경쟁'}]})}})
   let source=fs.readFileSync('server.mjs','utf8').replace(/^import .*\n/gm,'')
-  source=source.replaceAll("new URL(file,import.meta.url)","'index.html'").replaceAll("new URL('app.js',import.meta.url)","'app.js'")
+  source=source.replaceAll("new URL(file,import.meta.url)","'index.html'").replaceAll("new URL(asset,import.meta.url)","asset")
   vm.runInContext(source,context)
   let r=response();await handler(request('POST','/setup','http://127.0.0.1:8787','pw=1'),r);assert.equal(r.status,303)
   const account=JSON.parse(fs.readFileSync(path.join(dir,'account.json')));assert.equal(account.user,undefined)
@@ -29,7 +35,36 @@ test('비밀번호만으로 설정·입장, 외부 origin 검증, Secure 쿠키,
   r=response();await handler(request('POST','/login','https://test.trycloudflare.com','pw=wrong'),r);assert.equal(r.headers.Location,'/?invalid')
   r=response();await handler(request('POST','/login','https://test.trycloudflare.com','pw=1'),r);assert.equal(r.status,303);assert.match(r.headers['Set-Cookie'],/; Secure/)
   const cookie=r.headers['Set-Cookie'].split(';')[0]
+  r=response();await handler(request('POST','/recommendations','https://test.trycloudflare.com','{"ids":["n"]}'),r);assert.equal(r.status,401)
+  r=response();await handler(request('POST','/recommendations','https://evil.example','{"ids":["n"]}',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('POST','/recommendations','https://test.trycloudflare.com','{"ids":["n"]}',cookie),r);assert.equal(r.status,200)
+  r=response();await handler(request('POST','/analysis?id=n','https://test.trycloudflare.com'),r);assert.equal(r.status,401)
+  r=response();await handler(request('POST','/analysis?id=n','https://evil.example','',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('GET','/analysis?id=n',undefined,'',cookie),r);assert.equal(r.status,200)
+  r=response();await handler(request('POST','/analysis?id=n','https://test.trycloudflare.com','',cookie),r);assert.equal(r.status,200)
   r=response();await handler(request('GET','/notices',undefined,'',cookie),r);assert.equal(r.status,200)
+  r=response();await handler(request('GET','/estimate?id=n',undefined),r);assert.equal(r.status,401)
+  r=response();await handler(request('GET','/estimate-file?id=n&file=abc',undefined),r);assert.equal(r.status,401)
+  r=response();await handler(request('GET','/estimate?id=n',undefined,'',cookie),r);assert.equal(r.status,200)
+  r=response();await handler(request('GET','/estimate-view?id=n',undefined,'',cookie),r);assert.equal(r.status,200);assert.match(r.body.toString(),/수량·견적 초안/)
+  r=response();await handler(request('POST','/estimate?id=n','https://evil.example','',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('POST','/estimate?id=n','https://test.trycloudflare.com','',cookie),r);assert.equal(r.status,202)
+  r=response();await handler(request('POST','/estimate-pricing?id=n','https://test.trycloudflare.com','{}'),r);assert.equal(r.status,401)
+  r=response();await handler(request('POST','/estimate-pricing?id=n','https://evil.example','{}',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('POST','/estimate-pricing?id=n','https://test.trycloudflare.com','{"basisDate":"2026-12-21"}',cookie),r);assert.equal(r.status,200)
+  r=response();await handler(request('POST','/estimate-scan?id=n','https://test.trycloudflare.com','{}'),r);assert.equal(r.status,401)
+  r=response();await handler(request('POST','/estimate-scan?id=n','https://evil.example','{}',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('POST','/estimate-scan?id=n','https://test.trycloudflare.com','{"action":"start"}',cookie),r);assert.equal(r.status,202)
+  r=response();await handler(request('GET','/collection-status',undefined),r);assert.equal(r.status,401)
+  r=response();await handler(request('POST','/collection-status','https://evil.example','',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('POST','/collection-status','https://test.trycloudflare.com','',cookie),r);assert.equal(r.status,200);assert.equal(JSON.parse(r.body).running,true)
+  r=response();await handler(request('GET','/api-usage',undefined),r);assert.equal(r.status,401)
+  r=response();await handler(request('GET','/api-usage',undefined,'',cookie),r);assert.equal(r.status,200);assert.equal(JSON.parse(r.body).requests,0)
+  r=response();await handler(request('GET','/notice-details?id=n',undefined),r);assert.equal(r.status,401)
+  r=response();await handler(request('GET','/notice-details?id=n',undefined,'',cookie),r);assert.equal(r.status,200);assert.equal(JSON.parse(r.body).storedOnly,true);assert.equal(JSON.parse(r.body).notice.info[0].value,'제한경쟁')
+  r=response();await handler(request('POST','/notice-details?id=n','https://test.trycloudflare.com'),r);assert.equal(r.status,401)
+  r=response();await handler(request('POST','/notice-details?id=n','https://evil.example','',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('POST','/notice-details?id=n','https://test.trycloudflare.com','',cookie),r);assert.equal(r.status,200)
   r=response();await handler(request('POST','/logout','https://test.trycloudflare.com','',cookie),r);assert.match(r.headers['Set-Cookie'],/Max-Age=0/)
   r=response();await handler(request('GET','/notices',undefined,'',cookie),r);assert.equal(r.status,401)
  }finally{fs.rmSync(dir,{recursive:true,force:true})}

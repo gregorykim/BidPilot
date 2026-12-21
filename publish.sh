@@ -52,7 +52,7 @@ for ((i=0;i<120;i++)); do
   sleep 0.5
 done
 if [[ -z "$public_origin" ]]; then cat "$preview_tmp/tunnel.log" >&2; echo '임시 주소 생성 시간이 초과되었습니다.' >&2; exit 1; fi
-BIDPILOT_PUBLIC_ORIGIN="$public_origin" node server.mjs >"$preview_tmp/server.log" 2>&1 &
+BIDPILOT_PUBLIC_ORIGIN="$public_origin" node --env-file-if-exists=.env server.mjs >"$preview_tmp/server.log" 2>&1 &
 server_pid=$!
 ready=false
 for ((i=0;i<50;i++)); do

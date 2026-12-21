@@ -2,6 +2,10 @@ const {createHmac,createHash,timingSafeEqual}=require('node:crypto')
 const {readFileSync}=require('node:fs')
 const {join}=require('node:path')
 const {readNotices}=require('../lib/data.cjs')
+const {analysisFor}=require('../lib/analysis-service.cjs')
+const {lookupCompany}=require('../lib/company-registry.cjs')
+const {companyReferences}=require('../lib/company-references.cjs')
+const {noticeDetails}=require('../lib/notice-details-service.cjs')
 const digest=value=>createHash('sha256').update(value).digest()
 const equal=(a,b)=>timingSafeEqual(digest(a),digest(b))
 
@@ -19,11 +23,67 @@ module.exports=async function portal(req,res){
   const cookie=(req.headers.cookie||'').match(/(?:^|; *)__Host-bp=(\d+)\.([a-f0-9]{64})(?:;|$)/)
   const logged=cookie && Number(cookie[1])>Date.now() && equal(cookie[2],sign(cookie[1]))
   const op=req.query?.op
+  if(['estimate','estimate-compare','estimate-vision','estimate-scan','estimate-pricing','estimate-file'].includes(op)){
+    if(!logged)return res.writeHead(401).end()
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    return res.writeHead(503).end(JSON.stringify({error:'수량·견적 초안은 Python·Poppler가 있는 로컬 서버에서 사용합니다.'}))
+  }
+  if(op==='recommendations'&&req.method==='POST'){
+    if(!logged)return res.writeHead(401).end()
+    if(req.headers.origin!=='https://'+req.headers.host)return res.writeHead(403).end()
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    let fields;try{fields=typeof req.body==='string'?JSON.parse(req.body):req.body}catch{return res.writeHead(400).end()}
+    const result=await require('../lib/recommendation-service.cjs').recommend(fields?.ids,{cacheOptions:process.env.VERCEL?{dir:'/tmp/bidpilot-cache'}:{}})
+    return res.writeHead(result.status).end(JSON.stringify(result.body))
+  }
+  if(op==='collection-status'&&['GET','POST'].includes(req.method)){
+    if(!logged)return res.writeHead(401).end()
+    if(req.method==='POST'&&req.headers.origin!=='https://'+req.headers.host)return res.writeHead(403).end()
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    return res.end(JSON.stringify({...require('../lib/collection-service.cjs').status(),supported:false,error:'로컬 수집기를 실행하세요.'}))
+  }
+  if(op==='api-usage'&&req.method==='GET'){
+    if(!logged)return res.writeHead(401).end()
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    return res.end(JSON.stringify(require('../lib/api-usage.cjs').summary()))
+  }
+  if(op==='notice-details'&&req.method==='GET'){
+    if(!logged)return res.writeHead(401).end()
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    const notice=require('../lib/data.cjs').readNotice(req.query?.id)
+    return res.writeHead(notice?200:404).end(JSON.stringify(notice?{notice,storedOnly:true}:{error:'공고를 찾지 못했습니다.'}))
+  }
+  if(op==='notice-details'&&req.method==='POST'){
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    if(!logged)return res.writeHead(401).end(JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}))
+    if(req.headers.origin!=='https://'+req.headers.host)return res.writeHead(403).end(JSON.stringify({error:'요청 출처를 확인하세요.'}))
+    const result=await noticeDetails(req.query?.id)
+    return res.writeHead(result.status).end(JSON.stringify(result.body))
+  }
+  if(op==='company-references'&&req.method==='GET'){
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    if(!logged)return res.writeHead(401).end(JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}))
+    const result=companyReferences(req.query?.bizno)
+    return res.writeHead(result.status).end(JSON.stringify(result.body))
+  }
+  if(op==='company-info'&&req.method==='GET'){
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    if(!logged)return res.writeHead(401).end(JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}))
+    const result=await lookupCompany(req.query?.bizno,{cacheOptions:process.env.VERCEL?{dir:'/tmp/bidpilot-cache'}:{}})
+    return res.writeHead(result.status).end(JSON.stringify(result.body))
+  }
+  if(op==='analysis'&&['GET','POST'].includes(req.method)){
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    if(!logged)return res.writeHead(401).end(JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}))
+    if(req.method==='POST'&&req.headers.origin!=='https://'+req.headers.host)return res.writeHead(403).end(JSON.stringify({error:'요청 출처를 확인하세요.'}))
+    const result=await analysisFor(req.query?.id,{cachedOnly:req.method==='GET'})
+    return res.writeHead(result.status).end(JSON.stringify(result.body))
+  }
   if(req.method==='GET'){
-    if(['notices','app'].includes(op)){
+    if(['notices','app','eligibility','company','company-script','estimate-view','estimate-script','estimate-math'].includes(op)){
       if(!logged)return res.writeHead(401).end('로그인이 필요합니다.')
-      res.setHeader('Content-Type',op==='app'?'text/javascript; charset=utf-8':'application/json; charset=utf-8')
-      return res.end(op==='app'?readFileSync(join(process.cwd(),'app.js'),'utf8'):JSON.stringify(readNotices()))
+      res.setHeader('Content-Type',['company','estimate-view'].includes(op)?'text/html; charset=utf-8':op!=='notices'?'text/javascript; charset=utf-8':'application/json; charset=utf-8')
+      return res.end(op!=='notices'?readFileSync(join(process.cwd(),({eligibility:'eligibility.js',app:'app.js',company:'company.html','company-script':'company.js','estimate-view':'estimate.html','estimate-script':'estimate.js','estimate-math':'estimate-math.js'})[op]),'utf8'):JSON.stringify(readNotices()))
     }
     if(op==='status'){
       res.setHeader('Content-Type','application/json')

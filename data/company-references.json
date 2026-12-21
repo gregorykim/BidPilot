@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "businessNumber": "1198135103",
+  "companyName": "(주)진현이엔지",
+  "referenceOnly": true,
+  "eligibleForMatching": false,
+  "checkedAt": "2026-12-17",
+  "snapshot": true,
+  "identity": {
+    "companyName": "(주)진현이엔지",
+    "address": "서울특별시 강서구 공항대로41길 65, (등촌동, 그랜드상가304호)",
+    "registrationNumber": "금천-00-12-6",
+    "method": "협회 공시의 회사명·상세 소재지 일치 및 등록번호 연도별 동일 여부 대조. 공시 화면에 사업자번호는 표시되지 않음."
+  },
+  "sources": [
+    {
+      "id": "kmcca",
+      "name": "대한기계설비건설협회 시공능력 공시",
+      "url": "https://www.kmcca.or.kr/ks/construct/disclosureList.do",
+      "type": "official-publication",
+      "lookup": "상호 진현이엔지 검색 → 평가연도 선택 → 회사명 클릭. 상세 화면 연도를 확인.",
+      "unit": "천원",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "seoul",
+      "name": "서울특별시 건설알림이",
+      "url": "https://cis.seoul.go.kr/TotalAlimi_new/PopInfo.action?cmd=info1&pjt_cd=1112021120891",
+      "type": "government-project-record",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "sankun",
+      "name": "건설DB 산군 기업정보",
+      "url": "https://www.sankun.com/company-info/RrafWDg-PjFs9nw3WAbB8A",
+      "type": "secondary",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "assessments": [
+    {
+      "assessmentYear": 2026,
+      "trade": "기계설비·가스공사업",
+      "specialty": "기계설비공사",
+      "registrationNumber": "금천-00-12-6",
+      "capacityThousandWon": 3863527,
+      "capacityWon": 3863527000,
+      "performanceEvaluationThousandWon": 1608855,
+      "managementEvaluationThousandWon": 1120430,
+      "technicalEvaluationThousandWon": 973357,
+      "reputationEvaluationThousandWon": 160885,
+      "performanceYear": 2025,
+      "annualPerformanceThousandWon": 2174877,
+      "annualPerformanceWon": 2174877000,
+      "technicianCount": 7,
+      "sourceId": "kmcca",
+      "checkedAt": "2026-12-17",
+      "referenceOnly": true
+    },
+    {
+      "assessmentYear": 2025,
+      "trade": "기계설비·가스공사업",
+      "specialty": "기계설비공사",
+      "registrationNumber": "금천-00-12-6",
+      "capacityThousandWon": 5289698,
+      "capacityWon": 5289698000,
+      "performanceEvaluationThousandWon": 1889140,
+      "managementEvaluationThousandWon": 2228151,
+      "technicalEvaluationThousandWon": 983493,
+      "reputationEvaluationThousandWon": 188914,
+      "performanceYear": 2024,
+      "annualPerformanceThousandWon": 2498795,
+      "annualPerformanceWon": 2498795000,
+      "technicianCount": 5,
+      "sourceId": "kmcca",
+      "checkedAt": "2026-12-17",
+      "referenceOnly": true
+    },
+    {
+      "assessmentYear": 2024,
+      "trade": "기계설비·가스공사업",
+      "specialty": "기계설비공사",
+      "registrationNumber": "금천-00-12-6",
+      "capacityThousandWon": 4881520,
+      "capacityWon": 4881520000,
+      "performanceEvaluationThousandWon": 2208878,
+      "managementEvaluationThousandWon": 1288227,
+      "technicalEvaluationThousandWon": 1162897,
+      "reputationEvaluationThousandWon": 221518,
+      "performanceYear": 2023,
+      "annualPerformanceThousandWon": 2233060,
+      "annualPerformanceWon": 2233060000,
+      "technicianCount": 6,
+      "sourceId": "kmcca",
+      "checkedAt": "2026-12-17",
+      "referenceOnly": true
+    },
+    {
+      "assessmentYear": 2023,
+      "trade": "기계설비·가스공사업",
+      "specialty": "기계설비공사",
+      "registrationNumber": "금천-00-12-6",
+      "capacityThousandWon": 6207420,
+      "capacityWon": 6207420000,
+      "performanceEvaluationThousandWon": 2607724,
+      "managementEvaluationThousandWon": 2495364,
+      "technicalEvaluationThousandWon": 843560,
+      "reputationEvaluationThousandWon": 260772,
+      "performanceYear": 2022,
+      "annualPerformanceThousandWon": 3580880,
+      "annualPerformanceWon": 3580880000,
+      "technicianCount": 5,
+      "sourceId": "kmcca",
+      "checkedAt": "2026-12-17",
+      "referenceOnly": true
+    },
+    {
+      "assessmentYear": 2022,
+      "trade": "기계설비·가스공사업",
+      "specialty": "기계설비공사",
+      "registrationNumber": "금천-00-12-6",
+      "capacityThousandWon": 6096928,
+      "capacityWon": 6096928000,
+      "performanceEvaluationThousandWon": 2797307,
+      "managementEvaluationThousandWon": 2315385,
+      "technicalEvaluationThousandWon": 702109,
+      "reputationEvaluationThousandWon": 282127,
+      "performanceYear": 2021,
+      "annualPerformanceThousandWon": 4007589,
+      "annualPerformanceWon": 4007589000,
+      "technicianCount": 5,
+      "sourceId": "kmcca",
+      "checkedAt": "2026-12-17",
+      "referenceOnly": true
+    }
+  ],
+  "aggregates": [
+    {
+      "label": "2023~2025 연간 공사실적 단순합산",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "amountWon": 6906732000,
+      "sourceId": "kmcca",
+      "method": "공개 연간 공사실적 행의 단순합산. 공사실적평가액을 더한 값이 아니며 입찰용 실적확인서 금액은 미검증.",
+      "referenceOnly": true
+    },
+    {
+      "label": "2021~2025 연간 공사실적 단순합산",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "amountWon": 14495201000,
+      "sourceId": "kmcca",
+      "method": "공개 연간 공사실적 행의 단순합산. 공고별 인정범위·가중치·확인서 금액과 다를 수 있음.",
+      "referenceOnly": true
+    }
+  ],
+  "projects": [
+    {
+      "title": "서울사진미술관 건립 기계공사(장기1차)",
+      "periodStart": "2022-01-01",
+      "periodEnd": "2024-09-30",
+      "contractorName": "(주)진현이엔지",
+      "publishedProjectAmountWon": 1706000000,
+      "amountMeaning": "페이지의 총사업비·도급비 표기. 회사의 인정실적 금액으로 사용하지 않음.",
+      "sourceId": "seoul",
+      "identityNote": "공식 사업 페이지의 회사명 일치. 사업자번호 미표시이므로 계약·실적 증빙 대조 필요.",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "secondary": [
+    {
+      "sourceId": "sankun",
+      "pageYear": 2026,
+      "assessmentYear": null,
+      "capacityWon": 3800000000,
+      "totalProjectLedgerCount": 87,
+      "recentOneYearProjectCount": 6,
+      "referenceOnly": true,
+      "note": "페이지 제목은 2026년이나 평가연도·집계 기준일은 명확하지 않음. 반올림 요약과 건수이며 최신 협회 공시를 우선함. 사업자번호 마스킹: 회사명·주소로 대조."
+    }
+  ],
+  "missing": [
+    "소방 분야의 최신 시공능력·실적 공시값",
+    "제출용 최근 3년·5년 실적확인서",
+    "신용등급과 유효기간",
+    "현재 면허·주력분야 등록증 및 변경 사항"
+  ],
+  "notes": [
+    "공개 웹페이지를 2026-12-17에 조사한 정적 참고 스냅샷. 실시간 자동 수집·현재 자격 확정 자료가 아님.",
+    "평가연도와 실적연도는 다름. 예: 2026년 평가 화면의 연간 실적은 2025년 공사실적.",
+    "금액 원본 단위는 천원이며 원 단위 값은 1000을 곱해 변환.",
+    "업종 합계와 기계설비공사 주력분야 값은 동일해 중복 합산하지 않음. 가스시설공사(제1종) 열의 0을 면허 보유·미보유로 판정하지 않음."
+  ],
+  "maintenance": {
+    "guide": "docs/company-reference-update.md",
+    "researchLog": "docs/company-public-research.md",
+    "refreshMethod": "manual-source-verification",
+    "lastRecordedAt": "2026-12-17",
+    "note": "공고 자동 수집과 별개. 새 공시를 원문 대조하고 테스트한 뒤 서버 재시작·회사 페이지 새로고침."
+  }
+}

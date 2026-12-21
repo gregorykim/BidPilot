@@ -1,0 +1,3621 @@
+{
+  "noticeId": "R26BK01901333-000",
+  "title": "광신고등학교 급식실 환기개선 기계설비공사",
+  "model": "muse-glimmer-1.5:latest",
+  "sourceFiles": [
+    {
+      "id": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+      "name": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+      "sha256": "b931a884973eff13cdd73fe39bb9e5c39031d98544aede67e86dce2e45b8df2a",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01901333&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=07"
+    },
+    {
+      "id": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+      "name": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+      "sha256": "662145ea76ef1c742bd2a9a7050dfa8705cbf89e33c813d89207f728d958ac0e",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01901333&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=07"
+    }
+  ],
+  "manualFanRows": [
+    {
+      "tag": "SF-1",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D5",
+      "billQuantity": 1
+    },
+    {
+      "tag": "SF-2",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D6",
+      "billQuantity": 1
+    },
+    {
+      "tag": "SF-3",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D10",
+      "billQuantity": 1
+    },
+    {
+      "tag": "SF-4",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D11",
+      "billQuantity": 1
+    },
+    {
+      "tag": "EF-1",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D7",
+      "billQuantity": 1
+    },
+    {
+      "tag": "EF-2",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D8",
+      "billQuantity": 1
+    },
+    {
+      "tag": "EF-3",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D9",
+      "billQuantity": 1
+    },
+    {
+      "tag": "EF-4",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D12",
+      "billQuantity": 1
+    },
+    {
+      "tag": "EF-5",
+      "drawingPage": 3,
+      "drawingSheet": "M-02",
+      "drawingQuantity": 1,
+      "billLocation": "공종별내역서!D13",
+      "billQuantity": 1
+    }
+  ],
+  "page3": {
+    "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+    "sha256": "b931a884973eff13cdd73fe39bb9e5c39031d98544aede67e86dce2e45b8df2a",
+    "page": 3,
+    "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+    "status": "complete",
+    "result": {
+      "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+      "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+      "sha256": "b931a884973eff13cdd73fe39bb9e5c39031d98544aede67e86dce2e45b8df2a",
+      "page": 3,
+      "sheet": {
+        "kind": "schedule",
+        "discipline": "mechanical",
+        "number": "M-02",
+        "revision": "unknown",
+        "area": "광신고등학교 급식실"
+      },
+      "coverage": "limited",
+      "warnings": [
+        "일람표 소문자가 작아 일부 규격·기기번호·비고 판독이 제한됨",
+        "기기번호 기호가 선명하지 않아 tags는 비워둠"
+      ],
+      "observations": [
+        {
+          "name": "주방실 급기팬 - 기변형 급기팬",
+          "spec": "EC-MOTOR TYPE, 914, 80,389 (506.4), 48 mmAq, 5.2kW, 3.3, 380, 60, 1200×2400×1665",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "주방실 급기팬 1 기변형 급기팬 EC-MOTOR TYPE 914",
+          "location": "상단 주방용 급기팬 표 1행",
+          "bbox": [
+            0.03,
+            0.28,
+            0.97,
+            0.33
+          ],
+          "id": "7f109294a5b689586fca3141",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "주방실 급기팬 - 기변형 급기팬",
+          "spec": "EC-MOTOR TYPE, 888, 19,389 (223.15), 70 mmAq, 3.4kW, 3.3, 380, 60, 1200×2400×1665",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "주방실 급기팬 1 기변형 급기팬 EC-MOTOR TYPE 888",
+          "location": "상단 주방용 급기팬 표 2행",
+          "bbox": [
+            0.03,
+            0.33,
+            0.97,
+            0.37
+          ],
+          "id": "1a87c182df023b951b09213f",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "세척실 급기팬 - 상부형 전장 설치형",
+          "spec": "51, 4,305 (7.56), 50 mmAq, 0.74kW, 1.1, 220, 60, 650×600×610",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "세척실 급기팬 1 상부형 전장 설치형 51",
+          "location": "상단 주방용 급기팬 표 3행",
+          "bbox": [
+            0.03,
+            0.37,
+            0.97,
+            0.41
+          ],
+          "id": "828f33734955e65f264bfb55",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "전자식당 급기팬 - 상부형 전장 설치형",
+          "spec": "37, 2,329 (48.5), 37 mmAq, 0.29kW, 1.1, 220, 50, 595×545×555",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "전자식당 급기팬 1 상부형 전장 설치형 37",
+          "location": "상단 주방용 급기팬 표 4행",
+          "bbox": [
+            0.03,
+            0.41,
+            0.97,
+            0.45
+          ],
+          "id": "4138f48c8b63f6fe7de93399",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "주방실 배기팬 - 기변형 배기팬 (튀김실 배기팬)",
+          "spec": "EC-MOTOR TYPE, 874, 29,754 (495.5), 48 mmAq, 5.2kW, 3.3, 380, 60, 1200×2400×1665",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "주방실 (튀김실 배기팬) 1 기변형 배기팬 EC-MOTOR TYPE 874",
+          "location": "하단 주방용 배기팬 표 1행",
+          "bbox": [
+            0.03,
+            0.55,
+            0.97,
+            0.6
+          ],
+          "id": "e6edd8ab0f7b22c5be025eb9",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "주방실 배기팬 - 기변형 배기팬 (튀김실 배기팬)",
+          "spec": "EC-MOTOR TYPE, 874, 25,480 (426), 80 mmAq, 5.2kW, 3.3, 380, 60, 1200×2400×1665",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "주방실 (튀김실 배기팬) 1 기변형 배기팬 EC-MOTOR TYPE 874",
+          "location": "하단 주방용 배기팬 표 2행",
+          "bbox": [
+            0.03,
+            0.6,
+            0.97,
+            0.64
+          ],
+          "id": "375f6378888974e02c342c89",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "주방실 배기팬 - 기변형 배기팬 (수세구 배기팬)",
+          "spec": "EC-MOTOR TYPE, 874, 28,081 (468), 50 mmAq, 5.2kW, 3.3, 380, 60, 1200×2400×1665",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "주방실 (수세구 배기팬) 1 기변형 배기팬 EC-MOTOR TYPE 874",
+          "location": "하단 주방용 배기팬 표 3행",
+          "bbox": [
+            0.03,
+            0.64,
+            0.97,
+            0.68
+          ],
+          "id": "f9fd80886b9b441c840ba5ba",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "세척실 배기팬 - 상부형 전장 설치형",
+          "spec": "62, 7,258 (125.0), 35 mmAq, 2.2kW, 3.3, 380, 60, 700×700×710",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "세척실 배기팬 1 상부형 전장 설치형 62",
+          "location": "하단 주방용 배기팬 표 4행",
+          "bbox": [
+            0.03,
+            0.68,
+            0.97,
+            0.72
+          ],
+          "id": "f01d105c452e478c0e7f282d",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        },
+        {
+          "name": "전자식당 배기팬 - 상부형 전장 설치형",
+          "spec": "37, 2,912 (48.5), 37 mmAq, 0.29kW, 1.1, 220, 50, 595×545×555",
+          "unit": "EA",
+          "quantity": 1,
+          "basis": "explicit",
+          "scope": "install",
+          "aggregation": "summary",
+          "tags": [],
+          "quote": "전자식당 배기팬 1 상부형 전장 설치형 37",
+          "location": "하단 주방용 배기팬 표 5행",
+          "bbox": [
+            0.03,
+            0.72,
+            0.97,
+            0.76
+          ],
+          "id": "36930ddc457c2faaaf96f282",
+          "fileId": "5055bd65c7613979b9a9c2ff3b94ed21147614888559053303ecc51342d86aa7",
+          "fileName": "1-2.광신고등학교 급식실 환기시설 개선공사-기계도면.pdf",
+          "page": 3,
+          "sheet": {
+            "kind": "schedule",
+            "discipline": "mechanical",
+            "number": "M-02",
+            "revision": "unknown",
+            "area": "광신고등학교 급식실"
+          },
+          "textCorroborated": false,
+          "status": "도면 독립 추출 제안 · 직원 검증 전",
+          "model": "muse-glimmer-1.5:latest",
+          "createdAt": "2026-12-21T00:31:55.984Z"
+        }
+      ],
+      "model": "muse-glimmer-1.5:latest",
+      "createdAt": "2026-12-21T00:31:55.984Z"
+    },
+    "cacheHit": false
+  },
+  "billItems": [
+    {
+      "id": "5c4a46b213e93360f71e",
+      "name": "급기FAN (가변형)",
+      "spec": "34,000CMH*48MMAQ*10.4KW",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 5,
+        "cells": {
+          "name": "A5",
+          "spec": "B5",
+          "unit": "C5",
+          "quantity": "D5",
+          "unitPrice": "K5"
+        },
+        "location": "공종별내역서!D5",
+        "quote": "A5: 급기FAN (가변형) | B5: 34,000CMH*48MMAQ*10.4KW | C5: 대 | D5: 1"
+      }
+    },
+    {
+      "id": "23a6439d05d9b24a647b",
+      "name": "급기FAN (가변형)",
+      "spec": "22,000CMH*70MMAQ*6.8KW",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 6,
+        "cells": {
+          "name": "A6",
+          "spec": "B6",
+          "unit": "C6",
+          "quantity": "D6",
+          "unitPrice": "K6"
+        },
+        "location": "공종별내역서!D6",
+        "quote": "A6: 급기FAN (가변형) | B6: 22,000CMH*70MMAQ*6.8KW | C6: 대 | D6: 1"
+      }
+    },
+    {
+      "id": "667ef11b40d18847ef21",
+      "name": "배기FAN (가변형)",
+      "spec": "34,000CMH*48MMAQ*10.4KW",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 7,
+        "cells": {
+          "name": "A7",
+          "spec": "B7",
+          "unit": "C7",
+          "quantity": "D7",
+          "unitPrice": "K7"
+        },
+        "location": "공종별내역서!D7",
+        "quote": "A7: 배기FAN (가변형) | B7: 34,000CMH*48MMAQ*10.4KW | C7: 대 | D7: 1"
+      }
+    },
+    {
+      "id": "9b9ad2e7b991a4057124",
+      "name": "배기FAN (가변형)",
+      "spec": "28,000CMH*80MMAQ*10.4KW",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 8,
+        "cells": {
+          "name": "A8",
+          "spec": "B8",
+          "unit": "C8",
+          "quantity": "D8",
+          "unitPrice": "K8"
+        },
+        "location": "공종별내역서!D8",
+        "quote": "A8: 배기FAN (가변형) | B8: 28,000CMH*80MMAQ*10.4KW | C8: 대 | D8: 1"
+      }
+    },
+    {
+      "id": "efaacc289395c8f7b9bf",
+      "name": "배기FAN (가변형)",
+      "spec": "32,000CMH*50MMAQ*10.4KW",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 9,
+        "cells": {
+          "name": "A9",
+          "spec": "B9",
+          "unit": "C9",
+          "quantity": "D9",
+          "unitPrice": "K9"
+        },
+        "location": "공종별내역서!D9",
+        "quote": "A9: 배기FAN (가변형) | B9: 32,000CMH*50MMAQ*10.4KW | C9: 대 | D9: 1"
+      }
+    },
+    {
+      "id": "3aeb21f3730729a0dc57",
+      "name": "급기FAN(저소음용)",
+      "spec": "5,000CMH*40MMAQ*1.5KW(박스형)",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 10,
+        "cells": {
+          "name": "A10",
+          "spec": "B10",
+          "unit": "C10",
+          "quantity": "D10",
+          "unitPrice": "K10"
+        },
+        "location": "공종별내역서!D10",
+        "quote": "A10: 급기FAN(저소음용) | B10: 5,000CMH*40MMAQ*1.5KW(박스형) | C10: 대 | D10: 1"
+      }
+    },
+    {
+      "id": "40636f982c6e220cd3dc",
+      "name": "급기FAN(저소음용)",
+      "spec": "3,250CMH*40MMAQ*0.29KW(박스형)",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 11,
+        "cells": {
+          "name": "A11",
+          "spec": "B11",
+          "unit": "C11",
+          "quantity": "D11",
+          "unitPrice": "K11"
+        },
+        "location": "공종별내역서!D11",
+        "quote": "A11: 급기FAN(저소음용) | B11: 3,250CMH*40MMAQ*0.29KW(박스형) | C11: 대 | D11: 1"
+      }
+    },
+    {
+      "id": "890c67583935a174931c",
+      "name": "배기FAN(저소음용)",
+      "spec": "7,000CMH*40MMAQ*1.5KW(박스형)",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 12,
+        "cells": {
+          "name": "A12",
+          "spec": "B12",
+          "unit": "C12",
+          "quantity": "D12",
+          "unitPrice": "K12"
+        },
+        "location": "공종별내역서!D12",
+        "quote": "A12: 배기FAN(저소음용) | B12: 7,000CMH*40MMAQ*1.5KW(박스형) | C12: 대 | D12: 1"
+      }
+    },
+    {
+      "id": "dc55f479ea49a9416bb9",
+      "name": "배기FAN(저소음용)",
+      "spec": "3,250CMH*40MMAQ*0.29KW(박스형)",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 13,
+        "cells": {
+          "name": "A13",
+          "spec": "B13",
+          "unit": "C13",
+          "quantity": "D13",
+          "unitPrice": "K13"
+        },
+        "location": "공종별내역서!D13",
+        "quote": "A13: 배기FAN(저소음용) | B13: 3,250CMH*40MMAQ*0.29KW(박스형) | C13: 대 | D13: 1"
+      }
+    },
+    {
+      "id": "8af0b263f3b174a5868c",
+      "name": "노무비",
+      "spec": "기계설치공",
+      "unit": "인",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 14,
+        "cells": {
+          "name": "A14",
+          "spec": "B14",
+          "unit": "C14",
+          "quantity": "D14",
+          "unitPrice": "K14"
+        },
+        "location": "공종별내역서!D14",
+        "quote": "A14: 노무비 | B14: 기계설치공 | C14: 인 | D14: 4"
+      }
+    },
+    {
+      "id": "80d5d0171c6c91bdf846",
+      "name": "노무비",
+      "spec": "보통인부",
+      "unit": "인",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 15,
+        "cells": {
+          "name": "A15",
+          "spec": "B15",
+          "unit": "C15",
+          "quantity": "D15",
+          "unitPrice": "K15"
+        },
+        "location": "공종별내역서!D15",
+        "quote": "A15: 노무비 | B15: 보통인부 | C15: 인 | D15: 2"
+      }
+    },
+    {
+      "id": "3c2c9eefe654ae484c63",
+      "name": "공구손료",
+      "spec": "인력품의 2%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 16,
+        "cells": {
+          "name": "A16",
+          "spec": "B16",
+          "unit": "C16",
+          "quantity": "D16",
+          "unitPrice": "K16"
+        },
+        "location": "공종별내역서!D16",
+        "quote": "A16: 공구손료 | B16: 인력품의 2% | C16: 식 | D16: 1"
+      }
+    },
+    {
+      "id": "a603656495018b4a1e1e",
+      "name": "스텐레스닥트(기계.할증)",
+      "spec": "(0.8T)",
+      "unit": "㎡당",
+      "quantity": 634,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 29,
+        "cells": {
+          "name": "A29",
+          "spec": "B29",
+          "unit": "C29",
+          "quantity": "D29",
+          "unitPrice": "K29"
+        },
+        "location": "공종별내역서!D29",
+        "quote": "A29: 스텐레스닥트(기계.할증) | B29: (0.8T) | C29: ㎡당 | D29: 634"
+      }
+    },
+    {
+      "id": "e510b88f3b8884b362ea",
+      "name": "각형닥트보온(은박지)",
+      "spec": "25THK",
+      "unit": "M2",
+      "quantity": 161,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 30,
+        "cells": {
+          "name": "A30",
+          "spec": "B30",
+          "unit": "C30",
+          "quantity": "D30",
+          "unitPrice": "K30"
+        },
+        "location": "공종별내역서!D30",
+        "quote": "A30: 각형닥트보온(은박지) | B30: 25THK | C30: M2 | D30: 161"
+      }
+    },
+    {
+      "id": "db5125189e3a266c0703",
+      "name": "V.D(STS)",
+      "spec": "1000*550",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 31,
+        "cells": {
+          "name": "A31",
+          "spec": "B31",
+          "unit": "C31",
+          "quantity": "D31",
+          "unitPrice": "K31"
+        },
+        "location": "공종별내역서!D31",
+        "quote": "A31: V.D(STS) | B31: 1000*550 | C31: EA | D31: 1"
+      }
+    },
+    {
+      "id": "f744e41b5bda0d368923",
+      "name": "디퓨저",
+      "spec": "원형, Φ250, AL",
+      "unit": "EA",
+      "quantity": 13,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 32,
+        "cells": {
+          "name": "A32",
+          "spec": "B32",
+          "unit": "C32",
+          "quantity": "D32",
+          "unitPrice": "K32"
+        },
+        "location": "공종별내역서!D32",
+        "quote": "A32: 디퓨저 | B32: 원형, Φ250, AL | C32: EA | D32: 13"
+      }
+    },
+    {
+      "id": "cc10cd96e5ef6366f36c",
+      "name": "V.D(STS)",
+      "spec": "650*250",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 33,
+        "cells": {
+          "name": "A33",
+          "spec": "B33",
+          "unit": "C33",
+          "quantity": "D33",
+          "unitPrice": "K33"
+        },
+        "location": "공종별내역서!D33",
+        "quote": "A33: V.D(STS) | B33: 650*250 | C33: EA | D33: 2"
+      }
+    },
+    {
+      "id": "498ab6f44c2e1755aefa",
+      "name": "V.D(STS)",
+      "spec": "650*150",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 34,
+        "cells": {
+          "name": "A34",
+          "spec": "B34",
+          "unit": "C34",
+          "quantity": "D34",
+          "unitPrice": "K34"
+        },
+        "location": "공종별내역서!D34",
+        "quote": "A34: V.D(STS) | B34: 650*150 | C34: EA | D34: 1"
+      }
+    },
+    {
+      "id": "a241ab03532867079652",
+      "name": "V.D(STS)",
+      "spec": "600*600",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 35,
+        "cells": {
+          "name": "A35",
+          "spec": "B35",
+          "unit": "C35",
+          "quantity": "D35",
+          "unitPrice": "K35"
+        },
+        "location": "공종별내역서!D35",
+        "quote": "A35: V.D(STS) | B35: 600*600 | C35: EA | D35: 2"
+      }
+    },
+    {
+      "id": "fa4e730a28de07456279",
+      "name": "V.D(STS)",
+      "spec": "500*500",
+      "unit": "EA",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 36,
+        "cells": {
+          "name": "A36",
+          "spec": "B36",
+          "unit": "C36",
+          "quantity": "D36",
+          "unitPrice": "K36"
+        },
+        "location": "공종별내역서!D36",
+        "quote": "A36: V.D(STS) | B36: 500*500 | C36: EA | D36: 4"
+      }
+    },
+    {
+      "id": "af7720d280780b932b10",
+      "name": "V.D(STS)",
+      "spec": "500*400",
+      "unit": "EA",
+      "quantity": 5,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 37,
+        "cells": {
+          "name": "A37",
+          "spec": "B37",
+          "unit": "C37",
+          "quantity": "D37",
+          "unitPrice": "K37"
+        },
+        "location": "공종별내역서!D37",
+        "quote": "A37: V.D(STS) | B37: 500*400 | C37: EA | D37: 5"
+      }
+    },
+    {
+      "id": "cf8d8ea35374a1d47f79",
+      "name": "V.D(STS)",
+      "spec": "400*400",
+      "unit": "EA",
+      "quantity": 9,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 38,
+        "cells": {
+          "name": "A38",
+          "spec": "B38",
+          "unit": "C38",
+          "quantity": "D38",
+          "unitPrice": "K38"
+        },
+        "location": "공종별내역서!D38",
+        "quote": "A38: V.D(STS) | B38: 400*400 | C38: EA | D38: 9"
+      }
+    },
+    {
+      "id": "81de87213c76118da938",
+      "name": "V.D(STS)",
+      "spec": "400*350",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 39,
+        "cells": {
+          "name": "A39",
+          "spec": "B39",
+          "unit": "C39",
+          "quantity": "D39",
+          "unitPrice": "K39"
+        },
+        "location": "공종별내역서!D39",
+        "quote": "A39: V.D(STS) | B39: 400*350 | C39: EA | D39: 2"
+      }
+    },
+    {
+      "id": "b365fc6db4e37e091cf2",
+      "name": "V.D(STS)",
+      "spec": "300*300",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 40,
+        "cells": {
+          "name": "A40",
+          "spec": "B40",
+          "unit": "C40",
+          "quantity": "D40",
+          "unitPrice": "K40"
+        },
+        "location": "공종별내역서!D40",
+        "quote": "A40: V.D(STS) | B40: 300*300 | C40: EA | D40: 1"
+      }
+    },
+    {
+      "id": "8767e880afd99bba3e08",
+      "name": "루 버(STS)",
+      "spec": "1000*750",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 41,
+        "cells": {
+          "name": "A41",
+          "spec": "B41",
+          "unit": "C41",
+          "quantity": "D41",
+          "unitPrice": "K41"
+        },
+        "location": "공종별내역서!D41",
+        "quote": "A41: 루 버(STS) | B41: 1000*750 | C41: EA | D41: 1"
+      }
+    },
+    {
+      "id": "b8a2bd15f5e67f63ccc6",
+      "name": "루 버(STS)",
+      "spec": "900*500",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 42,
+        "cells": {
+          "name": "A42",
+          "spec": "B42",
+          "unit": "C42",
+          "quantity": "D42",
+          "unitPrice": "K42"
+        },
+        "location": "공종별내역서!D42",
+        "quote": "A42: 루 버(STS) | B42: 900*500 | C42: EA | D42: 2"
+      }
+    },
+    {
+      "id": "9866d6ab3cdf4c64a1ce",
+      "name": "루 버(STS)",
+      "spec": "700*400",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 43,
+        "cells": {
+          "name": "A43",
+          "spec": "B43",
+          "unit": "C43",
+          "quantity": "D43",
+          "unitPrice": "K43"
+        },
+        "location": "공종별내역서!D43",
+        "quote": "A43: 루 버(STS) | B43: 700*400 | C43: EA | D43: 2"
+      }
+    },
+    {
+      "id": "87116add94d4ba144ede",
+      "name": "레지스터(STS)",
+      "spec": "600*600",
+      "unit": "EA",
+      "quantity": 23,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 44,
+        "cells": {
+          "name": "A44",
+          "spec": "B44",
+          "unit": "C44",
+          "quantity": "D44",
+          "unitPrice": "K44"
+        },
+        "location": "공종별내역서!D44",
+        "quote": "A44: 레지스터(STS) | B44: 600*600 | C44: EA | D44: 23"
+      }
+    },
+    {
+      "id": "d9faf2e0aa4b418ba0dd",
+      "name": "레지스터(STS)",
+      "spec": "500*400",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 45,
+        "cells": {
+          "name": "A45",
+          "spec": "B45",
+          "unit": "C45",
+          "quantity": "D45",
+          "unitPrice": "K45"
+        },
+        "location": "공종별내역서!D45",
+        "quote": "A45: 레지스터(STS) | B45: 500*400 | C45: EA | D45: 2"
+      }
+    },
+    {
+      "id": "ae260ed8edce4bcc45df",
+      "name": "레지스터(STS)",
+      "spec": "400*350",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 46,
+        "cells": {
+          "name": "A46",
+          "spec": "B46",
+          "unit": "C46",
+          "quantity": "D46",
+          "unitPrice": "K46"
+        },
+        "location": "공종별내역서!D46",
+        "quote": "A46: 레지스터(STS) | B46: 400*350 | C46: EA | D46: 2"
+      }
+    },
+    {
+      "id": "8a373a612e41d0ed1a4c",
+      "name": "공조덕트(플렉시블)",
+      "spec": "(AL), D250",
+      "unit": "M",
+      "quantity": 20,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 47,
+        "cells": {
+          "name": "A47",
+          "spec": "B47",
+          "unit": "C47",
+          "quantity": "D47",
+          "unitPrice": "K47"
+        },
+        "location": "공종별내역서!D47",
+        "quote": "A47: 공조덕트(플렉시블) | B47: (AL), D250 | C47: M | D47: 20"
+      }
+    },
+    {
+      "id": "48e0fb6996d8c35e1ba7",
+      "name": "스텐밴드",
+      "spec": "D250",
+      "unit": "EA",
+      "quantity": 26,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 48,
+        "cells": {
+          "name": "A48",
+          "spec": "B48",
+          "unit": "C48",
+          "quantity": "D48",
+          "unitPrice": "K48"
+        },
+        "location": "공종별내역서!D48",
+        "quote": "A48: 스텐밴드 | B48: D250 | C48: EA | D48: 26"
+      }
+    },
+    {
+      "id": "4ca41c02f15853e0fcf4",
+      "name": "캔버스",
+      "spec": "3.2t",
+      "unit": "M2",
+      "quantity": 7,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 49,
+        "cells": {
+          "name": "A49",
+          "spec": "B49",
+          "unit": "C49",
+          "quantity": "D49",
+          "unitPrice": "K49"
+        },
+        "location": "공종별내역서!D49",
+        "quote": "A49: 캔버스 | B49: 3.2t | C49: M2 | D49: 7"
+      }
+    },
+    {
+      "id": "a4fd751ea36063e5252c",
+      "name": "동망",
+      "spec": "",
+      "unit": "M2",
+      "quantity": 10,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 50,
+        "cells": {
+          "name": "A50",
+          "spec": "B50",
+          "unit": "C50",
+          "quantity": "D50",
+          "unitPrice": "K50"
+        },
+        "location": "공종별내역서!D50",
+        "quote": "A50: 동망 | B50:  | C50: M2 | D50: 10"
+      }
+    },
+    {
+      "id": "9b4252675f476fc9cc51",
+      "name": "볼륨댐퍼핸들",
+      "spec": "V.D 핸들",
+      "unit": "EA",
+      "quantity": 27,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 51,
+        "cells": {
+          "name": "A51",
+          "spec": "B51",
+          "unit": "C51",
+          "quantity": "D51",
+          "unitPrice": "K51"
+        },
+        "location": "공종별내역서!D51",
+        "quote": "A51: 볼륨댐퍼핸들 | B51: V.D 핸들 | C51: EA | D51: 27"
+      }
+    },
+    {
+      "id": "b456460ff6a5b60f40b3",
+      "name": "급기필터박스(프리)",
+      "spec": "600*500*600",
+      "unit": "개소",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 52,
+        "cells": {
+          "name": "A52",
+          "spec": "B52",
+          "unit": "C52",
+          "quantity": "D52",
+          "unitPrice": "K52"
+        },
+        "location": "공종별내역서!D52",
+        "quote": "A52: 급기필터박스(프리) | B52: 600*500*600 | C52: 개소 | D52: 2"
+      }
+    },
+    {
+      "id": "35cc3045c5f716cc1e57",
+      "name": "노무비",
+      "spec": "닥트공",
+      "unit": "인",
+      "quantity": 22,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 53,
+        "cells": {
+          "name": "A53",
+          "spec": "B53",
+          "unit": "C53",
+          "quantity": "D53",
+          "unitPrice": "K53"
+        },
+        "location": "공종별내역서!D53",
+        "quote": "A53: 노무비 | B53: 닥트공 | C53: 인 | D53: 22"
+      }
+    },
+    {
+      "id": "0ac9616799581ba8e285",
+      "name": "공구손료",
+      "spec": "인력품의 2%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 54,
+        "cells": {
+          "name": "A54",
+          "spec": "B54",
+          "unit": "C54",
+          "quantity": "D54",
+          "unitPrice": "K54"
+        },
+        "location": "공종별내역서!D54",
+        "quote": "A54: 공구손료 | B54: 인력품의 2% | C54: 식 | D54: 1"
+      }
+    },
+    {
+      "id": "c091c0784b5ee18608cd",
+      "name": "일반배관용 스테인리스 강관",
+      "spec": "SUS관 (K-TYPE), D15",
+      "unit": "M",
+      "quantity": 24,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 77,
+        "cells": {
+          "name": "A77",
+          "spec": "B77",
+          "unit": "C77",
+          "quantity": "D77",
+          "unitPrice": "K77"
+        },
+        "location": "공종별내역서!D77",
+        "quote": "A77: 일반배관용 스테인리스 강관 | B77: SUS관 (K-TYPE), D15 | C77: M | D77: 24"
+      }
+    },
+    {
+      "id": "4aa21b412cc698adfb13",
+      "name": "일반배관용 스테인리스 강관",
+      "spec": "SUS관 (K-TYPE), D20",
+      "unit": "M",
+      "quantity": 18,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 78,
+        "cells": {
+          "name": "A78",
+          "spec": "B78",
+          "unit": "C78",
+          "quantity": "D78",
+          "unitPrice": "K78"
+        },
+        "location": "공종별내역서!D78",
+        "quote": "A78: 일반배관용 스테인리스 강관 | B78: SUS관 (K-TYPE), D20 | C78: M | D78: 18"
+      }
+    },
+    {
+      "id": "aa2228f681f487b8af7a",
+      "name": "일반배관용 스테인리스 강관",
+      "spec": "SUS관 (K-TYPE), D25",
+      "unit": "M",
+      "quantity": 13,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 79,
+        "cells": {
+          "name": "A79",
+          "spec": "B79",
+          "unit": "C79",
+          "quantity": "D79",
+          "unitPrice": "K79"
+        },
+        "location": "공종별내역서!D79",
+        "quote": "A79: 일반배관용 스테인리스 강관 | B79: SUS관 (K-TYPE), D25 | C79: M | D79: 13"
+      }
+    },
+    {
+      "id": "75758d3808e9581b389e",
+      "name": "일반배관용 스테인리스 강관",
+      "spec": "SUS관 (K-TYPE), D32",
+      "unit": "M",
+      "quantity": 32,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 80,
+        "cells": {
+          "name": "A80",
+          "spec": "B80",
+          "unit": "C80",
+          "quantity": "D80",
+          "unitPrice": "K80"
+        },
+        "location": "공종별내역서!D80",
+        "quote": "A80: 일반배관용 스테인리스 강관 | B80: SUS관 (K-TYPE), D32 | C80: M | D80: 32"
+      }
+    },
+    {
+      "id": "6dcbb6a4d0da38f17127",
+      "name": "잡재료비",
+      "spec": "주재료비의 3%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 81,
+        "cells": {
+          "name": "A81",
+          "spec": "B81",
+          "unit": "C81",
+          "quantity": "D81",
+          "unitPrice": "K81"
+        },
+        "location": "공종별내역서!D81",
+        "quote": "A81: 잡재료비 | B81: 주재료비의 3% | C81: 식 | D81: 1"
+      }
+    },
+    {
+      "id": "c7142858b39c8021fee4",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "엘보 (SR) D13",
+      "unit": "EA",
+      "quantity": 6,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 82,
+        "cells": {
+          "name": "A82",
+          "spec": "B82",
+          "unit": "C82",
+          "quantity": "D82",
+          "unitPrice": "K82"
+        },
+        "location": "공종별내역서!D82",
+        "quote": "A82: 일반배관용 STS강관 이음쇠 | B82: 엘보 (SR) D13 | C82: EA | D82: 6"
+      }
+    },
+    {
+      "id": "85563eb45b8e213823ab",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "엘보 (SR) D20",
+      "unit": "EA",
+      "quantity": 5,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 83,
+        "cells": {
+          "name": "A83",
+          "spec": "B83",
+          "unit": "C83",
+          "quantity": "D83",
+          "unitPrice": "K83"
+        },
+        "location": "공종별내역서!D83",
+        "quote": "A83: 일반배관용 STS강관 이음쇠 | B83: 엘보 (SR) D20 | C83: EA | D83: 5"
+      }
+    },
+    {
+      "id": "1d8e8f7783f4e1306caa",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "엘보 (SR) D25",
+      "unit": "EA",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 84,
+        "cells": {
+          "name": "A84",
+          "spec": "B84",
+          "unit": "C84",
+          "quantity": "D84",
+          "unitPrice": "K84"
+        },
+        "location": "공종별내역서!D84",
+        "quote": "A84: 일반배관용 STS강관 이음쇠 | B84: 엘보 (SR) D25 | C84: EA | D84: 4"
+      }
+    },
+    {
+      "id": "90eb22d59fe2a5c19b64",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "엘보 (SR) D30",
+      "unit": "EA",
+      "quantity": 7,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 85,
+        "cells": {
+          "name": "A85",
+          "spec": "B85",
+          "unit": "C85",
+          "quantity": "D85",
+          "unitPrice": "K85"
+        },
+        "location": "공종별내역서!D85",
+        "quote": "A85: 일반배관용 STS강관 이음쇠 | B85: 엘보 (SR) D30 | C85: EA | D85: 7"
+      }
+    },
+    {
+      "id": "592d8efb01c622906fbe",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "티이 (SR) D13x13",
+      "unit": "EA",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 86,
+        "cells": {
+          "name": "A86",
+          "spec": "B86",
+          "unit": "C86",
+          "quantity": "D86",
+          "unitPrice": "K86"
+        },
+        "location": "공종별내역서!D86",
+        "quote": "A86: 일반배관용 STS강관 이음쇠 | B86: 티이 (SR) D13x13 | C86: EA | D86: 4"
+      }
+    },
+    {
+      "id": "b6010775f3dbf9269087",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "티이 (SR) D20x20",
+      "unit": "EA",
+      "quantity": 6,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 87,
+        "cells": {
+          "name": "A87",
+          "spec": "B87",
+          "unit": "C87",
+          "quantity": "D87",
+          "unitPrice": "K87"
+        },
+        "location": "공종별내역서!D87",
+        "quote": "A87: 일반배관용 STS강관 이음쇠 | B87: 티이 (SR) D20x20 | C87: EA | D87: 6"
+      }
+    },
+    {
+      "id": "3967309e8e7e6759149e",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "티이 (SR) D25x25",
+      "unit": "EA",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 88,
+        "cells": {
+          "name": "A88",
+          "spec": "B88",
+          "unit": "C88",
+          "quantity": "D88",
+          "unitPrice": "K88"
+        },
+        "location": "공종별내역서!D88",
+        "quote": "A88: 일반배관용 STS강관 이음쇠 | B88: 티이 (SR) D25x25 | C88: EA | D88: 3"
+      }
+    },
+    {
+      "id": "84e675a20a2006593fc4",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "티이 (SR) D30x30",
+      "unit": "EA",
+      "quantity": 9,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 89,
+        "cells": {
+          "name": "A89",
+          "spec": "B89",
+          "unit": "C89",
+          "quantity": "D89",
+          "unitPrice": "K89"
+        },
+        "location": "공종별내역서!D89",
+        "quote": "A89: 일반배관용 STS강관 이음쇠 | B89: 티이 (SR) D30x30 | C89: EA | D89: 9"
+      }
+    },
+    {
+      "id": "8babee9e27a201648a5a",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "소켓 (SR) D13",
+      "unit": "EA",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 90,
+        "cells": {
+          "name": "A90",
+          "spec": "B90",
+          "unit": "C90",
+          "quantity": "D90",
+          "unitPrice": "K90"
+        },
+        "location": "공종별내역서!D90",
+        "quote": "A90: 일반배관용 STS강관 이음쇠 | B90: 소켓 (SR) D13 | C90: EA | D90: 4"
+      }
+    },
+    {
+      "id": "7572c8157593ca5bf99c",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "소켓 (SR) D20",
+      "unit": "EA",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 91,
+        "cells": {
+          "name": "A91",
+          "spec": "B91",
+          "unit": "C91",
+          "quantity": "D91",
+          "unitPrice": "K91"
+        },
+        "location": "공종별내역서!D91",
+        "quote": "A91: 일반배관용 STS강관 이음쇠 | B91: 소켓 (SR) D20 | C91: EA | D91: 4"
+      }
+    },
+    {
+      "id": "797bea297d870d60408d",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "소켓 (SR) D25",
+      "unit": "EA",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 92,
+        "cells": {
+          "name": "A92",
+          "spec": "B92",
+          "unit": "C92",
+          "quantity": "D92",
+          "unitPrice": "K92"
+        },
+        "location": "공종별내역서!D92",
+        "quote": "A92: 일반배관용 STS강관 이음쇠 | B92: 소켓 (SR) D25 | C92: EA | D92: 4"
+      }
+    },
+    {
+      "id": "0dd2846f9abdd20bf44c",
+      "name": "일반배관용 STS강관 이음쇠",
+      "spec": "소켓 (SR) D30",
+      "unit": "EA",
+      "quantity": 6,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 93,
+        "cells": {
+          "name": "A93",
+          "spec": "B93",
+          "unit": "C93",
+          "quantity": "D93",
+          "unitPrice": "K93"
+        },
+        "location": "공종별내역서!D93",
+        "quote": "A93: 일반배관용 STS강관 이음쇠 | B93: 소켓 (SR) D30 | C93: EA | D93: 6"
+      }
+    },
+    {
+      "id": "786bf45b40849d722549",
+      "name": "스텐관배관해체",
+      "spec": "D15",
+      "unit": "M",
+      "quantity": 22,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 94,
+        "cells": {
+          "name": "A94",
+          "spec": "B94",
+          "unit": "C94",
+          "quantity": "D94",
+          "unitPrice": "K94"
+        },
+        "location": "공종별내역서!D94",
+        "quote": "A94: 스텐관배관해체 | B94: D15 | C94: M | D94: 22"
+      }
+    },
+    {
+      "id": "aeb1aec115b38857f8bf",
+      "name": "스텐관배관해체",
+      "spec": "D20",
+      "unit": "M",
+      "quantity": 16,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 95,
+        "cells": {
+          "name": "A95",
+          "spec": "B95",
+          "unit": "C95",
+          "quantity": "D95",
+          "unitPrice": "K95"
+        },
+        "location": "공종별내역서!D95",
+        "quote": "A95: 스텐관배관해체 | B95: D20 | C95: M | D95: 16"
+      }
+    },
+    {
+      "id": "0b6f7b00650d852faceb",
+      "name": "스텐관배관해체",
+      "spec": "D25",
+      "unit": "M",
+      "quantity": 12,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 96,
+        "cells": {
+          "name": "A96",
+          "spec": "B96",
+          "unit": "C96",
+          "quantity": "D96",
+          "unitPrice": "K96"
+        },
+        "location": "공종별내역서!D96",
+        "quote": "A96: 스텐관배관해체 | B96: D25 | C96: M | D96: 12"
+      }
+    },
+    {
+      "id": "022d1460a32f4aa7125a",
+      "name": "스텐관배관해체",
+      "spec": "D32",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 97,
+        "cells": {
+          "name": "A97",
+          "spec": "B97",
+          "unit": "C97",
+          "quantity": "D97",
+          "unitPrice": "K97"
+        },
+        "location": "공종별내역서!D97",
+        "quote": "A97: 스텐관배관해체 | B97: D32 | C97: M | D97: 29"
+      }
+    },
+    {
+      "id": "d1c7b4eb2d610173a4a3",
+      "name": "절연행가(전산볼트)",
+      "spec": "D15",
+      "unit": "개소",
+      "quantity": 15,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 98,
+        "cells": {
+          "name": "A98",
+          "spec": "B98",
+          "unit": "C98",
+          "quantity": "D98",
+          "unitPrice": "K98"
+        },
+        "location": "공종별내역서!D98",
+        "quote": "A98: 절연행가(전산볼트) | B98: D15 | C98: 개소 | D98: 15"
+      }
+    },
+    {
+      "id": "007004e824fb115b2e07",
+      "name": "절연행가(전산볼트)",
+      "spec": "D20",
+      "unit": "개소",
+      "quantity": 11,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 99,
+        "cells": {
+          "name": "A99",
+          "spec": "B99",
+          "unit": "C99",
+          "quantity": "D99",
+          "unitPrice": "K99"
+        },
+        "location": "공종별내역서!D99",
+        "quote": "A99: 절연행가(전산볼트) | B99: D20 | C99: 개소 | D99: 11"
+      }
+    },
+    {
+      "id": "3e5706f0180d3f8f925e",
+      "name": "절연행가(전산볼트)",
+      "spec": "D25",
+      "unit": "개소",
+      "quantity": 8,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 100,
+        "cells": {
+          "name": "A100",
+          "spec": "B100",
+          "unit": "C100",
+          "quantity": "D100",
+          "unitPrice": "K100"
+        },
+        "location": "공종별내역서!D100",
+        "quote": "A100: 절연행가(전산볼트) | B100: D25 | C100: 개소 | D100: 8"
+      }
+    },
+    {
+      "id": "8bcaf606bf6d7fcf9a2c",
+      "name": "절연행가(전산볼트)",
+      "spec": "D32",
+      "unit": "개소",
+      "quantity": 19,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 101,
+        "cells": {
+          "name": "A101",
+          "spec": "B101",
+          "unit": "C101",
+          "quantity": "D101",
+          "unitPrice": "K101"
+        },
+        "location": "공종별내역서!D101",
+        "quote": "A101: 절연행가(전산볼트) | B101: D32 | C101: 개소 | D101: 19"
+      }
+    },
+    {
+      "id": "6c2ee44fe3f5a44b1003",
+      "name": "관보온(아티론.슈퍼매직)",
+      "spec": "25TxD15",
+      "unit": "M",
+      "quantity": 22,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 102,
+        "cells": {
+          "name": "A102",
+          "spec": "B102",
+          "unit": "C102",
+          "quantity": "D102",
+          "unitPrice": "K102"
+        },
+        "location": "공종별내역서!D102",
+        "quote": "A102: 관보온(아티론.슈퍼매직) | B102: 25TxD15 | C102: M | D102: 22"
+      }
+    },
+    {
+      "id": "85a2d2bdecea18b895fe",
+      "name": "관보온(아티론.슈퍼매직)",
+      "spec": "25TxD20",
+      "unit": "M",
+      "quantity": 16,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 103,
+        "cells": {
+          "name": "A103",
+          "spec": "B103",
+          "unit": "C103",
+          "quantity": "D103",
+          "unitPrice": "K103"
+        },
+        "location": "공종별내역서!D103",
+        "quote": "A103: 관보온(아티론.슈퍼매직) | B103: 25TxD20 | C103: M | D103: 16"
+      }
+    },
+    {
+      "id": "f701ce35130a00d2f336",
+      "name": "관보온(아티론.슈퍼매직)",
+      "spec": "25TxD25",
+      "unit": "M",
+      "quantity": 12,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 104,
+        "cells": {
+          "name": "A104",
+          "spec": "B104",
+          "unit": "C104",
+          "quantity": "D104",
+          "unitPrice": "K104"
+        },
+        "location": "공종별내역서!D104",
+        "quote": "A104: 관보온(아티론.슈퍼매직) | B104: 25TxD25 | C104: M | D104: 12"
+      }
+    },
+    {
+      "id": "473dd5322b460ff839d0",
+      "name": "관보온(아티론.슈퍼매직)",
+      "spec": "25TxD32",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 105,
+        "cells": {
+          "name": "A105",
+          "spec": "B105",
+          "unit": "C105",
+          "quantity": "D105",
+          "unitPrice": "K105"
+        },
+        "location": "공종별내역서!D105",
+        "quote": "A105: 관보온(아티론.슈퍼매직) | B105: 25TxD32 | C105: M | D105: 29"
+      }
+    },
+    {
+      "id": "007d4b82d288a40898d8",
+      "name": "노무비",
+      "spec": "배관공",
+      "unit": "인",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 106,
+        "cells": {
+          "name": "A106",
+          "spec": "B106",
+          "unit": "C106",
+          "quantity": "D106",
+          "unitPrice": "K106"
+        },
+        "location": "공종별내역서!D106",
+        "quote": "A106: 노무비 | B106: 배관공 | C106: 인 | D106: 4"
+      }
+    },
+    {
+      "id": "7cc51f3fb667ed634e0a",
+      "name": "노무비",
+      "spec": "보통인부",
+      "unit": "인",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 107,
+        "cells": {
+          "name": "A107",
+          "spec": "B107",
+          "unit": "C107",
+          "quantity": "D107",
+          "unitPrice": "K107"
+        },
+        "location": "공종별내역서!D107",
+        "quote": "A107: 노무비 | B107: 보통인부 | C107: 인 | D107: 2"
+      }
+    },
+    {
+      "id": "8814afa6af56e1898420",
+      "name": "공구손료",
+      "spec": "인력품의 2%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 108,
+        "cells": {
+          "name": "A108",
+          "spec": "B108",
+          "unit": "C108",
+          "quantity": "D108",
+          "unitPrice": "K108"
+        },
+        "location": "공종별내역서!D108",
+        "quote": "A108: 공구손료 | B108: 인력품의 2% | C108: 식 | D108: 1"
+      }
+    },
+    {
+      "id": "2cea69012b6eb8366b0d",
+      "name": "가스배관용 탄소강관",
+      "spec": "백관(KSD3631), D25",
+      "unit": "M",
+      "quantity": 22,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 125,
+        "cells": {
+          "name": "A125",
+          "spec": "B125",
+          "unit": "C125",
+          "quantity": "D125",
+          "unitPrice": "K125"
+        },
+        "location": "공종별내역서!D125",
+        "quote": "A125: 가스배관용 탄소강관 | B125: 백관(KSD3631), D25 | C125: M | D125: 22"
+      }
+    },
+    {
+      "id": "6af26d9ebe8fd81185a0",
+      "name": "가스배관용 탄소강관",
+      "spec": "백관(KSD3631), D65",
+      "unit": "M",
+      "quantity": 20,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 126,
+        "cells": {
+          "name": "A126",
+          "spec": "B126",
+          "unit": "C126",
+          "quantity": "D126",
+          "unitPrice": "K126"
+        },
+        "location": "공종별내역서!D126",
+        "quote": "A126: 가스배관용 탄소강관 | B126: 백관(KSD3631), D65 | C126: M | D126: 20"
+      }
+    },
+    {
+      "id": "88f7224a2ef64825d278",
+      "name": "가스배관용 탄소강관",
+      "spec": "백관(KSD3631), D80",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 127,
+        "cells": {
+          "name": "A127",
+          "spec": "B127",
+          "unit": "C127",
+          "quantity": "D127",
+          "unitPrice": "K127"
+        },
+        "location": "공종별내역서!D127",
+        "quote": "A127: 가스배관용 탄소강관 | B127: 백관(KSD3631), D80 | C127: M | D127: 29"
+      }
+    },
+    {
+      "id": "40d60f8d18efdc4394a0",
+      "name": "잡재료비",
+      "spec": "주재료비의 3%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 128,
+        "cells": {
+          "name": "A128",
+          "spec": "B128",
+          "unit": "C128",
+          "quantity": "D128",
+          "unitPrice": "K128"
+        },
+        "location": "공종별내역서!D128",
+        "quote": "A128: 잡재료비 | B128: 주재료비의 3% | C128: 식 | D128: 1"
+      }
+    },
+    {
+      "id": "6356c6386fae83074c68",
+      "name": "용접식 관이음쇠",
+      "spec": "백엘보 (용접) D65",
+      "unit": "EA",
+      "quantity": 7,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 129,
+        "cells": {
+          "name": "A129",
+          "spec": "B129",
+          "unit": "C129",
+          "quantity": "D129",
+          "unitPrice": "K129"
+        },
+        "location": "공종별내역서!D129",
+        "quote": "A129: 용접식 관이음쇠 | B129: 백엘보 (용접) D65 | C129: EA | D129: 7"
+      }
+    },
+    {
+      "id": "130c16b64d4d5fc33228",
+      "name": "용접식 관이음쇠",
+      "spec": "백엘보 (용접) D80",
+      "unit": "EA",
+      "quantity": 5,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 130,
+        "cells": {
+          "name": "A130",
+          "spec": "B130",
+          "unit": "C130",
+          "quantity": "D130",
+          "unitPrice": "K130"
+        },
+        "location": "공종별내역서!D130",
+        "quote": "A130: 용접식 관이음쇠 | B130: 백엘보 (용접) D80 | C130: EA | D130: 5"
+      }
+    },
+    {
+      "id": "ddaf72e867d8072aaa54",
+      "name": "용접식 관이음쇠",
+      "spec": "백티이 (용접) D25",
+      "unit": "EA",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 131,
+        "cells": {
+          "name": "A131",
+          "spec": "B131",
+          "unit": "C131",
+          "quantity": "D131",
+          "unitPrice": "K131"
+        },
+        "location": "공종별내역서!D131",
+        "quote": "A131: 용접식 관이음쇠 | B131: 백티이 (용접) D25 | C131: EA | D131: 1"
+      }
+    },
+    {
+      "id": "f99df8fbd60c66912dd6",
+      "name": "용접식 관이음쇠",
+      "spec": "백티이 (용접) D65",
+      "unit": "EA",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 132,
+        "cells": {
+          "name": "A132",
+          "spec": "B132",
+          "unit": "C132",
+          "quantity": "D132",
+          "unitPrice": "K132"
+        },
+        "location": "공종별내역서!D132",
+        "quote": "A132: 용접식 관이음쇠 | B132: 백티이 (용접) D65 | C132: EA | D132: 3"
+      }
+    },
+    {
+      "id": "07a23bdd27cf86fc8614",
+      "name": "용접식 관이음쇠",
+      "spec": "백티이 (용접) D80",
+      "unit": "EA",
+      "quantity": 6,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 133,
+        "cells": {
+          "name": "A133",
+          "spec": "B133",
+          "unit": "C133",
+          "quantity": "D133",
+          "unitPrice": "K133"
+        },
+        "location": "공종별내역서!D133",
+        "quote": "A133: 용접식 관이음쇠 | B133: 백티이 (용접) D80 | C133: EA | D133: 6"
+      }
+    },
+    {
+      "id": "ead1141637b6fe3ff050",
+      "name": "용접식 관이음쇠",
+      "spec": "백리듀서 (용접) D25",
+      "unit": "EA",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 134,
+        "cells": {
+          "name": "A134",
+          "spec": "B134",
+          "unit": "C134",
+          "quantity": "D134",
+          "unitPrice": "K134"
+        },
+        "location": "공종별내역서!D134",
+        "quote": "A134: 용접식 관이음쇠 | B134: 백리듀서 (용접) D25 | C134: EA | D134: 3"
+      }
+    },
+    {
+      "id": "c6ad068411b959637154",
+      "name": "브라켓트",
+      "spec": "D25",
+      "unit": "EA",
+      "quantity": 10,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 135,
+        "cells": {
+          "name": "A135",
+          "spec": "B135",
+          "unit": "C135",
+          "quantity": "D135",
+          "unitPrice": "K135"
+        },
+        "location": "공종별내역서!D135",
+        "quote": "A135: 브라켓트 | B135: D25 | C135: EA | D135: 10"
+      }
+    },
+    {
+      "id": "f4c4d80db20d161c127c",
+      "name": "브라켓트",
+      "spec": "D65",
+      "unit": "EA",
+      "quantity": 15,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 136,
+        "cells": {
+          "name": "A136",
+          "spec": "B136",
+          "unit": "C136",
+          "quantity": "D136",
+          "unitPrice": "K136"
+        },
+        "location": "공종별내역서!D136",
+        "quote": "A136: 브라켓트 | B136: D65 | C136: EA | D136: 15"
+      }
+    },
+    {
+      "id": "5cddb11e0a71ce98c096",
+      "name": "브라켓트",
+      "spec": "D80",
+      "unit": "EA",
+      "quantity": 12,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 137,
+        "cells": {
+          "name": "A137",
+          "spec": "B137",
+          "unit": "C137",
+          "quantity": "D137",
+          "unitPrice": "K137"
+        },
+        "location": "공종별내역서!D137",
+        "quote": "A137: 브라켓트 | B137: D80 | C137: EA | D137: 12"
+      }
+    },
+    {
+      "id": "ddc197ec6485419d3c76",
+      "name": "가스 경보기",
+      "spec": "방수형",
+      "unit": "SET",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 138,
+        "cells": {
+          "name": "A138",
+          "spec": "B138",
+          "unit": "C138",
+          "quantity": "D138",
+          "unitPrice": "K138"
+        },
+        "location": "공종별내역서!D138",
+        "quote": "A138: 가스 경보기 | B138: 방수형 | C138: SET | D138: 3"
+      }
+    },
+    {
+      "id": "480e6322461b5917b7fc",
+      "name": "볼 밸브",
+      "spec": "가스용 20ø",
+      "unit": "EA",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 139,
+        "cells": {
+          "name": "A139",
+          "spec": "B139",
+          "unit": "C139",
+          "quantity": "D139",
+          "unitPrice": "K139"
+        },
+        "location": "공종별내역서!D139",
+        "quote": "A139: 볼 밸브 | B139: 가스용 20ø | C139: EA | D139: 2"
+      }
+    },
+    {
+      "id": "7737eef5b1e2505fba1a",
+      "name": "제어케이블",
+      "spec": "CVV 2Cx3.5 ㎟",
+      "unit": "M",
+      "quantity": 40,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 140,
+        "cells": {
+          "name": "A140",
+          "spec": "B140",
+          "unit": "C140",
+          "quantity": "D140",
+          "unitPrice": "K140"
+        },
+        "location": "공종별내역서!D140",
+        "quote": "A140: 제어케이블 | B140: CVV 2Cx3.5 ㎟ | C140: M | D140: 40"
+      }
+    },
+    {
+      "id": "5df688cb2e2796fdfd4d",
+      "name": "경질비닐전선관",
+      "spec": "HI 16 mm",
+      "unit": "M",
+      "quantity": 29,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 141,
+        "cells": {
+          "name": "A141",
+          "spec": "B141",
+          "unit": "C141",
+          "quantity": "D141",
+          "unitPrice": "K141"
+        },
+        "location": "공종별내역서!D141",
+        "quote": "A141: 경질비닐전선관 | B141: HI 16 mm | C141: M | D141: 29"
+      }
+    },
+    {
+      "id": "8719a539785a26ec3b06",
+      "name": "전선관부속품비",
+      "spec": "전선관의 15%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 142,
+        "cells": {
+          "name": "A142",
+          "spec": "B142",
+          "unit": "C142",
+          "quantity": "D142",
+          "unitPrice": "K142"
+        },
+        "location": "공종별내역서!D142",
+        "quote": "A142: 전선관부속품비 | B142: 전선관의 15% | C142: 식 | D142: 1"
+      }
+    },
+    {
+      "id": "cb957f775ed3d448b8e1",
+      "name": "잡재료비",
+      "spec": "배관배선의 2%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 143,
+        "cells": {
+          "name": "A143",
+          "spec": "B143",
+          "unit": "C143",
+          "quantity": "D143",
+          "unitPrice": "K143"
+        },
+        "location": "공종별내역서!D143",
+        "quote": "A143: 잡재료비 | B143: 배관배선의 2% | C143: 식 | D143: 1"
+      }
+    },
+    {
+      "id": "635296365370c62f1ebd",
+      "name": "풀박스",
+      "spec": "100 ×100 ×100",
+      "unit": "개",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 144,
+        "cells": {
+          "name": "A144",
+          "spec": "B144",
+          "unit": "C144",
+          "quantity": "D144",
+          "unitPrice": "K144"
+        },
+        "location": "공종별내역서!D144",
+        "quote": "A144: 풀박스 | B144: 100 ×100 ×100 | C144: 개 | D144: 4"
+      }
+    },
+    {
+      "id": "0089341da44416578d66",
+      "name": "전기부속잡자재비",
+      "spec": "15%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 145,
+        "cells": {
+          "name": "A145",
+          "spec": "B145",
+          "unit": "C145",
+          "quantity": "D145",
+          "unitPrice": "K145"
+        },
+        "location": "공종별내역서!D145",
+        "quote": "A145: 전기부속잡자재비 | B145: 15% | C145: 식 | D145: 1"
+      }
+    },
+    {
+      "id": "7375e876dcc8250e45ef",
+      "name": "강관배관해체",
+      "spec": "D25",
+      "unit": "M",
+      "quantity": 9,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 146,
+        "cells": {
+          "name": "A146",
+          "spec": "B146",
+          "unit": "C146",
+          "quantity": "D146",
+          "unitPrice": "K146"
+        },
+        "location": "공종별내역서!D146",
+        "quote": "A146: 강관배관해체 | B146: D25 | C146: M | D146: 9"
+      }
+    },
+    {
+      "id": "56496ef129d80a95d775",
+      "name": "강관배관해체",
+      "spec": "D65",
+      "unit": "M",
+      "quantity": 14,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 147,
+        "cells": {
+          "name": "A147",
+          "spec": "B147",
+          "unit": "C147",
+          "quantity": "D147",
+          "unitPrice": "K147"
+        },
+        "location": "공종별내역서!D147",
+        "quote": "A147: 강관배관해체 | B147: D65 | C147: M | D147: 14"
+      }
+    },
+    {
+      "id": "06aef87e99367d7383a2",
+      "name": "강관배관해체",
+      "spec": "D80",
+      "unit": "M",
+      "quantity": 11,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 148,
+        "cells": {
+          "name": "A148",
+          "spec": "B148",
+          "unit": "C148",
+          "quantity": "D148",
+          "unitPrice": "K148"
+        },
+        "location": "공종별내역서!D148",
+        "quote": "A148: 강관배관해체 | B148: D80 | C148: M | D148: 11"
+      }
+    },
+    {
+      "id": "e60ed52ce6c3669e4b52",
+      "name": "강관용접",
+      "spec": "D25",
+      "unit": "개소",
+      "quantity": 9,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 149,
+        "cells": {
+          "name": "A149",
+          "spec": "B149",
+          "unit": "C149",
+          "quantity": "D149",
+          "unitPrice": "K149"
+        },
+        "location": "공종별내역서!D149",
+        "quote": "A149: 강관용접 | B149: D25 | C149: 개소 | D149: 9"
+      }
+    },
+    {
+      "id": "a91dfbd0c50d2b2e8351",
+      "name": "강관용접",
+      "spec": "D65",
+      "unit": "개소",
+      "quantity": 23,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 150,
+        "cells": {
+          "name": "A150",
+          "spec": "B150",
+          "unit": "C150",
+          "quantity": "D150",
+          "unitPrice": "K150"
+        },
+        "location": "공종별내역서!D150",
+        "quote": "A150: 강관용접 | B150: D65 | C150: 개소 | D150: 23"
+      }
+    },
+    {
+      "id": "5afed10d22a69e7b356a",
+      "name": "강관용접",
+      "spec": "D80",
+      "unit": "개소",
+      "quantity": 28,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 151,
+        "cells": {
+          "name": "A151",
+          "spec": "B151",
+          "unit": "C151",
+          "quantity": "D151",
+          "unitPrice": "K151"
+        },
+        "location": "공종별내역서!D151",
+        "quote": "A151: 강관용접 | B151: D80 | C151: 개소 | D151: 28"
+      }
+    },
+    {
+      "id": "acff0a9d18a3f9e5d169",
+      "name": "조합페인트칠",
+      "spec": "철재면2회",
+      "unit": "M2",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 152,
+        "cells": {
+          "name": "A152",
+          "spec": "B152",
+          "unit": "C152",
+          "quantity": "D152",
+          "unitPrice": "K152"
+        },
+        "location": "공종별내역서!D152",
+        "quote": "A152: 조합페인트칠 | B152: 철재면2회 | C152: M2 | D152: 3"
+      }
+    },
+    {
+      "id": "35b761df83b97f1bccd4",
+      "name": "녹막이페인트칠",
+      "spec": "2회",
+      "unit": "M2",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 153,
+        "cells": {
+          "name": "A153",
+          "spec": "B153",
+          "unit": "C153",
+          "quantity": "D153",
+          "unitPrice": "K153"
+        },
+        "location": "공종별내역서!D153",
+        "quote": "A153: 녹막이페인트칠 | B153: 2회 | C153: M2 | D153: 3"
+      }
+    },
+    {
+      "id": "8f5e39c6a32f90a1a98e",
+      "name": "강관기밀시험",
+      "spec": "65ø이하",
+      "unit": "구간",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 154,
+        "cells": {
+          "name": "A154",
+          "spec": "B154",
+          "unit": "C154",
+          "quantity": "D154",
+          "unitPrice": "K154"
+        },
+        "location": "공종별내역서!D154",
+        "quote": "A154: 강관기밀시험 | B154: 65ø이하 | C154: 구간 | D154: 1"
+      }
+    },
+    {
+      "id": "15ead37eb3b2e972e407",
+      "name": "에어후레싱",
+      "spec": "65ø-100ø이하",
+      "unit": "구간",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 155,
+        "cells": {
+          "name": "A155",
+          "spec": "B155",
+          "unit": "C155",
+          "quantity": "D155",
+          "unitPrice": "K155"
+        },
+        "location": "공종별내역서!D155",
+        "quote": "A155: 에어후레싱 | B155: 65ø-100ø이하 | C155: 구간 | D155: 1"
+      }
+    },
+    {
+      "id": "9a43fac84d41baf82ef1",
+      "name": "배관청소",
+      "spec": "65ø이하",
+      "unit": "구간",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 156,
+        "cells": {
+          "name": "A156",
+          "spec": "B156",
+          "unit": "C156",
+          "quantity": "D156",
+          "unitPrice": "K156"
+        },
+        "location": "공종별내역서!D156",
+        "quote": "A156: 배관청소 | B156: 65ø이하 | C156: 구간 | D156: 1"
+      }
+    },
+    {
+      "id": "87eb72892452997dd4af",
+      "name": "가스기술검토서",
+      "spec": "",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 157,
+        "cells": {
+          "name": "A157",
+          "spec": "B157",
+          "unit": "C157",
+          "quantity": "D157",
+          "unitPrice": "K157"
+        },
+        "location": "공종별내역서!D157",
+        "quote": "A157: 가스기술검토서 | B157:  | C157: 식 | D157: 1"
+      }
+    },
+    {
+      "id": "d4b3a41bd32b44da65c5",
+      "name": "U자형볼트",
+      "spec": "절연, Φ25",
+      "unit": "개",
+      "quantity": 10,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 158,
+        "cells": {
+          "name": "A158",
+          "spec": "B158",
+          "unit": "C158",
+          "quantity": "D158",
+          "unitPrice": "K158"
+        },
+        "location": "공종별내역서!D158",
+        "quote": "A158: U자형볼트 | B158: 절연, Φ25 | C158: 개 | D158: 10"
+      }
+    },
+    {
+      "id": "e3080e1379b6ae4aa2b0",
+      "name": "U자형볼트",
+      "spec": "절연, Φ65",
+      "unit": "개",
+      "quantity": 15,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 159,
+        "cells": {
+          "name": "A159",
+          "spec": "B159",
+          "unit": "C159",
+          "quantity": "D159",
+          "unitPrice": "K159"
+        },
+        "location": "공종별내역서!D159",
+        "quote": "A159: U자형볼트 | B159: 절연, Φ65 | C159: 개 | D159: 15"
+      }
+    },
+    {
+      "id": "cb94648b1ce81ce5d3ff",
+      "name": "U자형볼트",
+      "spec": "절연, Φ80",
+      "unit": "개",
+      "quantity": 12,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 160,
+        "cells": {
+          "name": "A160",
+          "spec": "B160",
+          "unit": "C160",
+          "quantity": "D160",
+          "unitPrice": "K160"
+        },
+        "location": "공종별내역서!D160",
+        "quote": "A160: U자형볼트 | B160: 절연, Φ80 | C160: 개 | D160: 12"
+      }
+    },
+    {
+      "id": "196a825dd6189d8e5b2c",
+      "name": "노무비",
+      "spec": "내선전공",
+      "unit": "인",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 161,
+        "cells": {
+          "name": "A161",
+          "spec": "B161",
+          "unit": "C161",
+          "quantity": "D161",
+          "unitPrice": "K161"
+        },
+        "location": "공종별내역서!D161",
+        "quote": "A161: 노무비 | B161: 내선전공 | C161: 인 | D161: 2"
+      }
+    },
+    {
+      "id": "ec820883f3b769f18e8a",
+      "name": "노무비",
+      "spec": "배관공",
+      "unit": "인",
+      "quantity": 6,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 162,
+        "cells": {
+          "name": "A162",
+          "spec": "B162",
+          "unit": "C162",
+          "quantity": "D162",
+          "unitPrice": "K162"
+        },
+        "location": "공종별내역서!D162",
+        "quote": "A162: 노무비 | B162: 배관공 | C162: 인 | D162: 6"
+      }
+    },
+    {
+      "id": "2301f25591b6b39c3fe3",
+      "name": "노무비",
+      "spec": "보통인부",
+      "unit": "인",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 163,
+        "cells": {
+          "name": "A163",
+          "spec": "B163",
+          "unit": "C163",
+          "quantity": "D163",
+          "unitPrice": "K163"
+        },
+        "location": "공종별내역서!D163",
+        "quote": "A163: 노무비 | B163: 보통인부 | C163: 인 | D163: 3"
+      }
+    },
+    {
+      "id": "84aed96e411c0bbd5cdc",
+      "name": "노무비",
+      "spec": "저압케이블전공",
+      "unit": "인",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 164,
+        "cells": {
+          "name": "A164",
+          "spec": "B164",
+          "unit": "C164",
+          "quantity": "D164",
+          "unitPrice": "K164"
+        },
+        "location": "공종별내역서!D164",
+        "quote": "A164: 노무비 | B164: 저압케이블전공 | C164: 인 | D164: 1"
+      }
+    },
+    {
+      "id": "81e5a3f03be0e737e1c5",
+      "name": "공구손료",
+      "spec": "인력품의 2%",
+      "unit": "식",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 165,
+        "cells": {
+          "name": "A165",
+          "spec": "B165",
+          "unit": "C165",
+          "quantity": "D165",
+          "unitPrice": "K165"
+        },
+        "location": "공종별내역서!D165",
+        "quote": "A165: 공구손료 | B165: 인력품의 2% | C165: 식 | D165: 1"
+      }
+    },
+    {
+      "id": "302db941bba149690a4d",
+      "name": "배기FAN철거비",
+      "spec": "(시로코)",
+      "unit": "대",
+      "quantity": 4,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 173,
+        "cells": {
+          "name": "A173",
+          "spec": "B173",
+          "unit": "C173",
+          "quantity": "D173",
+          "unitPrice": "K173"
+        },
+        "location": "공종별내역서!D173",
+        "quote": "A173: 배기FAN철거비 | B173: (시로코) | C173: 대 | D173: 4"
+      }
+    },
+    {
+      "id": "17c25c6f8de609332501",
+      "name": "배기후드철거비",
+      "spec": "주방용",
+      "unit": "대",
+      "quantity": 17,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 174,
+        "cells": {
+          "name": "A174",
+          "spec": "B174",
+          "unit": "C174",
+          "quantity": "D174",
+          "unitPrice": "K174"
+        },
+        "location": "공종별내역서!D174",
+        "quote": "A174: 배기후드철거비 | B174: 주방용 | C174: 대 | D174: 17"
+      }
+    },
+    {
+      "id": "ca3eb9de2f5f3d28803d",
+      "name": "각형닥트보온철거비",
+      "spec": "",
+      "unit": "M2",
+      "quantity": 10,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 175,
+        "cells": {
+          "name": "A175",
+          "spec": "B175",
+          "unit": "C175",
+          "quantity": "D175",
+          "unitPrice": "K175"
+        },
+        "location": "공종별내역서!D175",
+        "quote": "A175: 각형닥트보온철거비 | B175:  | C175: M2 | D175: 10"
+      }
+    },
+    {
+      "id": "8c88bbfcc406bfe4f326",
+      "name": "각형닥트철거비",
+      "spec": "",
+      "unit": "㎡당",
+      "quantity": 105,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 176,
+        "cells": {
+          "name": "A176",
+          "spec": "B176",
+          "unit": "C176",
+          "quantity": "D176",
+          "unitPrice": "K176"
+        },
+        "location": "공종별내역서!D176",
+        "quote": "A176: 각형닥트철거비 | B176:  | C176: ㎡당 | D176: 105"
+      }
+    },
+    {
+      "id": "30f66017b3e63686e8bb",
+      "name": "고스텐",
+      "spec": "",
+      "unit": "KG",
+      "quantity": null,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 177,
+        "cells": {
+          "name": "A177",
+          "spec": "B177",
+          "unit": "C177",
+          "quantity": "D177",
+          "unitPrice": "K177"
+        },
+        "location": "공종별내역서!D177",
+        "quote": "A177: 고스텐 | B177:  | C177: KG | D177: -360"
+      }
+    },
+    {
+      "id": "60034ca6f86a8c8273cd",
+      "name": "고 철",
+      "spec": "",
+      "unit": "KG",
+      "quantity": null,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 178,
+        "cells": {
+          "name": "A178",
+          "spec": "B178",
+          "unit": "C178",
+          "quantity": "D178",
+          "unitPrice": "K178"
+        },
+        "location": "공종별내역서!D178",
+        "quote": "A178: 고 철 | B178:  | C178: KG | D178: -660"
+      }
+    },
+    {
+      "id": "4de8191ec964ee9b6b27",
+      "name": "설치용크레인",
+      "spec": "25TON",
+      "unit": "대",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 179,
+        "cells": {
+          "name": "A179",
+          "spec": "B179",
+          "unit": "C179",
+          "quantity": "D179",
+          "unitPrice": "K179"
+        },
+        "location": "공종별내역서!D179",
+        "quote": "A179: 설치용크레인 | B179: 25TON | C179: 대 | D179: 1"
+      }
+    },
+    {
+      "id": "be2bab3fb27456ba8a71",
+      "name": "건축물현장정리",
+      "spec": "준공청소포함",
+      "unit": "M2",
+      "quantity": 360,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 197,
+        "cells": {
+          "name": "A197",
+          "spec": "B197",
+          "unit": "C197",
+          "quantity": "D197",
+          "unitPrice": "K197"
+        },
+        "location": "공종별내역서!D197",
+        "quote": "A197: 건축물현장정리 | B197: 준공청소포함 | C197: M2 | D197: 360"
+      }
+    },
+    {
+      "id": "7539512f4aff5ab43e98",
+      "name": "비닐보양",
+      "spec": "",
+      "unit": "M2",
+      "quantity": 360,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 198,
+        "cells": {
+          "name": "A198",
+          "spec": "B198",
+          "unit": "C198",
+          "quantity": "D198",
+          "unitPrice": "K198"
+        },
+        "location": "공종별내역서!D198",
+        "quote": "A198: 비닐보양 | B198:  | C198: M2 | D198: 360"
+      }
+    },
+    {
+      "id": "3ec3c082fdfe3042d07a",
+      "name": "내진철골천정틀설치",
+      "spec": "천정재설치비포함",
+      "unit": "M",
+      "quantity": 360,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 199,
+        "cells": {
+          "name": "A199",
+          "spec": "B199",
+          "unit": "C199",
+          "quantity": "D199",
+          "unitPrice": "K199"
+        },
+        "location": "공종별내역서!D199",
+        "quote": "A199: 내진철골천정틀설치 | B199: 천정재설치비포함 | C199: M | D199: 360"
+      }
+    },
+    {
+      "id": "9a64689d8ac44f81f1b7",
+      "name": "AL몰딩설치",
+      "spec": "ㄷ형15*30*10*1.0mm",
+      "unit": "M",
+      "quantity": 183,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 200,
+        "cells": {
+          "name": "A200",
+          "spec": "B200",
+          "unit": "C200",
+          "quantity": "D200",
+          "unitPrice": "K200"
+        },
+        "location": "공종별내역서!D200",
+        "quote": "A200: AL몰딩설치 | B200: ㄷ형15*30*10*1.0mm | C200: M | D200: 183"
+      }
+    },
+    {
+      "id": "26086da3f63930fa0f0e",
+      "name": "커튼박스설치",
+      "spec": "",
+      "unit": "M",
+      "quantity": 15,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 201,
+        "cells": {
+          "name": "A201",
+          "spec": "B201",
+          "unit": "C201",
+          "quantity": "D201",
+          "unitPrice": "K201"
+        },
+        "location": "공종별내역서!D201",
+        "quote": "A201: 커튼박스설치 | B201:  | C201: M | D201: 15"
+      }
+    },
+    {
+      "id": "b98a56021b7a0f4af608",
+      "name": "경량천청철골틀해체",
+      "spec": "M-BAR",
+      "unit": "㎡",
+      "quantity": 360,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 202,
+        "cells": {
+          "name": "A202",
+          "spec": "B202",
+          "unit": "C202",
+          "quantity": "D202",
+          "unitPrice": "K202"
+        },
+        "location": "공종별내역서!D202",
+        "quote": "A202: 경량천청철골틀해체 | B202: M-BAR | C202: ㎡ | D202: 360"
+      }
+    },
+    {
+      "id": "6c8acce62293d7b6a89d",
+      "name": "천정텍스해체",
+      "spec": "",
+      "unit": "㎡",
+      "quantity": 360,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 203,
+        "cells": {
+          "name": "A203",
+          "spec": "B203",
+          "unit": "C203",
+          "quantity": "D203",
+          "unitPrice": "K203"
+        },
+        "location": "공종별내역서!D203",
+        "quote": "A203: 천정텍스해체 | B203:  | C203: ㎡ | D203: 360"
+      }
+    },
+    {
+      "id": "6d7a787374abd9685046",
+      "name": "일반구조용각형강관",
+      "spec": "75*75*2.5MM",
+      "unit": "KG",
+      "quantity": 150,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 204,
+        "cells": {
+          "name": "A204",
+          "spec": "B204",
+          "unit": "C204",
+          "quantity": "D204",
+          "unitPrice": "K204"
+        },
+        "location": "공종별내역서!D204",
+        "quote": "A204: 일반구조용각형강관 | B204: 75*75*2.5MM | C204: KG | D204: 150"
+      }
+    },
+    {
+      "id": "c54f9ca0c679a874e17f",
+      "name": "폐기물처리비",
+      "spec": "건설폐기물",
+      "unit": "TON",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 205,
+        "cells": {
+          "name": "A205",
+          "spec": "B205",
+          "unit": "C205",
+          "quantity": "D205",
+          "unitPrice": "K205"
+        },
+        "location": "공종별내역서!D205",
+        "quote": "A205: 폐기물처리비 | B205: 건설폐기물 | C205: TON | D205: 3"
+      }
+    },
+    {
+      "id": "a7f8323e9b140bb8f61d",
+      "name": "폐기물운반비",
+      "spec": "건설폐기물",
+      "unit": "TON",
+      "quantity": 3,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 206,
+        "cells": {
+          "name": "A206",
+          "spec": "B206",
+          "unit": "C206",
+          "quantity": "D206",
+          "unitPrice": "K206"
+        },
+        "location": "공종별내역서!D206",
+        "quote": "A206: 폐기물운반비 | B206: 건설폐기물 | C206: TON | D206: 3"
+      }
+    },
+    {
+      "id": "94af99e91f13a39168e8",
+      "name": "펌프카임대료",
+      "spec": "25m(0.5일)",
+      "unit": "회",
+      "quantity": 1,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 207,
+        "cells": {
+          "name": "A207",
+          "spec": "B207",
+          "unit": "C207",
+          "quantity": "D207",
+          "unitPrice": "K207"
+        },
+        "location": "공종별내역서!D207",
+        "quote": "A207: 펌프카임대료 | B207: 25m(0.5일) | C207: 회 | D207: 1"
+      }
+    },
+    {
+      "id": "f569b49b5c22f6fa4d83",
+      "name": "센드위치패널해채",
+      "spec": "50t",
+      "unit": "M2",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 208,
+        "cells": {
+          "name": "A208",
+          "spec": "B208",
+          "unit": "C208",
+          "quantity": "D208",
+          "unitPrice": "K208"
+        },
+        "location": "공종별내역서!D208",
+        "quote": "A208: 센드위치패널해채 | B208: 50t | C208: M2 | D208: 2"
+      }
+    },
+    {
+      "id": "5853b28db61e789a2041",
+      "name": "잡철물제작설치",
+      "spec": "간단",
+      "unit": "TON",
+      "quantity": 0.15,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 209,
+        "cells": {
+          "name": "A209",
+          "spec": "B209",
+          "unit": "C209",
+          "quantity": "D209",
+          "unitPrice": "K209"
+        },
+        "location": "공종별내역서!D209",
+        "quote": "A209: 잡철물제작설치 | B209: 간단 | C209: TON | D209: 0.15"
+      }
+    },
+    {
+      "id": "e7726d99d1ccec4cb30e",
+      "name": "레미콘타설",
+      "spec": "무근(미할증)",
+      "unit": "M3",
+      "quantity": 6,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 210,
+        "cells": {
+          "name": "A210",
+          "spec": "B210",
+          "unit": "C210",
+          "quantity": "D210",
+          "unitPrice": "K210"
+        },
+        "location": "공종별내역서!D210",
+        "quote": "A210: 레미콘타설 | B210: 무근(미할증) | C210: M3 | D210: 6"
+      }
+    },
+    {
+      "id": "797e2d6fcb504933ae75",
+      "name": "합판거푸집",
+      "spec": "4회",
+      "unit": "M2",
+      "quantity": 20,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 211,
+        "cells": {
+          "name": "A211",
+          "spec": "B211",
+          "unit": "C211",
+          "quantity": "D211",
+          "unitPrice": "K211"
+        },
+        "location": "공종별내역서!D211",
+        "quote": "A211: 합판거푸집 | B211: 4회 | C211: M2 | D211: 20"
+      }
+    },
+    {
+      "id": "55bc4aa59021a2cc082b",
+      "name": "몰탈바르기",
+      "spec": "바닥 24mm",
+      "unit": "M2",
+      "quantity": 22,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 212,
+        "cells": {
+          "name": "A212",
+          "spec": "B212",
+          "unit": "C212",
+          "quantity": "D212",
+          "unitPrice": "K212"
+        },
+        "location": "공종별내역서!D212",
+        "quote": "A212: 몰탈바르기 | B212: 바닥 24mm | C212: M2 | D212: 22"
+      }
+    },
+    {
+      "id": "c7f4624a42cada778eea",
+      "name": "벽체천공(닥트용)",
+      "spec": "콘크리트 150mm(마감포함)",
+      "unit": "개소",
+      "quantity": 5,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 213,
+        "cells": {
+          "name": "A213",
+          "spec": "B213",
+          "unit": "C213",
+          "quantity": "D213",
+          "unitPrice": "K213"
+        },
+        "location": "공종별내역서!D213",
+        "quote": "A213: 벽체천공(닥트용) | B213: 콘크리트 150mm(마감포함) | C213: 개소 | D213: 5"
+      }
+    },
+    {
+      "id": "7c432bfc9d26343f01cd",
+      "name": "덕트PIT마감작업",
+      "spec": "콘크리트 150mm(마감포함)",
+      "unit": "개소",
+      "quantity": 2,
+      "source": {
+        "fileId": "473c83891faba5a7b05c7f321eb7abd80d509f2b38029f4a1c70b4f0d20169e8",
+        "fileName": "1-1.광신고등학교 급식실 환기시설 개선공사-기계내역서(공).xlsx",
+        "sheet": "공종별내역서",
+        "row": 214,
+        "cells": {
+          "name": "A214",
+          "spec": "B214",
+          "unit": "C214",
+          "quantity": "D214",
+          "unitPrice": "K214"
+        },
+        "location": "공종별내역서!D214",
+        "quote": "A214: 덕트PIT마감작업 | B214: 콘크리트 150mm(마감포함) | C214: 개소 | D214: 2"
+      }
+    }
+  ],
+  "control": {
+    "noticeId": "R26BK01901333-000",
+    "title": "광신고등학교 급식실 환기개선 기계설비공사",
+    "createdAt": "2026-12-21T00:34:32.029Z",
+    "basis": "3쪽 M-02 장비일람표 수량 열의 9개 팬 행을 원본 이미지로 수동 대조: 모두 1대. 규격·품명 전체의 정확도 평가가 아님.",
+    "mutations": "원본은 변경하지 않고 메모리 복사에서 한 항목씩 1→2 또는 삭제",
+    "baselineStatuses": [
+      {
+        "name": "세척실 급기팬 - 상부형 전장 설치형",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "세척실 배기팬 - 상부형 전장 설치형",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "전자식당 급기팬 - 상부형 전장 설치형",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "전자식당 배기팬 - 상부형 전장 설치형",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "주방실 급기팬 - 기변형 급기팬",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "주방실 급기팬 - 기변형 급기팬",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "주방실 배기팬 - 기변형 배기팬 (수세구 배기팬)",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "주방실 배기팬 - 기변형 배기팬 (튀김실 배기팬)",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      },
+      {
+        "name": "주방실 배기팬 - 기변형 배기팬 (튀김실 배기팬)",
+        "status": "품명·규격·단위 확인",
+        "q": 1,
+        "linked": 9
+      }
+    ],
+    "results": [
+      {
+        "name": "급기FAN (가변형)",
+        "spec": "34,000CMH*48MMAQ*10.4KW",
+        "source": "공종별내역서!D5",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "급기FAN (가변형)",
+        "spec": "22,000CMH*70MMAQ*6.8KW",
+        "source": "공종별내역서!D6",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "배기FAN (가변형)",
+        "spec": "34,000CMH*48MMAQ*10.4KW",
+        "source": "공종별내역서!D7",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "배기FAN (가변형)",
+        "spec": "28,000CMH*80MMAQ*10.4KW",
+        "source": "공종별내역서!D8",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "배기FAN (가변형)",
+        "spec": "32,000CMH*50MMAQ*10.4KW",
+        "source": "공종별내역서!D9",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "급기FAN(저소음용)",
+        "spec": "5,000CMH*40MMAQ*1.5KW(박스형)",
+        "source": "공종별내역서!D10",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "급기FAN(저소음용)",
+        "spec": "3,250CMH*40MMAQ*0.29KW(박스형)",
+        "source": "공종별내역서!D11",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "배기FAN(저소음용)",
+        "spec": "7,000CMH*40MMAQ*1.5KW(박스형)",
+        "source": "공종별내역서!D12",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      },
+      {
+        "name": "배기FAN(저소음용)",
+        "spec": "3,250CMH*40MMAQ*0.29KW(박스형)",
+        "source": "공종별내역서!D13",
+        "original": 1,
+        "injected": 2,
+        "quantityChangeDetected": false,
+        "omissionDetected": false,
+        "statuses": [
+          "품명·규격·단위 확인"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "finishedAt": "2026-12-21T00:36:57.771Z",
+    "totalPages": 21,
+    "completedPages": 19,
+    "failedPages": 2,
+    "limitedPages": 13,
+    "status": "partial",
+    "findings": {
+      "내역 누락 후보": 22,
+      "품명·규격·단위 확인": 24,
+      "설치·철거 범위 확인": 21
+    },
+    "excluded": 131,
+    "failedPageDiagnostics": [
+      {
+        "page": 6,
+        "error": "모델 응답 12,000토큰 제한으로 잘림 · 전체 페이지 결과 없음",
+        "diagnostic": {
+          "finishReason": "length",
+          "tokens": 12000,
+          "observations": null
+        }
+      },
+      {
+        "page": 7,
+        "error": "모델이 최대 40개 추출 지시를 초과해 52개를 반환 · 구조 검사 실패",
+        "diagnostic": {
+          "finishReason": "stop",
+          "tokens": 5405,
+          "observations": 52
+        }
+      }
+    ]
+  }
+}

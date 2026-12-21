@@ -1,0 +1,139 @@
+{
+  "noticeId": "R26BK01904697-000",
+  "model": "muse-glimmer-1.5:latest",
+  "requests": 6,
+  "promptTokens": 10679,
+  "completionTokens": 1664,
+  "totalTokens": 12343,
+  "unknownUsageRequests": 0,
+  "calls": [
+    {
+      "page": 2,
+      "tableId": "t1-after-0",
+      "regionId": "after",
+      "rows": [
+        2
+      ],
+      "stage": "ghp-rows",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 8736,
+      "usage": {
+        "prompt_tokens": 1361,
+        "completion_tokens": 158,
+        "total_tokens": 1519
+      }
+    },
+    {
+      "page": 2,
+      "tableId": "t1-after-0",
+      "regionId": "after",
+      "rows": [
+        2
+      ],
+      "stage": "ghp-rows",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 1250,
+      "usage": {
+        "prompt_tokens": 1374,
+        "completion_tokens": 183,
+        "total_tokens": 1557
+      }
+    },
+    {
+      "page": 2,
+      "tableId": "t1-after-1",
+      "regionId": "after",
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "stage": "ghp-rows",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2082,
+      "usage": {
+        "prompt_tokens": 1978,
+        "completion_tokens": 313,
+        "total_tokens": 2291
+      }
+    },
+    {
+      "page": 2,
+      "tableId": "t1-after-1",
+      "regionId": "after",
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "stage": "ghp-rows",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2126,
+      "usage": {
+        "prompt_tokens": 1991,
+        "completion_tokens": 313,
+        "total_tokens": 2304
+      }
+    },
+    {
+      "page": 2,
+      "tableId": "t1-after-1",
+      "regionId": "after",
+      "rows": [
+        5,
+        6,
+        7
+      ],
+      "stage": "ghp-rows",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2193,
+      "usage": {
+        "prompt_tokens": 1981,
+        "completion_tokens": 347,
+        "total_tokens": 2328
+      }
+    },
+    {
+      "page": 2,
+      "tableId": "t1-after-1",
+      "regionId": "after",
+      "rows": [
+        5,
+        6,
+        7
+      ],
+      "stage": "ghp-rows",
+      "status": 200,
+      "finishReason": "stop",
+      "durationMs": 2229,
+      "usage": {
+        "prompt_tokens": 1994,
+        "completion_tokens": 350,
+        "total_tokens": 2344
+      }
+    }
+  ],
+  "cacheReplay": {
+    "requests": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0,
+    "unknownUsageRequests": 0,
+    "calls": []
+  },
+  "measurement": "Ollama reported usage. Existing page classification and unchanged table caches reused; image compute may not be fully represented.",
+  "codeSha256": {
+    "lib/drawing-extract.cjs": "53bcdbc7f93286588c19505c7014c4a224620518b9b1e0e6ebc684739517da5e",
+    "lib/drawing-sections.cjs": "c815a0c15b1d36a937fe94aa0b2fbd673b838fd35a2cc9abe971150bf003fc48",
+    "lib/drawing-ghp.cjs": "dd3f288ce8ce2e4a1249e1c138930877b228b56c451423fab8ec205ebe41271e",
+    "lib/drawing-identity.cjs": "be7848f09d3951934e839f02619db9b6c7a28d3a22176c6cbfb232330dd0989f",
+    "lib/drawing-reconcile.cjs": "4594f8f9540732c6d87cbf4ec296f975413528fff536457435d50ff2fd69dcb4",
+    "lib/llm-usage.cjs": "e7ed41252ce671420abd26be98354ab4fccdb99835d8fb18ac3461e59a68cccd",
+    "scripts/drawing_layout.py": "871981892aaa38786974a572c92ad9c2b7c96256b5bfcbca80916310a4462bed"
+  }
+}

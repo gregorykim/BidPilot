@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-21.1",
+  "checkedAt": "2026-12-21",
+  "retrieval": "metadata-filtered keyword retrieval over verified summaries",
+  "documents": [
+    {
+      "id": "mois393",
+      "title": "지방자치단체 입찰시 낙찰자 결정기준",
+      "publisher": "행정안전부",
+      "version": "예규 제393호",
+      "effectiveFrom": "2026-11-02",
+      "verifiedAt": "2026-12-21",
+      "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000287686",
+      "textSource": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01873112&bidPbancOrd=000&fileSeq=4&fileType=&prcmBsneSeCd=01",
+      "family": "local",
+      "kind": "official-rule",
+      "notes": "원문 표지와 제2장의1 해당 부분을 대조한 요약. 공고에 명시된 적용 판본·특례가 우선."
+    },
+    {
+      "id": "state169",
+      "title": "(계약예규) 공사입찰유의서",
+      "publisher": "재정경제부",
+      "version": "계약예규 제169호",
+      "effectiveFrom": "2026-08-25",
+      "verifiedAt": "2026-12-21",
+      "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000284222",
+      "family": "national",
+      "kind": "official-rule",
+      "notes": "국가계약의 입찰참가 신청 절차 참고. 지방계약에 자동 적용하지 않음."
+    },
+    {
+      "id": "pps-cost2026",
+      "title": "2026년 시설공사 원가계산 간접공사비 적용기준 변경 알림",
+      "publisher": "조달청",
+      "version": "2025-12-30 게시 / 2026년 적용",
+      "effectiveFrom": "2026-01-01",
+      "verifiedAt": "2026-12-21",
+      "url": "https://pps.go.kr/kor/bbs/view.do?bbsSn=2512300024&key=00038",
+      "family": "general",
+      "kind": "official-guidance",
+      "notes": "예정가격 산정 참고자료이며 타 기관의 조달청 분석률 준용 의무는 없음."
+    },
+    {
+      "id": "bidpilot-decision",
+      "title": "BidPilot 견적 착수 검토 지침",
+      "publisher": "BidPilot",
+      "version": "2026-12-21.1",
+      "effectiveFrom": null,
+      "verifiedAt": "2026-12-21",
+      "url": null,
+      "family": "general",
+      "kind": "internal-policy",
+      "notes": "서비스 운영 원칙. 법령·공식 심사기준이 아니며 회사의 수익성·수행 능력을 확정하지 않음."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "local-scope",
+      "documentId": "mois393",
+      "section": "제2장 적격심사 기준 제2절·제4절 / 제2장의1",
+      "text": "적격심사는 시공경험·경영상태·입찰가격 등 심사분야를 함께 평가한다. 업종 이름이나 회사 규모만으로 통과를 확정할 수 없다. 공고가 지정한 공사 종류·금액 구간의 기준을 선택해야 한다.",
+      "tags": [
+        "적격심사",
+        "실적",
+        "경영상태",
+        "심사기준"
+      ]
+    },
+    {
+      "id": "local-annex6",
+      "documentId": "mois393",
+      "section": "제2장의1 별표 6, 원문 인쇄면 116~119쪽",
+      "text": "별표 6은 추정가격 2억원 이상 4억원 미만 공사를 다룬다. 실적 제한 입찰과 비제한 입찰의 시공경험 평가를 구분하고 경영상태도 평가한다. 기초금액이 아닌 추정가격으로 구간을 대조한다.",
+      "tags": [
+        "적격심사",
+        "추정가격",
+        "실적",
+        "경영상태"
+      ],
+      "minEstimate": 200000000,
+      "maxEstimate": 400000000
+    },
+    {
+      "id": "local-experience",
+      "documentId": "mois393",
+      "section": "제2장의1 별표 6, 시공실적으로 제한하지 아니한 입찰",
+      "text": "실적 비제한 입찰에도 시공경험 평가가 있다. 평가대상 업종별 인정 실적과 업종평가비율을 사용하므로 공개 연간 실적 합계를 그대로 인정 실적으로 대입하지 않는다.",
+      "tags": [
+        "실적제한 아님",
+        "전문공사",
+        "시공경험",
+        "실적"
+      ],
+      "minEstimate": 200000000,
+      "maxEstimate": 400000000
+    },
+    {
+      "id": "local-price-a",
+      "documentId": "mois393",
+      "section": "제2장의1 별표 6, 입찰가격 평가",
+      "text": "입찰가격 평가 산식은 입찰가격과 예정가격에서 A값을 차감해 비교한다. A값에는 국민연금·건강보험·퇴직공제·장기요양·산업안전보건·안전관리·품질관리 관련 비용이 포함된다. 기초금액만으로 적정 투찰금액을 확정하지 않는다.",
+      "tags": [
+        "금액",
+        "견적",
+        "보험료",
+        "안전관리",
+        "A값"
+      ],
+      "minEstimate": 200000000,
+      "maxEstimate": 400000000
+    },
+    {
+      "id": "state-registration",
+      "documentId": "state169",
+      "section": "제3조 입찰참가신청",
+      "text": "국가계약 공사 입찰참가 신청은 공고 또는 참가통지서의 신청 마감일까지 필요한 서류를 제출하는 절차다. 투찰 마감과 신청·등록 관련 기한은 별도로 대조한다.",
+      "tags": [
+        "등록",
+        "마감",
+        "참가신청"
+      ]
+    },
+    {
+      "id": "cost-applicability",
+      "documentId": "pps-cost2026",
+      "section": "적용 시기 및 관련 참고사항",
+      "text": "2026년 기준은 2026년 1월 1일 기초금액 발표분부터 적용한다. 이 자료는 조달청 예정가격 산정용이며 다른 기관이 조달청 분석률을 반드시 따르는 것은 아니다.",
+      "tags": [
+        "견적",
+        "간접공사비",
+        "제비율",
+        "금액"
+      ]
+    },
+    {
+      "id": "cost-trade",
+      "documentId": "pps-cost2026",
+      "section": "관련 참고사항: 전기·통신·소방",
+      "text": "전기·통신·소방의 별도 간접공사비 제비율표는 없으며 건축 또는 토목 기준을 준용한다. 법정 요율과 기관 분석률을 구분하고 적용 여부를 공고·내역과 대조한다.",
+      "tags": [
+        "소방",
+        "전기",
+        "통신",
+        "보험료",
+        "견적"
+      ]
+    },
+    {
+      "id": "decision-budget",
+      "documentId": "bidpilot-decision",
+      "section": "견적 착수 전 사업성·준비 여유 검토",
+      "text": "지역·공종·규모 적합성은 후보 선정 기준이다. 실제 착수 결정에는 설계·물량에 따른 자재비·노무비·외주비·간접비, 공사기간과 인력 여유, 자금 부담을 함께 본다. 원가·내역·공사기간이 없으면 수익성이나 수행 가능성을 단정하지 않는다.",
+      "tags": [
+        "견적",
+        "기계",
+        "공사",
+        "준비",
+        "금액",
+        "내역"
+      ]
+    }
+  ]
+}
