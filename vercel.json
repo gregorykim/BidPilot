@@ -56,6 +56,10 @@
       "destination": "/api/portal?op=company-info"
     },
     {
+      "source": "/company-bids",
+      "destination": "/api/portal?op=company-bids"
+    },
+    {
       "source": "/company-references",
       "destination": "/api/portal?op=company-references"
     },

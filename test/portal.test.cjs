@@ -7,7 +7,7 @@ test('로그인 전 공고·스크립트 차단 및 로그인 후 제공',async(
  Object.assign(process.env,{BIDPILOT_PASSWORD:'1',BIDPILOT_SECRET:'separate-secret-for-testing-1234567890'})
  {const denied=res();await portal({method:'POST',headers:{host:'example.test',origin:'https://example.test'},query:{op:'notice-details',id:'n'}},denied);assert.equal(denied.status,401)}
  for(const method of ['GET','POST']){const denied=res();await portal({method,headers:{host:'example.test',origin:'https://example.test'},query:{op:'analysis',id:'n'}},denied);assert.equal(denied.status,401)}
- for(const op of ['notices','app','eligibility','company','company-script','company-info','company-references']){const r=res();await portal({method:'GET',headers:{host:'example.test'},query:{op}},r);assert.equal(r.status,401)}
+ for(const op of ['notices','app','eligibility','company','company-script','company-info','company-references','company-bids']){const r=res();await portal({method:'GET',headers:{host:'example.test'},query:{op}},r);assert.equal(r.status,401)}
  const login=res();await portal({method:'POST',headers:{host:'example.test',origin:'https://example.test','content-type':'application/x-www-form-urlencoded'},query:{op:'login'},body:'pw=1'},login)
  assert.equal(login.status,303)
  const cookie=login.headers['Set-Cookie'].split(';')[0]

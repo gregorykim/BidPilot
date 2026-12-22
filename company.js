@@ -85,8 +85,27 @@ async function loadPublicReferences(){
   try{localStorage.setItem('bpProfile',JSON.stringify(company))}catch{message.textContent='공개 참고값은 표시했지만 브라우저에 저장하지 못했습니다.'}
  }catch(error){panel.textContent=error.message==='Failed to fetch'?'공개 참고자료를 불러오지 못했습니다. 서버를 재시작하고 다시 확인하세요.':error.message}
 }
-form.elements.businessNumber.addEventListener('change',()=>{void loadPublicReferences()})
-void loadPublicReferences()
+// 과거 투찰 복기: 저장된 개찰 결과에서 우리 회사 투찰을 찾는다(서버 /company-bids, 외부 호출 없음).
+function bidsMarkup(p){
+ const won=v=>v===null?'-':Math.round(v).toLocaleString('ko-KR')+'원',diff=v=>v===null?'-':(v>=0?'+':'−')+Math.abs(Math.round(v)).toLocaleString('ko-KR')+'원'
+ if(!p.bids.length)return '<p>개찰 결과를 받은 '+escape(p.checked)+'건 중 참가 기록이 없습니다.</p>'
+ const rows=p.bids.map(b=>'<tr><td><a href="'+escape(/^https:\/\//.test(b.url)?b.url:'#')+'" target="_blank" rel="noopener">'+escape(b.title)+' ↗</a><br><small>'+escape(b.id)+' · '+escape(String(b.openedAt).slice(0,10))+'</small></td><td>'+(b.won?'<b>1위</b>':b.rank?escape(b.rank)+'위':'순위 없음')+' / '+escape(b.bidders)+'곳<br><small>'+escape(b.remark)+'</small></td><td>'+won(b.amount)+'</td><td>'+diff(b.overWinner)+'</td><td>'+diff(b.overFloor)+'</td><td>'+(b.ofBase===null?'-':escape(b.ofBase.toFixed(3))+'%')+'</td></tr>').join('')
+ const median=p.overFloor.median
+ return '<p>개찰 결과를 받은 '+escape(p.checked)+'건 중 <b>'+escape(p.bids.length)+'건</b> 참가, 1위 '+escape(p.wins)+'건. 기초금액 대비 투찰 중앙 '+escape(p.ofBase.median?.toFixed(3)??'-')+'%'+(median!==null?', 실제 탈락선보다 중앙 '+escape(Math.round(median).toLocaleString('ko-KR'))+'원 위':'')+'.</p>'
+  +'<table><thead><tr><th>공고</th><th>순위</th><th>우리 투찰</th><th>1위보다</th><th>탈락선보다</th><th>기초금액 대비</th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<p><small>탈락선은 실제 예정가격과 수행능력 만점 가정의 하한율로 계산한 값입니다. 적격심사 점수가 만점이 아니면 실제 통과선은 더 높습니다. 투찰 금액 추천이 아닙니다.</small></p>'
+}
+async function loadCompanyBids(){
+ const panel=document.getElementById('company-bids'),number=form.elements.businessNumber.value.trim().replaceAll('-','')
+ if(!/^\d{10}$/.test(number)){panel.textContent='사업자번호를 입력하면 확인합니다.';return}
+ try{
+  const response=await fetch('/company-bids?'+new URLSearchParams({bizno:number}),{cache:'no-store'})
+  const payload=await response.json();if(!response.ok)throw Error(payload.error||'과거 투찰 조회 실패')
+  if(form.elements.businessNumber.value.trim().replaceAll('-','')===payload.businessNumber)panel.innerHTML=bidsMarkup(payload)
+ }catch(error){panel.textContent=error.message==='Failed to fetch'?'과거 투찰 기록을 불러오지 못했습니다.':error.message}
+}
+form.elements.businessNumber.addEventListener('change',()=>{void loadPublicReferences();void loadCompanyBids()})
+void loadPublicReferences();void loadCompanyBids()
 
 function applyOfficial(){
  const payload=officialSnapshot;if(!payload)return

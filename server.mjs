@@ -15,6 +15,7 @@ import recommendationService from './lib/recommendation-service.cjs'
 import collectionService from './lib/collection-service.cjs'
 import apiUsage from './lib/api-usage.cjs'
 import dataStore from './lib/data.cjs'
+import awardStats from './lib/award-stats.cjs'
 import originConfig from './lib/origins.cjs'
 import companyEstimates from './lib/company-estimates.cjs'
 
@@ -76,6 +77,11 @@ const server=createServer(async(req,res)=>{
     if(req.method==='GET'&&path==='/company-references'){
       if(!loggedIn)return send(401,JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}),'application/json')
       const result=referenceStore.companyReferences(new URL(req.url,origin).searchParams.get('bizno'))
+      return send(result.status,JSON.stringify(result.body),'application/json')
+    }
+    if(req.method==='GET'&&path==='/company-bids'){
+      if(!loggedIn)return send(401,JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}),'application/json')
+      const result=awardStats.companyBids(new URL(req.url,origin).searchParams.get('bizno'),dataStore.snapshot().notices)
       return send(result.status,JSON.stringify(result.body),'application/json')
     }
     if(req.method==='GET'&&path==='/company-info'){

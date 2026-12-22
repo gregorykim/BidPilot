@@ -12,7 +12,7 @@
 | 낙찰 목록·개찰 결과 | `scripts/collect-awards.mjs`(자동 수집 `refresh.mjs` 뒤에도 실행) → `awards.cjs`, `award-results.cjs`; 화면 요약 `award-stats.cjs` | `data/cache/awards/<월요일>.json`(7일 창), `data/cache/awards/notices/<공고ID>.json`(예비가격·개찰순위) |
 | 수집 조정·호출 제한 | `collection-service.cjs`, `api-usage.cjs`, `cache.cjs` | 재시작 후 수집 필요/대기 판단·호출 기록 |
 | 상세 | `notice-details-service.cjs` → `details.cjs`, `notice-view.cjs` | 저장 상세 읽기와 보충 요청 분리 |
-| 회사·후보 | `company.js`, `company-registry.cjs`, `company-references.cjs`, `eligibility.js`, `recommendation-defaults.cjs` | 브라우저 프로필·공개 참고값 |
+| 회사·후보 | `company.js`, `company-registry.cjs`, `company-references.cjs`, `eligibility.js`, `recommendation-defaults.cjs`, `award-stats.cjs`(`/company-bids`) | 브라우저 프로필·공개 참고값·저장된 개찰 결과의 우리 투찰 |
 | LLM 검토·추천 | `analysis-service.cjs`, `review-context.cjs`, `review-prompt.cjs`, `analyze.cjs`, `recommendation-service.cjs` | `llm-config.cjs`, `knowledge.cjs`, `data/knowledge/` |
 | 첨부·견적 조정 | `estimate-service.cjs` → `attachment-store.cjs`, `document-parser.cjs`, `quantity.cjs` | `estimate.html`/`estimate.js`, manifest |
 | 문서 파서 | `scripts/parse_attachment.py`, `drawing_regions.py`, `drawing_layout.py` | 격자·PDF 좌표·시트/셀 출처 |

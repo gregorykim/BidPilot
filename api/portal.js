@@ -1,7 +1,8 @@
 const {createHmac,createHash,timingSafeEqual}=require('node:crypto')
 const {readFileSync}=require('node:fs')
 const {join}=require('node:path')
-const {readNotices}=require('../lib/data.cjs')
+const {readNotices,snapshot}=require('../lib/data.cjs')
+const {companyBids}=require('../lib/award-stats.cjs')
 const {analysisFor}=require('../lib/analysis-service.cjs')
 const {lookupCompany}=require('../lib/company-registry.cjs')
 const {companyReferences}=require('../lib/company-references.cjs')
@@ -58,6 +59,12 @@ module.exports=async function portal(req,res){
     if(!logged)return res.writeHead(401).end(JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}))
     if(req.headers.origin!=='https://'+req.headers.host)return res.writeHead(403).end(JSON.stringify({error:'요청 출처를 확인하세요.'}))
     const result=await noticeDetails(req.query?.id)
+    return res.writeHead(result.status).end(JSON.stringify(result.body))
+  }
+  if(op==='company-bids'&&req.method==='GET'){
+    res.setHeader('Content-Type','application/json; charset=utf-8')
+    if(!logged)return res.writeHead(401).end(JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}))
+    const result=companyBids(req.query?.bizno,snapshot().notices)
     return res.writeHead(result.status).end(JSON.stringify(result.body))
   }
   if(op==='company-references'&&req.method==='GET'){

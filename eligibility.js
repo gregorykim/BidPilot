@@ -135,7 +135,10 @@ function comparePriority(a,b){
 //  100억 원 이상은 A에 표준시장단가 90%가 더해지지만 기초금액 자료에 없으므로 계산하지 않는다.
 //  예정가격 100억 원 미만은 순공사원가×(예정가격/기초금액)(절상)×98%(절상) 미만 입찰도 탈락한다.
 const A_PARTS=[['npnInsrprm','국민연금'],['mrfnHealthInsrprm','건강보험'],['rtrfundNon','퇴직공제부금'],['odsnLngtrmrcprInsrprm','노인장기요양보험'],['sftyMngcst','산업안전보건관리비'],['sftyChckMngcst','안전관리비']]
-function bidFloor(notice){
+// 행안부 예규 393 제2장의1 별표 5·6·7(추정가격 10억 미만 지방 적격심사): 가격점수 = 배점 − 20×|90 − 투찰률|, 투찰률 90.25% 이상은 배점 − 5,
+// 통과 95점. 수행능력이 d점 모자라면 통과 투찰률이 [89.75 + 0.05d, 90.25 − 0.05d]%로 좁아진다(투찰률은 소수점 넷째 자리 비율로 반올림). d ≥ 5면 통과 불가.
+const LOCAL_QUALIFICATION=/적격심사제-추정가격이 (10억원 미만 4억원 이상|4억원 미만 2억원 이상|2억원 미만)인 입찰공사/
+function bidFloor(notice,{deficit=0}={}){
  const num=v=>v===undefined||v===null||String(v).trim()===''?null:Number(String(v).replace(/[,+%\s]/g,'')),rate=num(notice.lowerRate)
  const out={rate:Number.isFinite(rate)&&rate>=50&&rate<=100?rate:null}
  const rows=notice.details?.amounts?.rows||[]
@@ -151,8 +154,14 @@ function bidFloor(notice){
  if(parts.some(p=>!Number.isFinite(p.value)))return {...out,base,lo,hi,prices,net,netFloors,reason:'A값 항목 일부가 비어 있어 하한 금액을 계산하지 않았습니다.'}
  const a=parts.reduce((s,p)=>s+p.value,0),rateMilli=Math.round(out.rate*1000)
  // Integer-ish math so 원 단위 올림이 부동소수 오차로 1원 커지지 않게 한다.
- const floorAt=p=>Math.ceil(Math.round((p-a)*rateMilli)/100000+a-1e-9),floors=prices.map(floorAt)
- return {...out,base,lo,hi,prices,net,netFloors,useA,a,parts,floors,floorAt,smallContract:/소액수의/.test(notice.awardMethod||'')}
+ const at=milli=>p=>Math.ceil(Math.round((p-a)*milli)/100000+a-1e-9),standardAt=at(rateMilli)
+ const qualification=LOCAL_QUALIFICATION.test(notice.awardMethod||'')&&rateMilli===89745,d=qualification?Math.max(0,Math.round(Number(deficit)*10)/10||0):0
+ const common={...out,base,lo,hi,prices,net,netFloors,useA,a,parts,standardAt,qualification,deficit:d,smallContract:/소액수의/.test(notice.awardMethod||'')}
+ if(d>=5)return {...common,reason:'수행능력이 5점 이상 모자라면 가격점수를 만점 받아도 95점이 되지 않아 적격심사를 통과할 수 없습니다.'}
+ // 우리 회사 하한·상한(투찰 금액 B가 통과하는 범위). 상한은 그 금액까지 통과(포함)한다.
+ // 투찰률(%)은 0.01 단위이므로 필요한 최저·최고 투찰률을 그 단위로 올림·내림한 뒤 반올림 경계(±0.005%)로 바꾼다.
+ const shift=Math.round(50*d),floorAt=d>0?at(Math.ceil((89750+shift)/10)*10-5):standardAt,ceilAt=d>0?p=>at(Math.floor((90250-shift)/10)*10+5)(p)-1:null
+ return {...common,floors:prices.map(floorAt),floorAt,ceilAt,ceilings:ceilAt?prices.map(ceilAt):null}
 }
 // 예정가격 분포 모델(몬테카를로). 예정가격 = 복수예비가격 15개 중 추첨된 4개의 평균.
 // 2026-12-22 개찰 결과 43건에서 확인한 구조:
@@ -187,6 +196,31 @@ function simulate({lo,hi,runs=20000,seed=1}){
 }
 const quantile=(sorted,p)=>sorted[Math.min(sorted.length-1,Math.floor(p*sorted.length))]
 // 실제 예비가격 15개가 주어졌을 때 가능한 1,365개 조합 평균 중 실제 예정가격의 위치(추첨 무작위성 점검용).
+// 회사 입력값으로 수행능력 부족분을 대략 추정한다(별표 6·7, 실적제한 아닌 입찰만). 접근성·특별신인도·결격 감점은 반영하지 않는다.
+// 시공경험은 회사가 입력한 최근 3년 실적 합계를 해당 업종 실적으로 보고 실적인정기간 4년 이상 등급 기준을 쓴다. 참고 추정이며 적격심사 점수 확정이 아니다.
+function qualificationEstimate(notice,profile={},today=new Date().toISOString().slice(0,10)){
+ const m=String(notice.awardMethod||''),bracket=/4억원 미만 2억원 이상/.test(m)?6:/추정가격이 2억원 미만/.test(m)?7:null
+ if(!LOCAL_QUALIFICATION.test(m)||!bracket)return {deficit:null,reason:'행안부 적격심사 추정가격 4억 원 미만 공고만 추정합니다.'}
+ if(!/실적제한 아님/.test(m))return {deficit:null,reason:'실적제한 입찰은 평가기준규모 대비 10년 실적으로 평가해 추정하지 않습니다.'}
+ const general=/종합공사/.test(m),missing=[],parts=[],estimate=Number(notice.estimatedPrice),perf=Number(profile.performance3Years)
+ let experience=null
+ if(bracket===7&&estimate<8e7)experience=0
+ else if(String(profile.performance3Years??'')!==''&&perf>=0&&estimate>0){
+  const ratio=perf/estimate,grade=[.6,.5,.4,.3].findIndex(t=>ratio>=t),points=(general?[4.8,3.8,2.8,1.8,0.8]:[5,4,3,2,1])[grade<0?4:grade]
+  const full=general?4.8:5,scale=bracket===7?4/full:1
+  experience=Math.round((full-points)*scale*100)/100
+  parts.push('시공경험 −'+experience+'점 (최근 3년 실적이 추정가격의 '+Math.round(ratio*100)+'%)')
+ }else missing.push('최근 3년 실적 합계')
+ const rating=String(profile.creditRating||'').toUpperCase().replace(/[°O0]$/,'').trim(),valid=!profile.creditValidUntil||profile.creditValidUntil>=today
+ let management=null
+ if(rating&&valid){
+  // 회사채·기업신용평가 등급 기준(별표 6 신용평가 평점 × 5/10). 기업어음 B+·B°는 다른 행이라 쓰지 않는다.
+  const score=/^(AAA|AA[+-]?|A[+-]?|BBB[+-]?|BB\+?|A1|A2[+-]?|A3[+-]?)$/.test(rating)?5:rating==='BB-'?4.9:/^B[+-]?$/.test(rating)?4.8:/^(CCC|CC|C|D)/.test(rating)?3:null
+  if(score===null)missing.push('신용등급 형식('+rating+')');else{management=Math.round((5-score)*100)/100;parts.push('경영상태 −'+management+'점 (신용등급 '+rating+')')}
+ }else missing.push(rating?'유효한 신용등급(유효기간 지남)':'신용등급')
+ if(missing.length)return {deficit:null,parts,reason:'회사 정보에 '+missing.join(', ')+'이(가) 없어 추정하지 않았습니다.'}
+ return {deficit:Math.round((experience+management)*10)/10,parts,note:'접근성·특별신인도·결격 감점은 반영하지 않았습니다'+(bracket===7||general?' (접근성 점수를 받는다고 가정)':'')+'.'}
+}
 function drawPercentile(prices,planned){
  let below=0,equal=0,total=0
  for(let a=0;a<N;a++)for(let b=a+1;b<N;b++)for(let c=b+1;c<N;c++)for(let d=c+1;d<N;d++){const m=Math.floor((prices[a]+prices[b]+prices[c]+prices[d])/4);total++;if(m<planned)below++;else if(m===planned)equal++}
@@ -195,7 +229,7 @@ function drawPercentile(prices,planned){
 // 이 금액으로 썼을 때 하한 이상일 확률: 하한 금액은 예정가격이 오를수록 오르므로, 시뮬레이션 예정가격마다 하한을 계산해 센다.
 function passProbability(floor,amount,sim){
  if(!floor?.floorAt)return null
- let pass=0;for(const r of sim.ratios)if(floor.floorAt(Math.floor(floor.base*r/100))<=amount)pass++
+ let pass=0;for(const r of sim.ratios){const P=Math.floor(floor.base*r/100);if(floor.floorAt(P)<=amount&&(!floor.ceilAt||amount<=floor.ceilAt(P)))pass++}
  return pass/sim.ratios.length
 }
 function planSummary(floor,{runs=20000}={}){
@@ -217,21 +251,23 @@ function cdfFrom(quantiles){
 // 모의 예정가격마다 하한(F)과 예정가격(P)을 미리 계산해 둔다.
 function scenarios(floor,{runs=2000,seed=1}={}){
  const sim=simulate({lo:floor.lo,hi:floor.hi,runs,seed})
- return Array.from(sim.ratios,r=>{const P=Math.floor(floor.base*r/100);return {P,F:floor.floorAt(P)}})
+ // F: 경쟁 업체가 통과하는 하한(만점 가정), own·C: 우리 회사가 통과하는 하한·상한(수행능력 부족분 반영).
+ const std=floor.standardAt||floor.floorAt
+ return Array.from(sim.ratios,r=>{const P=Math.floor(floor.base*r/100),F=std(P);return {P,F,own:floor.floorAt(P),C:floor.ceilAt?Math.min(P,floor.ceilAt(P)):P}})
 }
 // 금액 B로 썼을 때 낙찰(가격 1순위) 확률: B가 하한 이상·예정가격 이하이고, 경쟁 N곳 중 [하한, B) 사이에 쓴 곳이 없을 확률.
-// 적격심사 통과(수행능력 점수)와 동일 금액 추첨은 반영하지 않는다.
+// 우리 회사 수행능력 부족분은 own·C로 반영한다. 경쟁 업체는 만점이라고 본다. 동일 금액 추첨은 반영하지 않는다.
 function winProbability(B,{cases,cdf,f0,bidders}){
  let sum=0
- for(const c of cases){if(B<c.F||B>c.P)continue;const q=Math.max(0,cdf(Math.min(B,c.P)/f0)-cdf(c.F/f0));sum+=Math.pow(1-q,bidders)}
+ for(const c of cases){if(B<(c.own??c.F)||B>(c.C??c.P))continue;const q=Math.max(0,cdf(Math.min(B,c.P)/f0)-cdf(c.F/f0));sum+=Math.pow(1-q,bidders)}
  return sum/cases.length
 }
 function winCurve(floor,{quantiles,bidders,runs=8000,points=121,seed=1}){
  if(!floor?.floorAt||!quantiles?.length||!(bidders>=0))return null
- const cases=scenarios(floor,{runs,seed}),cdf=cdfFrom(quantiles),f0=floor.floorAt(floor.base),F=cases.map(c=>c.F).sort((a,b)=>a-b)
+ const cases=scenarios(floor,{runs,seed}),cdf=cdfFrom(quantiles),f0=(floor.standardAt||floor.floorAt)(floor.base),F=cases.map(c=>c.own).sort((a,b)=>a-b)
  // 범위는 하한이 나올 수 있는 구간까지만 본다. 그보다 위는 2026-12-22 검증에서 예측 낙찰 31회 대 실제 0회로 모델이 맞지 않았다.
  const lo=F[0],hi=quantile(F,0.999),step=(hi-lo)/(points-1),ctx={cases,cdf,f0,bidders}
- const curve=Array.from({length:points},(_,i)=>{const amount=Math.round(lo+i*step);let pass=0;for(const c of cases)if(amount>=c.F&&amount<=c.P)pass++;return {amount,pass:pass/cases.length,win:winProbability(amount,ctx)}})
+ const curve=Array.from({length:points},(_,i)=>{const amount=Math.round(lo+i*step);let pass=0;for(const c of cases)if(amount>=c.own&&amount<=c.C)pass++;return {amount,pass:pass/cases.length,win:winProbability(amount,ctx)}})
  // 모의 추첨 잡음을 줄이려 낙찰 확률을 이웃 5점 이동평균으로 다듬고, 최고점도 다듬은 곡선에서 고른다.
  const smooth=curve.map((p,i)=>{const near=curve.slice(Math.max(0,i-2),i+3);return {...p,win:near.reduce((s,q)=>s+q.win,0)/near.length}})
  const best=smooth.reduce((a,b)=>b.win>a.win?b:a)
@@ -244,7 +280,7 @@ function winningAmountCdf(w,{cases,cdf,f0,bidders}){
  return sum/cases.length
 }
 const planPrice={simulate,reserves,quantile,drawPercentile,passProbability,summary:planSummary,rng,cdfFrom,scenarios,winProbability,winCurve,winningAmountCdf}
-const api={planPrice,bidFloor,assess,candidate,priority,comparePriority,isClosed,preparation,recommendationProfile}
+const api={planPrice,bidFloor,qualificationEstimate,assess,candidate,priority,comparePriority,isClosed,preparation,recommendationProfile}
 if(typeof module!=='undefined'&&module.exports)module.exports=api
 else root.BidEligibility=api
 })(typeof globalThis!=='undefined'?globalThis:this)

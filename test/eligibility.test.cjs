@@ -117,3 +117,28 @@ test('win curve: zero below every floor, more competitors lower the best chance,
  const top=planPrice.winningAmountCdf(Infinity,{...ctx,bidders:5});assert.ok(top>0.5&&top<=1)
  assert.ok(planPrice.winningAmountCdf(Infinity,{...ctx,bidders:500})>top)
 })
+
+test('bidFloor qualification deficit matches 예규 393 price score at the won boundary',()=>{
+ const {bidFloor}=require('../eligibility.js')
+ const M='적격심사제-추정가격이 4억원 미만 2억원 이상인 입찰공사(실적제한 아님, 전문공사)'
+ const notice=(method=M)=>({lowerRate:'89.745',awardMethod:method,details:{amounts:{rows:[{bssamt:'287654321',rsrvtnPrceRngBgnRate:'-2',rsrvtnPrceRngEndRate:'+2',bidPrceCalclAYn:'Y',npnInsrprm:'1234567',mrfnHealthInsrprm:'2345678',rtrfundNon:'345678',odsnLngtrmrcprInsrprm:'45678',sftyMngcst:'3456789',sftyChckMngcst:'0'}]}}})
+ // 예규 별표 6 가격점수: 비율은 소수점 다섯째 자리에서 반올림, 90.25% 이상 예정가격 이하는 85점, 최저 2점. 통과 95점.
+ const passes=(B,P,a,d)=>{if(B>P)return false;const r=Math.round((B-a)/(P-a)*1e4)/100,price=r>=90.25?85:Math.max(2,90-20*Math.abs(90-r));return 10-d+price>=95-1e-9}
+ const base=bidFloor(notice())
+ assert.deepEqual(bidFloor(notice(),{deficit:0}).floors,base.floors)
+ for(const d of [0.2,0.5,1,2.5,4.9]){
+  const f=bidFloor(notice(),{deficit:d})
+  for(const P of [f.prices[0]|0,Math.floor((f.prices[0]+f.prices[1])/2),f.prices[1]|0]){
+   const lo=f.floorAt(P),hi=f.ceilAt(P)
+   assert.ok(lo<=hi,'window '+d)
+   assert.ok(passes(lo,P,f.a,d)&&!passes(lo-1,P,f.a,d),'floor '+d)
+   assert.ok(passes(hi,P,f.a,d)&&!passes(hi+1,P,f.a,d),'ceiling '+d)
+   assert.equal(f.standardAt(P),base.floorAt(P))
+  }
+ }
+ assert.ok(!bidFloor(notice(),{deficit:5}).floorAt)
+ const other=bidFloor(notice('적격심사제-추정가격 3억원 미만 2억원 이상인 공사(전문공사)'),{deficit:2})
+ assert.equal(other.deficit,0);assert.equal(other.ceilAt,null);assert.deepEqual(other.floors,base.floors)
+ const small={...notice('소액수의견적'),lowerRate:'87.745'},sf=bidFloor(small,{deficit:2})
+ assert.equal(sf.floorAt,sf.standardAt) // 하한율이 다른 공고는 그 하한율 그대로
+})

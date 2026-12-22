@@ -7,6 +7,7 @@
 <main><h1>회사 정보와 입찰 검토 기준</h1><p>공식 조회 정보와 증빙을 보고 입력한 정보를 구분합니다. 입력값 일치는 참가 자격 확정을 뜻하지 않습니다.</p>
 <section class="card" aria-labelledby="official-title"><h2 id="official-title">1. 공식 정보 확인</h2><span class="badge" id="official-status">공식 조회 대기</span><p>공고 API의 참가 조건과 회사의 공식 등록정보를 구분합니다. 아래 값은 기존 참고 정보이며, 최신 기본정보와 등록업종은 조회 버튼으로 확인하세요. 사용자정보 서비스 활용 승인이 된 키를 사용합니다.</p><dl class="official"><dt>참고 회사명</dt><dd>(주)진현이엔지</dd><dt>참고 사업자번호</dt><dd>119-81-35103</dd><dt>참고 소재지</dt><dd>서울 강서구 · 상세 주소 미확인</dd><dt>자료 상태</dt><dd>기존 공개 업체·투찰 이력 참고 · 현재 등록정보 미검증</dd></dl><div class="actions"><button type="button" id="lookup-company">입력한 사업자번호로 공식 정보 조회</button></div><div id="official-result" role="status" aria-live="polite"></div><nav><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">나라장터에서 등록정보 확인 ↗</a><a href="https://www.data.go.kr/data/15129466/openapi.do" target="_blank" rel="noopener">업체 등록정보 API 안내 ↗</a></nav><p><small>필요한 자료: 경쟁입찰참가자격등록증, 면허·주력분야 증빙, 시공능력·실적 확인서, 신용평가서. 조회 성공 시 출처·조회시각·유효기간과 등록업종을 표시합니다. 조회 결과를 입력값에 자동 덮어쓰지 않습니다.</small></p></section>
 <section class="card" aria-labelledby="public-title"><h2 id="public-title">공개 자료로 채운 회사 참고값</h2><p>공식 협회 공시와 공개 사업 기록을 조사한 참고값입니다. 기준연도와 조사일을 확인하세요. 아래 값은 증빙 입력란과 별도로 보관하며 참가 자격 판정·LLM 입력에 사용하지 않습니다.</p><div id="public-references" role="status" aria-live="polite">공개 참고자료를 불러오는 중…</div></section>
+<section class="card" aria-labelledby="bids-title"><h2 id="bids-title">우리 회사 과거 투찰 복기</h2><p>이미 받아 둔 개찰 결과에서 위 사업자번호로 참가한 공고를 찾습니다. 외부 API를 새로 호출하지 않습니다. 결과를 받지 않은 공고는 참가했어도 나오지 않습니다.</p><div id="company-bids" role="status">사업자번호를 입력하면 확인합니다.</div></section>
 <form id="company-form">
 <section class="card"><h2>2. 증빙 기반 회사 정보 등록</h2><p>증빙을 보고 직접 입력하는 값입니다. 출처와 확인일이 없는 면허는 미확인으로 보관하며 매칭 근거로 사용하지 않습니다.</p><div class="grid">
 <label>회사명<input name="companyName" maxlength="120" required></label><label>사업자등록번호<input name="businessNumber" placeholder="119-81-35103" maxlength="12" inputmode="numeric" required></label>
@@ -14,7 +15,7 @@
 <label>참가 지역 대조용 소재지<input name="region" maxlength="100" placeholder="예: 서울특별시 강서구"></label><label>소재지·기본정보 확인일<input name="verifiedAt" type="date"></label>
 <label class="wide">기본정보 증빙명·문서번호<input name="registryProof" maxlength="300" placeholder="예: 경쟁입찰참가자격등록증 / 발급일·문서번호"></label>
 </div><h3>면허와 주력분야</h3><p><small>업종코드는 등록증에서 확인한 값을 입력하세요. 문서명·확인일·유효기간이 확인된 면허만 공고 대조에 사용합니다. 유효기간이 없는 면허는 아래 ‘만료일 없음’을 선택하세요.</small></p><div id="licenses"></div><button id="add-license" class="secondary" type="button">면허 추가</button></section>
-<section class="card"><h2>3. 실적·시공능력·경영상태</h2><p>이 값은 현재 참고 기록용이며, 적격심사 점수나 참가 자격을 자동 계산하지 않습니다.</p><div class="grid">
+<section class="card"><h2>3. 실적·시공능력·경영상태</h2><p>참가 자격은 자동 판정하지 않습니다. 최근 3년 실적 합계와 신용등급은 공고 상세에서 적격심사 수행능력 부족 점수를 추정하는 데만 씁니다(행안부 적격심사 추정가격 4억 원 미만, 참고 추정).</p><div class="grid">
 <label>실적 기준 업종<input name="performanceTrade" maxlength="120"></label><label>실적 기준연도<input name="performanceYear" type="number" min="1900" max="2200"></label>
 <label>최근 3년 실적 합계(원)<input name="performance3Years" type="number" min="0" step="1"></label><label>최근 5년 실적 합계(원)<input name="performance5Years" type="number" min="0" step="1"></label>
 <label>시공능력평가액(원)<input name="capacityAmount" type="number" min="0" step="1"></label><label>시공능력평가 기준연도<input name="capacityYear" type="number" min="1900" max="2200"></label>

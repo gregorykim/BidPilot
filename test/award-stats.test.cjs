@@ -34,3 +34,17 @@ test('list competition: method median with family fallback, probability only for
  assert.ok(Math.abs(stats.winAt(list.table,10)-0.1)<1e-12);assert.ok(stats.winAt(list.table,31.6)<0.1&&stats.winAt(list.table,31.6)>0.02)
  assert.equal(stats.winAt(list.table,5000),0.01);assert.equal(stats.winAt(null,10),null)
 })
+
+test('companyBids finds our bid in saved results only',()=>{
+ assert.equal(stats.companyBids('12-3',notices).status,400)
+ const dir=path.join(process.env.BIDPILOT_AWARDS_DIR,'notices');fs.mkdirSync(dir,{recursive:true})
+ fs.writeFileSync(path.join(dir,'N1-000.json'),JSON.stringify({id:'N1-000',plannedPrice:100000000,baseAmount:100000000,ranking:[
+  {opengRank:'1',prcbdrBizno:'9999999999',bidprcAmt:'90200000',rmrk:'정상'},{opengRank:'2',prcbdrBizno:'1234567890',bidprcAmt:'90300000',rmrk:'정상'}]}))
+ const r=stats.companyBids('123-45-67890',notices)
+ assert.equal(r.status,200)
+ assert.equal(r.body.bids.length,1)
+ const b=r.body.bids[0]
+ assert.equal(b.id,'N1-000');assert.equal(b.rank,2);assert.equal(b.won,false);assert.equal(b.overWinner,100000);assert.equal(b.ofBase,90.3)
+ assert.equal(b.floor,null) // 기초금액·A값 없는 테스트 공고: 탈락선을 지어내지 않는다
+ assert.deepEqual(stats.companyBids('1111111111',notices).body.bids,[])
+})
