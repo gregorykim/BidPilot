@@ -48,3 +48,16 @@ test('companyBids finds our bid in saved results only',()=>{
  assert.equal(b.floor,null) // 기초금액·A값 없는 테스트 공고: 탈락선을 지어내지 않는다
  assert.deepEqual(stats.companyBids('1111111111',notices).body.bids,[])
 })
+
+test('최저가낙찰제 university notices use the low-rate proxy group, others stay unknown',()=>{
+ const uni=(no,rt,ppl,org='가나대학교 산학협력단')=>({bidNtceNo:no,bidNtceOrd:'000',sucsfbidRate:String(rt),sucsfbidAmt:'1000',prtcptCnum:String(ppl),dminsttNm:org,rlOpengDt:'2026-11-03 10:00:00'})
+ fs.writeFileSync(path.join(process.env.BIDPILOT_AWARDS_DIR,'2026-11-02.json'),JSON.stringify({start:'2026-11-01T15:00:00.000Z',end:'2026-11-08T14:59:00.000Z',rows:[uni('U1',70,5),uni('U2',75,9),uni('U3',60,21),uni('U4',89.9,400),uni('U5',70,8,'다라시청')]}))
+ const list=stats.listCompetition(notices)
+ assert.equal(list.proxy.sample,3) // 85% 이상·대학 외 기관은 빠진다
+ assert.equal(list.proxy.bidders.median,9)
+ const lowest={org:'가나대학교',raw:{sucsfbidMthdNm:'최저가낙찰제-최저가낙찰자'}}
+ const c=stats.competitionFor(lowest,list)
+ assert.equal(c.bidders,9);assert.equal(c.win,null);assert.match(c.scope,/추정 분류/)
+ assert.equal(stats.competitionFor({...lowest,org:'다라시청'},list),null)
+ assert.equal(stats.competitionFor({org:'가나대학교',raw:{sucsfbidMthdNm:'제한적최저가(낙찰하한율)-제한적최저가(낙찰하한율)'}},list),null)
+})
