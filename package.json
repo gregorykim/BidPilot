@@ -16,6 +16,7 @@
     "verify:award-floor": "node --env-file-if-exists=.env scripts/verify-award-floor.mjs",
     "verify:plan-model": "node --env-file-if-exists=.env scripts/verify-plan-model.mjs",
     "verify:win-model": "node --env-file-if-exists=.env scripts/verify-win-model.mjs",
+    "verify:reserve-position": "node --env-file-if-exists=.env scripts/verify-reserve-position.mjs",
     "verify:pricing": "node --env-file-if-exists=.env scripts/verify-estimate-pricing.mjs"
   },
   "engines": {
