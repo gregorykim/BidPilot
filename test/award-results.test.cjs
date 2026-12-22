@@ -5,7 +5,7 @@ fs.mkdirSync(process.env.BIDPILOT_AWARDS_DIR,{recursive:true})
 const results=require('../lib/award-results.cjs'),awards=require('../lib/awards.cjs')
 const M='적격심사제-추정가격이 4억원 미만 2억원 이상인 입찰공사(실적제한 아님, 전문공사)'
 const notice=(no,type,method=M)=>({id:no+'-000',number:no,order:'000',title:no,type,raw:{sucsfbidMthdNm:method,sucsfbidLwltRate:'89.745'}})
-const notices=[notice('A1','기타'),notice('A2','기계설비'),notice('A3','소방','수의시담-수의시담'),notice('A4','소방','소액수의견적-소액수의견적(2인 이상 견적 제출)')]
+const notices=[notice('A1','기타'),notice('A6','기타','소액수의견적-소액수의견적(2인 이상 견적 제출)'),notice('A2','기계설비'),notice('A3','소방','수의시담-수의시담'),notice('A4','소방','소액수의견적-소액수의견적(2인 이상 견적 제출)'),notice('A5','기타','최저가낙찰제-최저가낙찰자')]
 fs.writeFileSync(path.join(process.env.BIDPILOT_AWARDS_DIR,'2026-12-14.json'),JSON.stringify({start:'2026-12-13T15:00:00.000Z',end:'2026-12-20T14:59:00.000Z',rows:notices.map((n,i)=>({bidNtceNo:n.number,bidNtceOrd:'000',sucsfbidRate:'90.1',sucsfbidAmt:'901',prtcptCnum:'3',rlOpengDt:'2026-12-1'+i}))}))
 const reply=items=>new Response(JSON.stringify({response:{header:{resultCode:'00'},body:{totalCount:items.length,items}}}),{status:200})
 const calls=[]
@@ -17,12 +17,13 @@ const fetcher=async url=>{const u=new URL(url),op=u.pathname.split('/').pop(),no
  return reply([{...base,bssamt:'1000'}])}
 const reader={notices,read:id=>({...notices.find(n=>n.id===id),detailToken:'t',details:id==='A4-000'?{amounts:{rows:[]}}:{}})}
 
-test('accumulates our trades first, marks empty results, fills base amount once, skips no-floor methods',async()=>{
- assert.deepEqual(results.candidates(notices).map(c=>c.id),['A2-000','A4-000','A1-000'])
+test('accumulates our trades first, marks empty results, fills base amount once, skips 수의시담, takes 최저가 without base amount',async()=>{
+ assert.deepEqual(results.candidates(notices).map(c=>c.id),['A2-000','A4-000','A1-000','A5-000','A6-000'])
  const done=await results.accumulate({key:'k',reader,fetcher})
- assert.deepEqual(done,{results:2,incomplete:1,amounts:1,stopped:''})
+ assert.deepEqual(done,{results:4,incomplete:1,amounts:2,stopped:''})
  assert.equal(awards.readResult('A2-000').incomplete,true)
  assert.ok(calls.includes('getBidPblancListInfoCnstwkBsisAmount02:A1'));assert.ok(!calls.some(c=>c.endsWith(':A3')))
+ assert.ok(calls.includes('getOpengResultListInfoOpengCompt:A5')&&!calls.includes('getBidPblancListInfoCnstwkBsisAmount02:A5'),'최저가: 순위는 받고 기초금액은 부르지 않는다')
  calls.length=0
  assert.deepEqual(await results.accumulate({key:'k',reader,fetcher}),{results:0,incomplete:0,amounts:0,stopped:''},'saved and recently-empty notices are not called again')
  assert.equal(calls.length,0)
