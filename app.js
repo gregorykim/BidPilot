@@ -71,15 +71,13 @@ function loadMyBids(){const no=String(profile.businessNumber||'').replaceAll('-'
 function glanceMarkup(n,state={}){
  const method=String(n.awardMethod||'').split('-')[0],f=floorFor(n),p=n.pastAwards,c=p?.competitors,group=p?.groups?.find(g=>g.count),typical=group?.bidders?.median??n.competition?.bidders
  const money=v=>v>=1e8?escape((v/1e8).toFixed(2))+'억 원':v>=1e4?'약 '+escape(Math.round(v/1e4).toLocaleString('ko-KR'))+'만 원':escape(Math.round(v).toLocaleString('ko-KR'))+'원'
- const won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원',pct=v=>escape((v*100).toFixed(v<0.1?1:0))+'%',items=[]
+ const won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원',pct=v=>escape((v*100).toFixed(v<0.1?1:0))+'%',share=v=>escape((v*100).toFixed(v<0.01?2:1))+'%',items=[]
  if(p?.self){const s=p.self;items.push('<b>이미 개찰된 공고입니다.</b> 1등은 '+won(s.amount)+'(예정가격의 '+escape(s.rate.toFixed(3))+'%)을 썼고, '+escape(Math.round(s.bidders||0).toLocaleString('ko-KR'))+'곳이 참가했습니다.'+(s.plannedExact&&f.standardAt?' 실제 예정가격 기준 탈락선(만점 가정)은 '+won(f.standardAt(s.plannedPrice))+'였습니다.':''))}
  const mine=myBids.get(n.id),gap=v=>v===null?'알 수 없음':won(Math.abs(v))+(v>=0?' 위':' 아래')
  if(mine)items.push('<b>우리 회사 투찰</b>: '+won(mine.amount)+' · '+(mine.won?'<b>1위</b>':mine.rank?escape(mine.rank)+'위':'순위 없음('+escape(mine.remark)+')')+' / '+escape(mine.bidders)+'곳. 1위보다 '+gap(mine.overWinner)+', 탈락선(만점 가정)보다 '+gap(mine.overFloor)+'였습니다.')
- let win=n.competition?.win??null
- if(typical&&f.floorAt&&c)win=winData(n,f,winBidders.get(n.id)??Math.round(typical)).best.win
  const proxy=n.competition?.proxy,pc=v=>escape(Number(v).toFixed(1))+'%'
  if(proxy)items.push('<b>경쟁</b> <small>(추정 분류)</small>: 대학·산학협력단 발주에서 낙찰률이 85% 미만인(하한 없는 방식으로 보이는) 과거 낙찰 '+escape(proxy.sample)+'건 기준 약 <b>'+escape(proxy.bidders.median)+'곳</b>이 참가했습니다(10~90%: '+escape(proxy.bidders.p10)+'~'+escape(proxy.bidders.p90)+'곳). 낙찰률은 예정가격 대비 중앙 '+pc(proxy.rate.median)+'(10~90%: '+pc(proxy.rate.p10)+'~'+pc(proxy.rate.p90)+')입니다. <small>낙찰 목록에 결정방법이 없어 발주처와 낙찰률로 고른 분류입니다. 85% 이상으로 끝난 최저가 공고는 빠져 낙찰률이 낮게 치우칠 수 있고, 1순위가 저가 심사 등으로 낙찰되지 않은 사례도 있습니다.</small>')
- else if(typical)items.push('<b>경쟁</b>: 비슷한 과거 공고 기준 약 <b>'+escape(Math.round(typical).toLocaleString('ko-KR'))+'곳</b>이 참가할 것으로 보입니다.'+(win!==null?' 이 정도면 가장 유리한 금액으로 써도 1등 확률은 <b>약 '+pct(win)+'</b>입니다.':''))
+ else if(typical)items.push('<b>경쟁</b>: 비슷한 과거 공고 기준 약 <b>'+escape(Math.round(typical).toLocaleString('ko-KR'))+'곳</b>이 참가할 것으로 보입니다. 공평하게 나누면 1등 몫은 <b>약 '+share(1/typical)+'</b>('+escape(Math.round(typical).toLocaleString('ko-KR'))+'곳 중 1곳)입니다.')
  else items.push('<b>경쟁</b>: 저장된 낙찰 결과에 '+(method?'<b>'+escape(method)+'</b> 방식 공고가 3건 미만이라':'같은 결정방법 공고가 없어')+' 참가 업체 수를 추정하지 않았습니다. 다른 결정방법의 참가 수는 크게 달라(예: 적격심사 중앙 약 460곳, 소액수의견적 약 54곳) 섞어 쓰지 않습니다.'+(/최저가/.test(method)?' 이 방식은 대학·산학협력단 등 발주 공고가 대부분이고, 공공 낙찰정보에서 결과가 거의 확인되지 않았습니다.':''))
  const qual=qualMarkup(n,f);if(qual)items.push(qual)
  // 기준 숫자: 낙찰하한율·A값·사정률(예정가격 ÷ 기초금액). 업체들이 흔히 쓰는 표현으로 같은 계산을 보여준다.
@@ -92,7 +90,7 @@ function glanceMarkup(n,state={}){
   }else parts.push('A값·사정률은 기초금액을 조회하면 계산합니다')
   const a=p?.assessment;if(a&&f.base)parts.push('개찰 '+escape(a.count)+'건의 실제 사정률은 중앙 '+r3(a.median)+'(10~90%: '+r3(a.p10)+' ~ '+r3(a.p90)+')')
   const s=p?.self;if(s?.plannedExact&&s.baseAmount)parts.push('<b>이 공고 실제 사정률 '+r3(s.plannedPrice/s.baseAmount*100)+'</b>, 1등 투찰금액은 기초금액의 '+r3(s.amount/s.baseAmount*100))
-  items.push('<b>기준 숫자</b>: '+parts.join(' · ')+'. <small>'+(f.base?'사정률이 1%p 바뀌면 탈락선은 약 '+money(f.base*0.01*f.rate/100)+'(기초금액 × 1% × 하한율) 움직입니다.':'')+' 사정률은 추첨으로 정해져 미리 알 수 없습니다(43건 검사에서 예측 단서 없음).</small>')
+  items.push('<b>기준 숫자</b>: '+parts.join(' · ')+'. <small>'+(f.base?'사정률이 1%p 바뀌면 탈락선은 '+money(f.base*0.01*f.rate/100)+'(기초금액 × 1% × 하한율) 움직입니다.':'')+' 사정률은 추첨으로 정해져 미리 알 수 없습니다(43건 검사에서 예측 단서 없음).</small>')
  }
  if(f.floors){
   const m=BidEligibility.planPrice.summary(f)
@@ -108,12 +106,11 @@ function glanceMarkup(n,state={}){
  items.push('<b>정리</b>: '+(proxy?'하한이 없어 가장 낮은 금액이 그대로 경쟁하는 방식이고 참가가 적은 편입니다. 과거 낙찰률은 참고만 하고, 우리 원가와 공고문의 저가 심사 조건으로 금액을 판단하세요.':crowded?'탈락선은 추첨으로 수백만 원 범위에서 움직이는데 1등은 탈락선에 수만 원 차이로 붙습니다. 금액을 정확히 맞추기는 어렵고, 경쟁이 적은 공고를 고르는 쪽이 확률을 더 크게 바꿉니다.':typical?'경쟁이 적은 편이라 탈락선 범위 안에서 어떤 금액을 쓰는지가 결과에 영향을 줍니다. 아래 "자세히 보기"의 낙찰 확률 곡선을 확인하세요.':(f.rate===null?'이 공고는 과거 자료로 계산할 수 있는 것이 없습니다. 공고문의 결정 방법과 조건을 직접 확인하세요.':'탈락선 범위와 공고문 조건을 함께 확인하세요.')))
  return '<div class="glance" role="region" aria-label="이 공고 한눈에"><h3>이 공고 한눈에</h3><ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul><p><small>과거 공개 개찰 결과와 모델로 만든 참고값입니다. 투찰 금액 추천이 아닙니다. 적격심사는 위에서 고른 수행능력 점수로만 계산하며 실제 심사 결과와 다를 수 있습니다.</small></p></div>'
 }
-// 목록 카드: 과거 같은 결정방법 공고의 참가업체 중앙값과 그 업체 수일 때 가격 1순위 최고 확률(서버 award-stats).
+// 목록 카드: 과거 같은 결정방법 공고의 참가업체 중앙값과 공평 몫(1/참가 수, 서버 award-stats). 모델 최고 확률은 낙관적이라 쓰지 않는다.
 function competeChip(n){
  const c=n.competition;if(!c?.bidders)return ''
- const win=c.win===null||c.win===undefined?'':' · 1순위 최고 '+escape((c.win*100).toFixed(c.win<0.1?1:0))+'%'
- const hot=c.win!==null&&c.win!==undefined&&c.win>=0.05
- return '<small class="compete'+(hot?' few':'')+'" title="'+escape(c.scope+' 과거 낙찰 '+c.sample+'건의 참가업체 중앙값. 확률은 그 업체 수일 때 가장 유리한 금액으로 써도 가격 1순위가 될 모델 확률(적격심사 통과 미반영, 투찰 금액 추천 아님).')+'">예상 참가 약 '+escape(Math.round(c.bidders).toLocaleString('ko-KR'))+'곳'+win+'</small>'
+ const fair=c.share?' · 1등 몫 약 '+escape((c.share*100).toFixed(c.share<0.01?2:1))+'%':''
+ return '<small class="compete'+(c.share>=0.05?' few':'')+'" title="'+escape(c.scope+' 과거 낙찰 '+c.sample+'건의 참가업체 중앙값. 1등 몫은 참가 업체가 똑같이 나눠 가질 때의 확률(1/참가 수)이며, 실제 결과는 금액 선택·적격심사 통과에 따라 다릅니다. 투찰 금액 추천이 아닙니다.')+'">예상 참가 약 '+escape(Math.round(c.bidders).toLocaleString('ko-KR'))+'곳'+fair+'</small>'
 }
 // 낙찰 확률 곡선(모델): 예정가격 모의 추첨 × 경쟁 업체 투찰 분포(서버가 개찰 결과로 만든 분위수). 투찰 금액 추천이 아니다.
 const winCache=new Map(),winBidders=new Map()
@@ -137,14 +134,15 @@ function winMarkup(n){
  const bx=X(w.best.amount),by=Y(w.best.win),anchor=bx>W-140?'end':'start'
  return '<h4>낙찰 확률 곡선 <small>(모델 · 투찰 금액 추천 아님)</small></h4>'
   +'<p><label>경쟁 업체 수 가정 <select data-action="win-bidders">'+options.map(k=>'<option value="'+k+'"'+(k===N?' selected':'')+'>'+k+'곳'+(typical&&k===Math.round(typical)?' (비슷한 공고 중앙값)':'')+'</option>').join('')+'</select></label></p>'
-  +'<p>참가 '+escape(N)+'곳이면 가장 높은 낙찰 확률은 <b>'+pct(w.best.win)+'</b> ('+won(w.best.amount)+'으로 쓸 때). <small>다른 가정: '+others+'</small></p>'
+  +'<p class="win-warn" role="note"><b>주의: 이 곡선은 실제보다 낙관적입니다.</b> 개찰 43건에서 곡선 최고점 금액으로 썼다면 모델은 1등 1.15회를 예측했지만 실제는 0회였고, 공평 몫(1/참가 수)으로도 0.60회입니다. 참가가 아주 많아도 최고점이 1% 아래로 내려가지 않는 것은 모델의 한계입니다. 최고점 금액을 투찰 금액으로 쓰지 마세요. 공평 몫은 '+escape(N)+'곳 기준 약 '+escape((100/N).toFixed(N>100?2:1))+'%입니다.</p>'
+  +'<p>참가 '+escape(N)+'곳일 때 모델 최고점은 '+pct(w.best.win)+' ('+won(w.best.amount)+'). <small>다른 가정: '+others+'</small></p>'
   +'<div class="win-wrap"><svg class="win-chart" data-key="'+escape(winKey(n,f,N))+'" data-l="'+L+'" data-r="'+R+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="투찰 금액별 낙찰 확률. 최고 '+pct(w.best.win)+' ('+won(w.best.amount)+')">'
   +yt.map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="grid"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="tick">'+pct(v)+'</text>').join('')
   +xt.map((v,i)=>'<text x="'+X(v).toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+(i===0?'start':i===xt.length-1?'end':'middle')+'" class="tick">'+short(v)+'</text>').join('')
-  +'<path d="'+path+'" class="line"/><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="5" class="best"/><text x="'+(bx+(anchor==='end'?-9:9)).toFixed(1)+'" y="'+(by-8).toFixed(1)+'" text-anchor="'+anchor+'" class="label">최고 '+pct(w.best.win)+'</text>'
+  +'<path d="'+path+'" class="line"/><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="5" class="best"/><text x="'+(bx+(anchor==='end'?-9:9)).toFixed(1)+'" y="'+(by-8).toFixed(1)+'" text-anchor="'+anchor+'" class="label">모델 최고 '+pct(w.best.win)+'</text>'
   +'<line class="cross" y1="'+T+'" y2="'+(H-B)+'" x1="0" x2="0" visibility="hidden"/></svg><div class="win-tip" hidden></div></div>'
   +'<details><summary>표로 보기</summary><table class="gap-table"><thead><tr><th>투찰 금액</th><th>하한 통과 확률</th><th>낙찰 확률</th></tr></thead><tbody>'+w.curve.filter((_,i)=>i%10===0||w.curve[i]===w.best).map(p=>'<tr'+(p===w.best?' class="on"':'')+'><td>'+won(p.amount)+'</td><td>'+pct(p.pass)+'</td><td>'+pct(p.win)+'</td></tr>').join('')+'</tbody></table></details>'
-  +'<p><small>예정가격을 '+escape(w.runs.toLocaleString('ko-KR'))+'번 모의 추첨하고, 경쟁 업체가 과거 개찰 '+escape(c.notices)+'건의 투찰 '+escape(c.bids.toLocaleString('ko-KR'))+'건과 같은 분포(기초금액 기준 하한 대비 비율)로 서로 독립적으로 쓴다고 가정한 가격 1순위 확률입니다. 적격심사는 위 요약 상자에서 고른 우리 회사 수행능력 점수만 반영하고 경쟁 업체는 만점으로 봅니다. 동일 금액 추첨은 반영하지 않습니다. 참가가 많을수록 어떤 금액도 확률이 1% 안팎이라, 금액보다 경쟁이 적은 공고를 고르는 데 더 쓸모 있습니다. 2026-12-22 검증(공고 하나씩 뺀 43건): 실제 낙찰금액이 모델 10~90% 범위에 40건, 곡선 전체 예측 낙찰 72회 대비 실제 61회로 다소 낙관적입니다. 경쟁이 적을 때 곡선 오른쪽 끝 값은 특히 낙관적일 수 있습니다.</small></p>'
+  +'<p><small>예정가격을 '+escape(w.runs.toLocaleString('ko-KR'))+'번 모의 추첨하고, 경쟁 업체가 과거 개찰 '+escape(c.notices)+'건의 투찰 '+escape(c.bids.toLocaleString('ko-KR'))+'건과 같은 분포(기초금액 기준 하한 대비 비율)로 서로 독립적으로 쓴다고 가정한 가격 1순위 확률입니다. 적격심사는 위 요약 상자에서 고른 우리 회사 수행능력 점수만 반영하고 경쟁 업체는 만점으로 봅니다. 동일 금액 추첨은 반영하지 않습니다. 참가가 많아도 모델 확률이 1% 안팎에서 내려가지 않는 한계가 있어 실제보다 높게 나옵니다. 금액보다 경쟁이 적은 공고를 고르는 데 쓰세요. 2026-12-22 검증(공고 하나씩 뺀 43건): 실제 낙찰금액이 모델 10~90% 범위에 40건, 곡선 전체 예측 낙찰 72회 대비 실제 61회로 다소 낙관적입니다. 경쟁이 적을 때 곡선 오른쪽 끝 값은 특히 낙관적일 수 있습니다.</small></p>'
 }
 // 저장된 낙찰 목록 요약(서버 award-stats). 실제 결과 참고용이며 투찰 금액 추천이 아니다.
 function awardsMarkup(n){
@@ -256,7 +254,7 @@ function render(){
   const rows=data.filter(n=>(s!==6||aiRanking?.rankings.some(r=>r.id===n.id))&&(s!==4||BidEligibility.candidate(n,matchingProfile()).include)&&($('show-closed').checked||!BidEligibility.isClosed(n))&&(tab==='전체'||(tab==='우리 회사 후보'?BidEligibility.candidate(n,matchingProfile()).include:tab==='관심'?saved.has(n.id):tab===n.type))&&(!state||(reviews[n.id]?.status||'미검토')===state)&&[n.id,n.title,n.org,n.type].join(' ').toLowerCase().includes(q))
   const listingRanks=new Map(rows.map(n=>[n.id,BidEligibility.candidate(n,matchingProfile())]))
   const priorities=new Map(s===4?rows.map(n=>[n.id,BidEligibility.priority(n,matchingProfile())]):[])
-  rows.sort((a,b)=>s===7?((b.competition?.win??-1)-(a.competition?.win??-1)||(Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity)):s===6?(BidEligibility.preparation(a,profile).tier-BidEligibility.preparation(b,profile).tier||aiRanking.rankings.findIndex(r=>r.id===a.id)-aiRanking.rankings.findIndex(r=>r.id===b.id)):s===5?(BidEligibility.comparePriority({key:listingRanks.get(a.id).rank||[Infinity]},{key:listingRanks.get(b.id).rank||[Infinity]})||a.id.localeCompare(b.id)):s===4?(BidEligibility.comparePriority(priorities.get(a.id),priorities.get(b.id))||a.id.localeCompare(b.id)):s===3?BidEligibility.assess(b,profile).score-BidEligibility.assess(a,profile).score:s?(a.price??-1)-(b.price??-1):((Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity)))
+  rows.sort((a,b)=>s===7?((b.competition?.share??-1)-(a.competition?.share??-1)||(Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity)):s===6?(BidEligibility.preparation(a,profile).tier-BidEligibility.preparation(b,profile).tier||aiRanking.rankings.findIndex(r=>r.id===a.id)-aiRanking.rankings.findIndex(r=>r.id===b.id)):s===5?(BidEligibility.comparePriority({key:listingRanks.get(a.id).rank||[Infinity]},{key:listingRanks.get(b.id).rank||[Infinity]})||a.id.localeCompare(b.id)):s===4?(BidEligibility.comparePriority(priorities.get(a.id),priorities.get(b.id))||a.id.localeCompare(b.id)):s===3?BidEligibility.assess(b,profile).score-BidEligibility.assess(a,profile).score:s?(a.price??-1)-(b.price??-1):((Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity)))
   if(s===1)rows.reverse()
   const visible=tab==='우리 회사 후보'?rows.slice(0,candidateLimit):rows
   $('more-candidates').hidden=visible.length>=rows.length

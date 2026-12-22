@@ -25,14 +25,14 @@ test('floor gaps buckets only notices with saved opening results and a computabl
  assert.deepEqual(r.floorGaps.map(b=>b.label),['50곳 미만','50~200곳','200~500곳','500곳 이상'])
 })
 
-test('list competition: method median with family fallback, probability only for methods with a floor rate',()=>{
- const list={exact:new Map([[M,{bidders:400,sample:5}],['수의시담-수의시담',{bidders:1,sample:9}]]),family:new Map([['적격심사제',{bidders:300,sample:20}]]),table:[[1,0.5],[10,0.1],[100,0.02],[1000,0.01]]}
- assert.deepEqual(stats.competitionFor(notices[0],list),{bidders:400,sample:5,scope:'같은 결정방법·구간',win:stats.winAt(list.table,400)})
+test('list competition: method median with family fallback and fair share 1/N',()=>{
+ const list={exact:new Map([[M,{bidders:400,sample:5}],['수의시담-수의시담',{bidders:1,sample:9}]]),family:new Map([['적격심사제',{bidders:300,sample:20}]])}
+ assert.deepEqual(stats.competitionFor(notices[0],list),{bidders:400,sample:5,scope:'같은 결정방법·구간',share:1/400})
  assert.equal(stats.competitionFor(notices[2],list).scope,'같은 결정방법 계열')
- assert.equal(stats.competitionFor({raw:{sucsfbidMthdNm:'수의시담-수의시담'}},list).win,null)
+ assert.equal(stats.competitionFor(notices[2],list).share,1/300)
+ assert.equal(stats.competitionFor({raw:{sucsfbidMthdNm:'수의시담-수의시담'}},list).share,null) // 협상 방식은 공평 몫 없음
  assert.equal(stats.competitionFor({raw:{sucsfbidMthdNm:'기타'}},list),null)
- assert.ok(Math.abs(stats.winAt(list.table,10)-0.1)<1e-12);assert.ok(stats.winAt(list.table,31.6)<0.1&&stats.winAt(list.table,31.6)>0.02)
- assert.equal(stats.winAt(list.table,5000),0.01);assert.equal(stats.winAt(null,10),null)
+ assert.equal('table' in stats.listCompetition(notices),false) // 낙관적인 모델 최고 확률 표는 목록에 쓰지 않는다
 })
 
 test('companyBids finds our bid in saved results only',()=>{
@@ -57,7 +57,7 @@ test('최저가낙찰제 university notices use the low-rate proxy group, others
  assert.equal(list.proxy.bidders.median,9)
  const lowest={org:'가나대학교',raw:{sucsfbidMthdNm:'최저가낙찰제-최저가낙찰자'}}
  const c=stats.competitionFor(lowest,list)
- assert.equal(c.bidders,9);assert.equal(c.win,null);assert.match(c.scope,/추정 분류/)
+ assert.equal(c.bidders,9);assert.equal(c.share,1/9);assert.match(c.scope,/추정 분류/)
  assert.equal(stats.competitionFor({...lowest,org:'다라시청'},list),null)
  assert.equal(stats.competitionFor({org:'가나대학교',raw:{sucsfbidMthdNm:'제한적최저가(낙찰하한율)-제한적최저가(낙찰하한율)'}},list),null)
 })
