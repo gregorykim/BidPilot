@@ -68,7 +68,7 @@ function qualMarkup(n,f){
 // 우리 회사가 참가한 개찰 결과(저장값만, 외부 호출 없음). 실패해도 화면은 그대로 둔다.
 function loadMyBids(){const no=String(profile.businessNumber||'').replaceAll('-','');if(!/^\d{10}$/.test(no))return;fetch('/company-bids?'+new URLSearchParams({bizno:no}),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(p=>{myBids.clear();for(const b of p?.bids||[])myBids.set(b.id,b)}).catch(()=>{})}
 function glanceMarkup(n,state={}){
- const f=floorFor(n),p=n.pastAwards,c=p?.competitors,group=p?.groups?.find(g=>g.count),typical=group?.bidders?.median??n.competition?.bidders
+ const method=String(n.awardMethod||'').split('-')[0],f=floorFor(n),p=n.pastAwards,c=p?.competitors,group=p?.groups?.find(g=>g.count),typical=group?.bidders?.median??n.competition?.bidders
  const money=v=>v>=1e8?escape((v/1e8).toFixed(2))+'억 원':v>=1e4?'약 '+escape(Math.round(v/1e4).toLocaleString('ko-KR'))+'만 원':escape(Math.round(v).toLocaleString('ko-KR'))+'원'
  const won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원',pct=v=>escape((v*100).toFixed(v<0.1?1:0))+'%',items=[]
  if(p?.self){const s=p.self;items.push('<b>이미 개찰된 공고입니다.</b> 1등은 '+won(s.amount)+'(예정가격의 '+escape(s.rate.toFixed(3))+'%)을 썼고, '+escape(Math.round(s.bidders||0).toLocaleString('ko-KR'))+'곳이 참가했습니다.'+(s.plannedExact&&f.standardAt?' 실제 예정가격 기준 탈락선(만점 가정)은 '+won(f.standardAt(s.plannedPrice))+'였습니다.':''))}
@@ -77,18 +77,20 @@ function glanceMarkup(n,state={}){
  let win=n.competition?.win??null
  if(typical&&f.floorAt&&c)win=winData(n,f,winBidders.get(n.id)??Math.round(typical)).best.win
  if(typical)items.push('<b>경쟁</b>: 비슷한 과거 공고 기준 약 <b>'+escape(Math.round(typical).toLocaleString('ko-KR'))+'곳</b>이 참가할 것으로 보입니다.'+(win!==null?' 이 정도면 가장 유리한 금액으로 써도 1등 확률은 <b>약 '+pct(win)+'</b>입니다.':''))
- else items.push('<b>경쟁</b>: 비슷한 과거 공고 자료가 없어 참가 업체 수를 추정하지 못했습니다.')
+ else items.push('<b>경쟁</b>: 저장된 낙찰 결과에 '+(method?'<b>'+escape(method)+'</b> 방식 공고가 3건 미만이라':'같은 결정방법 공고가 없어')+' 참가 업체 수를 추정하지 않았습니다. 다른 결정방법의 참가 수는 크게 달라(예: 적격심사 중앙 약 460곳, 소액수의견적 약 54곳) 섞어 쓰지 않습니다.'+(/최저가/.test(method)?' 이 방식은 대학·산학협력단 등 발주 공고가 대부분이고, 공공 낙찰정보에서 결과가 거의 확인되지 않았습니다.':''))
  const qual=qualMarkup(n,f);if(qual)items.push(qual)
  if(f.floors){
   const m=BidEligibility.planPrice.summary(f)
   items.push('<b>탈락선</b>(이보다 낮게 쓰면 탈락'+(f.deficit?', 우리 회사 수행능력 −'+escape(Math.round(f.deficit*100)/100)+'점 기준':'')+'): 예정가격 추첨에 따라 <b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b> 사이에서 정해집니다 ('+money(f.floors[1]-f.floors[0])+' 폭).'+(m?.floors?' 대부분(80%)은 '+won(m.floors[0])+' ~ '+won(m.floors[2])+'입니다. 분포의 가운데는 약 '+won(m.floors[1])+'이지만 실제 탈락선은 보통 이 값에서 ±100만 원 안팎 벗어납니다(개찰 43건 중앙 95만 원, 예정가격의 0.45%). <b>이 값을 투찰 금액으로 쓰면 안 됩니다.</b> 43건에서 이 값으로 썼다면 1순위 0건, 하한 미달 17건이었습니다.':''))
   if(f.ceilings)items.push('<b>상한선</b>(이보다 높게 써도 탈락): 수행능력이 모자라면 가격점수를 더 받아야 해서, 예정가격 추첨에 따라 <b>'+won(f.ceilings[0])+' ~ '+won(f.ceilings[1])+'</b>보다 높게 쓰면 95점이 안 됩니다. 통과 폭은 예정가격의 약 '+escape(((f.ceilings[0]-f.floors[0])/f.prices[0]*100).toFixed(2))+'%뿐입니다.')
- }else if(f.rate===null)items.push('<b>탈락선</b>: 이 공고는 낙찰하한율 정보가 없습니다(수의시담 등). 결정 방법은 공고문에서 확인하세요.')
+ }else if(f.rate===null)items.push('<b>탈락선</b>: '+(/^최저가낙찰제/.test(n.awardMethod||'')?'최저가낙찰제라 낙찰하한율이 없습니다. 예정가격 이하에서 가장 낮게 쓴 업체가 낙찰자가 되므로 하한 금액을 계산하지 않습니다. 공고문의 별도 조건(저가 심사 등)을 확인하세요.'
+  :/종합심사|종합평가|일괄입찰|기술제안/.test(n.awardMethod||'')?'가격 외 항목을 함께 평가해 낙찰자를 정하는 방식('+escape(method)+')이라 하한 금액을 계산하지 않습니다.'
+  :'낙찰하한율이 제공되지 않았습니다'+(method?' (결정방법: '+escape(method)+')':'')+'. 공고문에서 결정 방법을 확인하세요.'))
  else items.push('<b>탈락선</b>: '+escape(f.reason||'계산하지 못했습니다.')+(/조회하지/.test(f.reason||'')?' <button type="button" data-action="refresh-detail" '+(state.loading?'disabled':'')+'>'+(state.loading?'조회 중…':'기초금액 조회하기')+'</button> 조회하면 원 단위로 계산합니다.':''))
  const bucket=p?.floorGaps?.find(b=>b.count&&typical>=b.lo&&typical<(b.hi??Infinity))
  if(bucket||group?.rate?.median)items.push('<b>과거 1등</b>: '+(bucket?'비슷한 규모('+escape(bucket.label)+') 공고에서 1등은 탈락선보다 보통 <b>'+money(bucket.gap.median)+'</b> 위에 썼습니다'+(bucket.count<10?' (표본 '+escape(bucket.count)+'건)':'')+'. ':'')+(group?.rate?.median?'예정가격 대비로는 보통 '+escape(group.rate.median.toFixed(3))+'%입니다.':''))
  const crowded=typical>=50
- items.push('<b>정리</b>: '+(crowded?'탈락선은 추첨으로 수백만 원 범위에서 움직이는데 1등은 탈락선에 수만 원 차이로 붙습니다. 금액을 정확히 맞추기는 어렵고, 경쟁이 적은 공고를 고르는 쪽이 확률을 더 크게 바꿉니다.':typical?'경쟁이 적은 편이라 탈락선 범위 안에서 어떤 금액을 쓰는지가 결과에 영향을 줍니다. 아래 "자세히 보기"의 낙찰 확률 곡선을 확인하세요.':'탈락선 범위와 공고문 조건을 함께 확인하세요.'))
+ items.push('<b>정리</b>: '+(crowded?'탈락선은 추첨으로 수백만 원 범위에서 움직이는데 1등은 탈락선에 수만 원 차이로 붙습니다. 금액을 정확히 맞추기는 어렵고, 경쟁이 적은 공고를 고르는 쪽이 확률을 더 크게 바꿉니다.':typical?'경쟁이 적은 편이라 탈락선 범위 안에서 어떤 금액을 쓰는지가 결과에 영향을 줍니다. 아래 "자세히 보기"의 낙찰 확률 곡선을 확인하세요.':(f.rate===null?'이 공고는 과거 자료로 계산할 수 있는 것이 없습니다. 공고문의 결정 방법과 조건을 직접 확인하세요.':'탈락선 범위와 공고문 조건을 함께 확인하세요.')))
  return '<div class="glance" role="region" aria-label="이 공고 한눈에"><h3>이 공고 한눈에</h3><ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul><p><small>과거 공개 개찰 결과와 모델로 만든 참고값입니다. 투찰 금액 추천이 아닙니다. 적격심사는 위에서 고른 수행능력 점수로만 계산하며 실제 심사 결과와 다를 수 있습니다.</small></p></div>'
 }
 // 목록 카드: 과거 같은 결정방법 공고의 참가업체 중앙값과 그 업체 수일 때 가격 1순위 최고 확률(서버 award-stats).
