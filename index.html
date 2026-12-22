@@ -73,7 +73,7 @@ if(location.protocol==='file:'){
       document.querySelector('form').action='/setup'
     }else if(Array.isArray(companies)){
       // 회사 목록을 주는 로컬 서버만 회사 선택을 보여준다(Vercel 배포는 비밀번호 하나).
-      const select=document.querySelector('#company'),last=localStorage.getItem('bpLastCompany')
+      const select=document.querySelector('#company'),last=location.pathname==='/admin'?'admin':localStorage.getItem('bpLastCompany')
       for(const c of [...companies,{id:'admin',name:'관리자'}])select.add(new Option(c.name,c.id,false,c.id===last))
       document.querySelector('#company-field').hidden=false
       select.onchange=()=>{try{localStorage.setItem('bpLastCompany',select.value)}catch{}}

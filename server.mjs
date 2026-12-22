@@ -61,7 +61,8 @@ async function handle(req,res,current){{
       return send(result.status,JSON.stringify(result.body),'application/json')
     }
     if(path==='/admin'||path.startsWith('/admin/')){
-      if(!admin)return path==='/admin'&&req.method==='GET'?redirect():send(401,JSON.stringify({error:'관리자 로그인이 필요합니다.'}),'application/json')
+      // 회사로 로그인한 채 /admin을 열어도 관리자 로그인 화면을 보여 준다(조용히 목록으로 돌려보내지 않음).
+      if(!admin)return path==='/admin'&&req.method==='GET'?send(200,readFileSync(new URL('index.html',import.meta.url)),'text/html'):send(401,JSON.stringify({error:'관리자 로그인이 필요합니다.'}),'application/json')
       if(req.method==='GET'&&path==='/admin')return send(200,readFileSync(new URL('admin.html',import.meta.url)),'text/html')
       if(req.method==='GET'&&path==='/admin/companies')return send(200,JSON.stringify({companies:tenants.adminList()}),'application/json')
       if(req.method!=='POST'||!allowedOrigins.includes(req.headers.origin))return send(403)

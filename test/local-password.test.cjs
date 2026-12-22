@@ -90,6 +90,7 @@ test('관리자 설정, 회사 선택 로그인, 외부 origin 검증, Secure �
   r=response();await handler(request('GET','/notices',undefined,'',adminCookie),r);assert.equal(r.status,401)
   r=response();await handler(request('GET','/',undefined,'',adminCookie),r);assert.equal(r.headers.Location,'/admin')
   r=response();await handler(request('GET','/admin/companies',undefined,'',cookie),r);assert.equal(r.status,401,'회사 세션은 관리자 아님')
+  r=response();await handler(request('GET','/admin',undefined,'',cookie),r);assert.equal(r.status,200);assert.match(r.body.toString(),/action="\/login"/,'회사 세션으로 /admin을 열면 관리자 로그인 화면')
   r=response();await handler(request('GET','/admin/companies',undefined,'',adminCookie),r);assert.equal(JSON.parse(r.body).companies[0].sameAsAdmin,true)
   const add=JSON.stringify({action:'add',businessNumber:'123-45-67890',name:'다른회사',region:'부산',password:'b'})
   r=response();await handler(request('POST','/admin/companies','https://evil.example',add,adminCookie),r);assert.equal(r.status,403)
