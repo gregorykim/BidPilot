@@ -1,5 +1,5 @@
 {
-  "version": "materials-2026-12-21.1",
+  "version": "materials-2026-12-21.3",
   "checkedAt": "2026-12-21",
   "sources": {
     "yongsan2026": {
@@ -54,6 +54,24 @@
         "shipping": "1개 주문시 10,000원",
         "availability": "구매 버튼 표시. 재고·대량공급 보장 아님"
       }
+    },
+    "pps-perd-2026h2": {
+      "title": "조달청 정기자재단가(시설공통자재) · 2026-11-20 발표",
+      "publisher": "조달청 · 공사원가통합관리시스템 표준공사코드 > 명칭조회 > 정기자재단가",
+      "year": 2026,
+      "yearBasis": "발표일 2026-11-20 · 비고 \"26년 하반기 공통자재\"",
+      "yearLabel": "조달청 2026-11-20 발표 (26년 하반기)",
+      "priceYear": null,
+      "checkedAt": "2026-12-21",
+      "validFrom": "2026-11-20",
+      "validTo": "2026-12-31",
+      "url": "https://npccs.g2b.go.kr:8785/pccos/item/perdMtrl/perdMtrlForm.do",
+      "sha256": "67017d06cab6bc39da3f47211da67670a4e75fca4ef7a66eacc628e00e2dea38",
+      "file": "pps-perd-2026-11-20.json",
+      "kind": "공공 공사비 산정용 공식 자재 조사가격",
+      "taxBasis": "unknown",
+      "taxEvidence": "재료비단가 열만 제공되며 VAT 포함/별도 문구를 공식 화면·안내에서 확인하지 못함. 세금 기준 미확인 참고금액으로 별도 표시.",
+      "download": "POST getPerdMtrlList.do, rsce_uprc_rvsn_no=1020260036 (6,052행 JSON, 삭제 표시 24행 제외)"
     }
   },
   "rates": [
@@ -179,6 +197,443 @@
         "부가세"
       ],
       "note": "VCTF·2심·1.5SQ 정확 일치. 100m 롤 가격을 m로 환산한 소요량 기준. 롤 올림 구매금액은 별도 표시하며 제조사 지정·KS 승인·현장 적용성은 직원 확인 필요."
+    },
+    {
+      "id": "pps-hi-conduit-16",
+      "match": {
+        "names": [
+          "경질비닐전선관"
+        ],
+        "specs": [
+          "HI 16 mm"
+        ],
+        "unit": "M"
+      },
+      "packQuantity": 1,
+      "packPrice": 345,
+      "packLabel": "m",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3913170610034965 · 경질비닐전선관, HI 16 mm · m · 재료비단가",
+      "code": "3913170610034965",
+      "mapping": "품명·규격 동일 (공백만 다름)",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-sts-k-15",
+      "match": {
+        "names": [
+          "일반배관용 스테인리스 강관"
+        ],
+        "specs": [
+          "SUS관 (K-TYPE), D15"
+        ],
+        "unit": "M"
+      },
+      "packQuantity": 1,
+      "packPrice": 1790,
+      "packLabel": "m",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 4014211720108256 · 일반배관용스테인리스강관, K형, Φ15mm · m · 재료비단가",
+      "code": "4014211720108256",
+      "mapping": "K-TYPE = K형, D15 = Φ15mm 숫자 그대로 (외경↔호칭 환산 없음)",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-sts-k-20",
+      "match": {
+        "names": [
+          "일반배관용 스테인리스 강관"
+        ],
+        "specs": [
+          "SUS관 (K-TYPE), D20"
+        ],
+        "unit": "M"
+      },
+      "packQuantity": 1,
+      "packPrice": 2970,
+      "packLabel": "m",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 4014211720108257 · 일반배관용스테인리스강관, K형, Φ20mm · m · 재료비단가",
+      "code": "4014211720108257",
+      "mapping": "K-TYPE = K형, D20 = Φ20mm 숫자 그대로 (외경↔호칭 환산 없음)",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-sts-k-25",
+      "match": {
+        "names": [
+          "일반배관용 스테인리스 강관"
+        ],
+        "specs": [
+          "SUS관 (K-TYPE), D25"
+        ],
+        "unit": "M"
+      },
+      "packQuantity": 1,
+      "packPrice": 3770,
+      "packLabel": "m",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 4014211720108258 · 일반배관용스테인리스강관, K형, Φ25mm · m · 재료비단가",
+      "code": "4014211720108258",
+      "mapping": "K-TYPE = K형, D25 = Φ25mm 숫자 그대로 (외경↔호칭 환산 없음)",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-sts-k-32",
+      "match": {
+        "names": [
+          "일반배관용 스테인리스 강관"
+        ],
+        "specs": [
+          "SUS관 (K-TYPE), D32"
+        ],
+        "unit": "M"
+      },
+      "packQuantity": 1,
+      "packPrice": 5280,
+      "packLabel": "m",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 4014211720108259 · 일반배관용스테인리스강관, K형, Φ32mm · m · 재료비단가",
+      "code": "4014211720108259",
+      "mapping": "K-TYPE = K형, D32 = Φ32mm 숫자 그대로 (외경↔호칭 환산 없음)",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-u-bolt-insulated-25",
+      "match": {
+        "names": [
+          "U자형볼트"
+        ],
+        "specs": [
+          "절연, Φ25"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 850,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3116161620134828 · U볼트, 절연, Φ25mm · 개 · 재료비단가",
+      "code": "3116161620134828",
+      "mapping": "U자형볼트 = U볼트 명칭 표기 차이. 너트 별도 표기 품목(U자형볼트/너트)은 포함하지 않음",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-u-bolt-insulated-65",
+      "match": {
+        "names": [
+          "U자형볼트"
+        ],
+        "specs": [
+          "절연, Φ65"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 1430,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3116161620134832 · U볼트, 절연, Φ65mm · 개 · 재료비단가",
+      "code": "3116161620134832",
+      "mapping": "U자형볼트 = U볼트 명칭 표기 차이. 너트 별도 표기 품목(U자형볼트/너트)은 포함하지 않음",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-u-bolt-insulated-80",
+      "match": {
+        "names": [
+          "U자형볼트"
+        ],
+        "specs": [
+          "절연, Φ80"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 1590,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3116161620134833 · U볼트, 절연, Φ80mm · 개 · 재료비단가",
+      "code": "3116161620134833",
+      "mapping": "U자형볼트 = U볼트 명칭 표기 차이. 너트 별도 표기 품목(U자형볼트/너트)은 포함하지 않음",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-pull-box-100x100x50",
+      "match": {
+        "names": [
+          "풀박스",
+          "PULL BOX"
+        ],
+        "specs": [
+          "100x100x50"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 2286,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3912130310035794 · 풀박스, 100×100×50mm · 개 · 재료비단가",
+      "code": "3912130310035794",
+      "mapping": "PULL BOX = 풀박스, 치수 x/× 표기 차이만",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-pull-box-100x100x100",
+      "match": {
+        "names": [
+          "풀박스",
+          "PULL BOX"
+        ],
+        "specs": [
+          "100 ×100 ×100"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 2864,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3912130310035796 · 풀박스, 100×100×100mm · 개 · 재료비단가",
+      "code": "3912130310035796",
+      "mapping": "PULL BOX = 풀박스, 치수 x/× 표기 차이만",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-pull-box-150x150x100",
+      "match": {
+        "names": [
+          "풀박스",
+          "PULL BOX"
+        ],
+        "specs": [
+          "150x150x100"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 2856,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3912130310035797 · 풀박스, 150×150×100mm · 개 · 재료비단가",
+      "code": "3912130310035797",
+      "mapping": "PULL BOX = 풀박스, 치수 x/× 표기 차이만",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-pull-box-200x200x100",
+      "match": {
+        "names": [
+          "풀박스",
+          "PULL BOX"
+        ],
+        "specs": [
+          "200x200x100"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 4020,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3912130310035799 · 풀박스, 200×200×100mm · 개 · 재료비단가",
+      "code": "3912130310035799",
+      "mapping": "PULL BOX = 풀박스, 치수 x/× 표기 차이만",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-pull-box-300x300x200",
+      "match": {
+        "names": [
+          "풀박스",
+          "PULL BOX"
+        ],
+        "specs": [
+          "300x300x200"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 10769,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3912130320174767 · 풀박스, 300×300×200mm · 개 · 재료비단가",
+      "code": "3912130320174767",
+      "mapping": "PULL BOX = 풀박스, 치수 x/× 표기 차이만",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-anchor-bolt-m19-150",
+      "match": {
+        "names": [
+          "앵커볼트"
+        ],
+        "specs": [
+          "M19×L150"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 982,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 3116160120160854 · 앵커볼트, M19×150mm · 개 · 재료비단가",
+      "code": "3116160120160854",
+      "mapping": "L150 = 길이 150mm",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-f-cv-3c-4",
+      "match": {
+        "names": [
+          "케이블"
+        ],
+        "specs": [
+          "F-CV 4.0/3C"
+        ],
+        "unit": "M"
+      },
+      "packQuantity": 1,
+      "packPrice": 3618,
+      "packLabel": "m",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 2612162920683922 · 600V폴리에틸렌케이블, 0.6/1kV, F-CV, 3C×4㎟ · m · 재료비단가",
+      "code": "2612162920683922",
+      "mapping": "F-CV 4.0/3C = 3심 4㎟ (규격/심수 표기)",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
+    },
+    {
+      "id": "pps-diffuser-round-250-al",
+      "match": {
+        "names": [
+          "디퓨저"
+        ],
+        "specs": [
+          "원형, Φ250, AL"
+        ],
+        "unit": "EA"
+      },
+      "packQuantity": 1,
+      "packPrice": 33360,
+      "packLabel": "개",
+      "sourceId": "pps-perd-2026h2",
+      "location": "정기자재코드 4010150520094832 · 디퓨저, 원형, Φ250mm, 알루미늄 · 개 · 재료비단가",
+      "code": "4010150520094832",
+      "mapping": "AL = 알루미늄",
+      "verified": true,
+      "coverage": "장비·자재 구매비",
+      "excludes": [
+        "시공·설치",
+        "배송·양중",
+        "잡자재·할증"
+      ],
+      "note": "조달청 정기자재단가 재료비단가. 대응표에 적은 표기 차이만 연결하며 VAT 포함/별도는 공식 문구로 확인하지 못해 미확인으로 표시합니다."
     }
   ]
 }
