@@ -44,7 +44,7 @@ function floorMarkup(n){
  const f=floorFor(n),row=(label,value)=>'<div class="llm-fact"><dt>'+label+'</dt><dd>'+value+'</dd></div>',won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원'
  const rows=[row('낙찰하한율',f.rate!==null?escape(f.rate)+'%':'미제공 · 공고문 확인')]
  if(f.prices)rows.push(row('예정가격 가능 범위',won(f.prices[0])+' ~ '+won(f.prices[1])+'<br><small>기초금액 '+won(f.base)+' × ('+escape(f.lo)+'% ~ +'+escape(f.hi)+'%)</small>'))
- if(f.ceilings)rows.push(row('우리 회사 통과 상한 <small>(수행능력 −'+escape(f.deficit)+'점)</small>','<b>'+won(f.ceilings[0])+' ~ '+won(f.ceilings[1])+'</b><br><small>이보다 높게 쓰면 가격점수가 모자라 95점 미만</small>'))
+ if(f.ceilings)rows.push(row('우리 회사 통과 상한 <small>(수행능력 −'+escape(Math.round(f.deficit*100)/100)+'점)</small>','<b>'+won(f.ceilings[0])+' ~ '+won(f.ceilings[1])+'</b><br><small>이보다 높게 쓰면 가격점수가 모자라 95점 미만</small>'))
  if(f.floors)rows.push(row(f.deficit?'낙찰하한 금액 범위 <small>(우리 회사 기준)</small>':'낙찰하한 금액 범위','<b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b><br><small>'+(f.useA?'(예정가격 − A값) × 하한율 + A값':'예정가격 × 하한율')+' · 원 단위 올림</small>'))
  const m=f.prices&&Number.isFinite(f.lo)?BidEligibility.planPrice.summary(f):null
  if(m)rows.push(row('예정가격 예상 분포 <small>(모델)</small>','10% '+won(m.prices[0])+' · <b>중앙 '+won(m.prices[1])+'</b> · 90% '+won(m.prices[2])+(m.floors?'<br>하한 금액: 10% '+won(m.floors[0])+' · <b>중앙 '+won(m.floors[1])+'</b> · 90% '+won(m.floors[2]):'')+'<br><small>예비가격 15개 중 무작위 4개 평균을 '+m.runs.toLocaleString('ko-KR')+'번 모의 추첨. '+(m.structure==='binned'?'±3% 범위의 예비가격 배치 규칙(아래 8개·위 7개 등분)을 개찰 결과 36건으로 확인':'이 범위의 예비가격 배치 규칙은 확인하지 못해 범위 안 균등 분포로 근사')+'. 2026-12-22 검증: 실제 개찰 43건 중 38건이 10~90% 안. 투찰 금액 추천 아님.</small>'))
@@ -81,7 +81,7 @@ function glanceMarkup(n,state={}){
  const qual=qualMarkup(n,f);if(qual)items.push(qual)
  if(f.floors){
   const m=BidEligibility.planPrice.summary(f)
-  items.push('<b>탈락선</b>(이보다 낮게 쓰면 탈락'+(f.deficit?', 우리 회사 수행능력 −'+escape(f.deficit)+'점 기준':'')+'): 예정가격 추첨에 따라 <b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b> 사이에서 정해집니다 ('+money(f.floors[1]-f.floors[0])+' 폭).'+(m?.floors?' 대부분(80%)은 '+won(m.floors[0])+' ~ '+won(m.floors[2])+'이고, 가장 가능성 높은 값은 약 '+won(m.floors[1])+'입니다.':''))
+  items.push('<b>탈락선</b>(이보다 낮게 쓰면 탈락'+(f.deficit?', 우리 회사 수행능력 −'+escape(Math.round(f.deficit*100)/100)+'점 기준':'')+'): 예정가격 추첨에 따라 <b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b> 사이에서 정해집니다 ('+money(f.floors[1]-f.floors[0])+' 폭).'+(m?.floors?' 대부분(80%)은 '+won(m.floors[0])+' ~ '+won(m.floors[2])+'입니다. 분포의 가운데는 약 '+won(m.floors[1])+'이지만 실제 탈락선은 보통 이 값에서 ±100만 원 안팎 벗어납니다(개찰 43건 중앙 95만 원, 예정가격의 0.45%). <b>이 값을 투찰 금액으로 쓰면 안 됩니다.</b> 43건에서 이 값으로 썼다면 1순위 0건, 하한 미달 17건이었습니다.':''))
   if(f.ceilings)items.push('<b>상한선</b>(이보다 높게 써도 탈락): 수행능력이 모자라면 가격점수를 더 받아야 해서, 예정가격 추첨에 따라 <b>'+won(f.ceilings[0])+' ~ '+won(f.ceilings[1])+'</b>보다 높게 쓰면 95점이 안 됩니다. 통과 폭은 예정가격의 약 '+escape(((f.ceilings[0]-f.floors[0])/f.prices[0]*100).toFixed(2))+'%뿐입니다.')
  }else if(f.rate===null)items.push('<b>탈락선</b>: 이 공고는 낙찰하한율 정보가 없습니다(수의시담 등). 결정 방법은 공고문에서 확인하세요.')
  else items.push('<b>탈락선</b>: '+escape(f.reason||'계산하지 못했습니다.')+(/조회하지/.test(f.reason||'')?' <button type="button" data-action="refresh-detail" '+(state.loading?'disabled':'')+'>'+(state.loading?'조회 중…':'기초금액 조회하기')+'</button> 조회하면 원 단위로 계산합니다.':''))
