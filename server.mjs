@@ -16,6 +16,7 @@ import collectionService from './lib/collection-service.cjs'
 import apiUsage from './lib/api-usage.cjs'
 import dataStore from './lib/data.cjs'
 import originConfig from './lib/origins.cjs'
+import companyEstimates from './lib/company-estimates.cjs'
 
 const home=process.env.BIDPILOT_ACCOUNT_DIR||join(homedir(),'.bidpilot')
 const account=join(home,'account.json')
@@ -51,20 +52,21 @@ const server=createServer(async(req,res)=>{
       const result=await estimateService.state(new URL(req.url,origin).searchParams.get('id'))
       return send(result.status,JSON.stringify(result.body),'application/json')
     }
-    if(req.method==='GET'&&path==='/estimate-file'){
+    if(req.method==='GET'&&(path==='/estimate-file'||path==='/estimate-document')){
       if(!loggedIn)return send(401)
       const query=new URL(req.url,origin).searchParams,id=query.get('id'),fileId=query.get('file')
       if(!id||id.length>100||!dataStore.readNotice(id))return send(404)
       const file=await attachmentStore.storedFile(id,fileId),manifest=await estimateService.read(id),entry=manifest?.files?.find(f=>f.id===fileId)
       if(!file||!entry)return send(404)
+      if(path==='/estimate-document'){const result=await estimateService.documentView(file,entry);return send(result.status,JSON.stringify(result.body),'application/json')}
       res.setHeader('Content-Security-Policy',"sandbox; default-src 'none'")
-      if(query.get('preview')==='1'){if(entry.format!=='pdf')return send(400);const page=Number(query.get('page'));if(!Number.isInteger(page)||page<1||page>1000||entry.pageCount&&page>entry.pageCount)return send(400,'PDF 페이지를 확인하세요.');try{const preview=await documentParser.preview(file,page);return send(200,readFileSync(preview),'image/png')}catch{return send(503,'페이지 이미지를 만들지 못했습니다. 저장 원본 PDF를 열어 확인하세요.')}}
-      res.setHeader('Content-Disposition',(entry.format==='pdf'?'inline':'attachment')+"; filename*=UTF-8''"+encodeURIComponent(file.name).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16)))
-      return send(200,readFileSync(file.path),entry.format==='pdf'?'application/pdf':'application/octet-stream')
+      if(query.get('preview')==='1'){if(entry.format!=='pdf')return send(400);const page=Number(query.get('page'));if(!Number.isInteger(page)||page<1||page>1000||entry.pageCount&&page>entry.pageCount)return send(400,'PDF 페이지를 확인하세요.');try{const preview=await documentParser.preview(file,page,{size:query.get('size')==='2400'?2400:1600});return send(200,readFileSync(preview),'image/png')}catch{return send(503,'페이지 이미지를 만들지 못했습니다. 저장 원본 PDF를 열어 확인하세요.')}}
+      // Original files are not downloadable; staff read them in /document-view.
+      return send(404,'원본 내려받기는 지원하지 않습니다. 견적 화면의 원문 보기를 사용하세요.')
     }
     if(req.method==='GET'&&path==='/notice-details'){
       if(!loggedIn)return send(401)
-      const notice=dataStore.readNotice(new URL(req.url,origin).searchParams.get('id'))
+      const notice=dataStore.readNotice(new URL(req.url,origin).searchParams.get('id'),{awards:true})
       return send(notice?200:404,JSON.stringify(notice?{notice,storedOnly:true}:{error:'공고를 찾지 못했습니다.'}),'application/json')
     }
     if(req.method==='GET'&&path==='/api-usage'){
@@ -86,12 +88,16 @@ const server=createServer(async(req,res)=>{
       const result=await analysisService.analysisFor(new URL(req.url,origin).searchParams.get('id'),{cachedOnly:true})
       return send(result.status,JSON.stringify(result.body),'application/json')
     }
+    if(req.method==='GET'&&path==='/company-estimates'){
+      if(!loggedIn)return send(401,JSON.stringify({error:'비밀번호를 입력하세요.'}),'application/json')
+      return send(200,JSON.stringify({estimates:companyEstimates.list(),kinds:companyEstimates.KINDS}),'application/json')
+    }
     if(req.method==='GET'){
       if(path==='/status')return send(200,JSON.stringify({setup:!existsSync(account)}),'application/json')
-      if(['/notices','/app.js','/eligibility.js','/company','/company.html','/company.js','/estimate-view','/estimate.html','/estimate.js','/estimate-math.js'].includes(path)){
+      if(['/notices','/app.js','/eligibility.js','/company','/company.html','/company.js','/estimate-view','/estimate.html','/estimate.js','/estimate-math.js','/document-view','/document.js'].includes(path)){
         if(!loggedIn)return send(401,'로그인이 필요합니다.')
         if(path==='/notices')return send(200,JSON.stringify(dataStore.readNotices()),'application/json')
-        const asset={'/app.js':'app.js','/eligibility.js':'eligibility.js','/company':'company.html','/company.html':'company.html','/company.js':'company.js','/estimate-view':'estimate.html','/estimate.html':'estimate.html','/estimate.js':'estimate.js','/estimate-math.js':'estimate-math.js'}[path]
+        const asset={'/app.js':'app.js','/eligibility.js':'eligibility.js','/company':'company.html','/company.html':'company.html','/company.js':'company.js','/estimate-view':'estimate.html','/estimate.html':'estimate.html','/estimate.js':'estimate.js','/estimate-math.js':'estimate-math.js','/document-view':'document.html','/document.js':'document.js'}[path]
         return send(200,readFileSync(new URL(asset,import.meta.url)),asset.endsWith('.html')?'text/html':'text/javascript')
       }
       if(path==='/dashboard.html'&&!loggedIn)return redirect()
@@ -105,6 +111,16 @@ const server=createServer(async(req,res)=>{
       let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)return send(413)}
       let fields;try{fields=JSON.parse(body)}catch{return send(400)}
       const result=await estimateService.applyPricing(new URL(req.url,origin).searchParams.get('id'),fields?.basisDate)
+      return send(result.status,JSON.stringify(result.body),'application/json')
+    }
+    if(path==='/company-estimates'||path==='/company-estimates-delete'){
+      if(!loggedIn)return send(401,JSON.stringify({error:'비밀번호를 입력하세요.'}),'application/json')
+      const query=new URL(req.url,origin).searchParams
+      if(path==='/company-estimates-delete'){const result=await companyEstimates.remove(query.get('id'));return send(result.status,JSON.stringify(result.body),'application/json')}
+      if(Number(req.headers['content-length'])>20*1024*1024)return send(413,JSON.stringify({error:'파일이 20MB를 초과합니다.'}),'application/json')
+      const chunks=[];let bytes=0
+      for await(const chunk of req){bytes+=chunk.length;if(bytes>20*1024*1024)return send(413,JSON.stringify({error:'파일이 20MB를 초과합니다.'}),'application/json');chunks.push(chunk)}
+      const result=await companyEstimates.add(Buffer.concat(chunks),{fileName:query.get('name'),label:query.get('label'),kind:query.get('kind'),month:query.get('month'),taxBasis:query.get('tax')})
       return send(result.status,JSON.stringify(result.body),'application/json')
     }
     if(path==='/estimate-scan'){

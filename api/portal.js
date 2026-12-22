@@ -23,7 +23,7 @@ module.exports=async function portal(req,res){
   const cookie=(req.headers.cookie||'').match(/(?:^|; *)__Host-bp=(\d+)\.([a-f0-9]{64})(?:;|$)/)
   const logged=cookie && Number(cookie[1])>Date.now() && equal(cookie[2],sign(cookie[1]))
   const op=req.query?.op
-  if(['estimate','estimate-compare','estimate-vision','estimate-scan','estimate-pricing','estimate-file'].includes(op)){
+  if(['estimate','estimate-compare','estimate-vision','estimate-scan','estimate-pricing','estimate-file','company-estimates','company-estimates-delete'].includes(op)){
     if(!logged)return res.writeHead(401).end()
     res.setHeader('Content-Type','application/json; charset=utf-8')
     return res.writeHead(503).end(JSON.stringify({error:'수량·견적 초안은 Python·Poppler가 있는 로컬 서버에서 사용합니다.'}))
@@ -50,7 +50,7 @@ module.exports=async function portal(req,res){
   if(op==='notice-details'&&req.method==='GET'){
     if(!logged)return res.writeHead(401).end()
     res.setHeader('Content-Type','application/json; charset=utf-8')
-    const notice=require('../lib/data.cjs').readNotice(req.query?.id)
+    const notice=require('../lib/data.cjs').readNotice(req.query?.id,{awards:true})
     return res.writeHead(notice?200:404).end(JSON.stringify(notice?{notice,storedOnly:true}:{error:'공고를 찾지 못했습니다.'}))
   }
   if(op==='notice-details'&&req.method==='POST'){

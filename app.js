@@ -38,8 +38,104 @@ function noticeDetailMarkup(n){
  const attachments=attachmentRows.length?attachmentRows.map(row=>({name:row.atchFileNm,url:row.atchFileUrl,type:row.atchDocDivNm})):n.attachmentsFallback||[]
  const files=attachments.map(row=>'<li><a href="'+escape(safeURL(row.url))+'" target="_blank" rel="noopener">'+escape(row.name||row.type||'공고 첨부문서')+' ↗</a>'+(row.type?' · '+escape(row.type):'')+'</li>').join('')
  const changes=n.details?.changes
- const original='https://www.g2b.go.kr/link/PNPE027_01/single/?'+new URLSearchParams({bidPbancNo:n.number,bidPbancOrd:n.order})
- return `<h3>공고 상세 · 나라장터 API</h3><button type="button" data-action="refresh-detail" ${state.loading?'disabled':''}>${state.loading?'저장 정보 확인·보충 중…':'부족한 항목만 조회'}</button><p role="status">${state.error?escape(state.error):state.loading?'저장된 정보를 확인하고 있습니다.':state.payload?(state.payload.storedOnly?'저장 정보 표시 · 부족한 항목만 버튼으로 보충':state.payload.cacheHit?'저장된 상세 정보 재사용':'부족한 상세 항목 조회 완료')+(state.payload.expiresAt?' · 확인 유효기한 '+date(state.payload.expiresAt):''):'저장 정보부터 표시합니다. 필요한 항목만 보충할 수 있습니다.'}</p><h4>기본정보·일정·금액</h4><dl><div class="llm-fact"><dt>공고번호</dt><dd>${escape(n.id)}</dd></div><div class="llm-fact"><dt>투찰 마감</dt><dd>${date(n.deadline)}</dd></div><div class="llm-fact"><dt>참가자격 등록 마감</dt><dd>${date(n.registrationDeadline)}</dd></div><div class="llm-fact"><dt>기초금액</dt><dd>${money(n.price)}</dd></div>${pairs}</dl>${!pairs&&!state.loading?'<p>목록에서 제공하지 않은 기본정보는 원문을 확인하세요.</p>':''}${conditions}<h4>첨부 공고문·설계서</h4><p><a href="/estimate-view?${new URLSearchParams({id:n.id})}">첨부에서 수량·견적 초안 만들기 ↗</a></p>${files?'<ul>'+files+'</ul>':'<p>'+(state.loading?'첨부문서 조회 중…':'첨부파일 정보가 없습니다. 나라장터 원문을 확인하세요.')+'</p>'}<h4>우리 회사 조건 대조</h4><p>${escape(candidate.reasons.join(' · '))}</p><ul>${checks(n).map(c=>'<li>'+escape(c)+'</li>').join('')}</ul>${candidate.pending.length?'<p>'+escape(candidate.pending.join(' · '))+'</p>':''}${changes?'<h4>공식 변경이력 '+changes.rows.length+'건</h4><p>0건도 변경 없음 확정은 아닙니다.</p>'+changes.rows.map(row=>'<details><summary>변경 항목 보기</summary><pre>'+escape(JSON.stringify(row,null,2))+'</pre></details>').join(''):''}<p><a href="${escape(original)}" target="_blank" rel="noopener">나라장터 원문 ↗</a></p>`
+ return `${glanceMarkup(n,state)}<h3>우리 회사 조건 대조</h3><ul class="chips">${candidate.reasons.map(r=>'<li>'+escape(r)+'</li>').join('')}</ul><ul>${checks(n).map(c=>'<li>'+escape(c)+'</li>').join('')}</ul>${candidate.pending.length?'<p>'+escape(candidate.pending.join(' · '))+'</p>':''}<h3>공고 정보 · 나라장터 API</h3><button type="button" data-action="refresh-detail" ${state.loading?'disabled':''}>${state.loading?'저장 정보 확인·보충 중…':'부족한 항목만 조회'}</button><p role="status">${state.error?escape(state.error):state.loading?'저장된 정보를 확인하고 있습니다.':state.payload?(state.payload.storedOnly?'저장 정보 표시 · 부족한 항목만 버튼으로 보충':state.payload.cacheHit?'저장된 상세 정보 재사용':'부족한 상세 항목 조회 완료')+(state.payload.expiresAt?' · 확인 유효기한 '+date(state.payload.expiresAt):''):'저장 정보부터 표시합니다. 필요한 항목만 보충할 수 있습니다.'}</p><h4>기본정보·일정·금액</h4><dl class="facts"><div class="llm-fact"><dt>공고번호</dt><dd>${escape(n.id)}</dd></div><div class="llm-fact"><dt>투찰 마감</dt><dd>${date(n.deadline)}</dd></div><div class="llm-fact"><dt>참가자격 등록 마감</dt><dd>${date(n.registrationDeadline)}</dd></div><div class="llm-fact"><dt>기초금액</dt><dd>${money(n.price)}</dd></div>${pairs}</dl><details class="bid-more"${bidMoreOpen.has(n.id)?' open':''}><summary>자세히 보기 — 하한 계산 · 낙찰 확률 곡선 · 과거 통계</summary>${floorMarkup(n)}${winMarkup(n)}${awardsMarkup(n)}</details>${!pairs&&!state.loading?'<p>목록에서 제공하지 않은 기본정보는 원문을 확인하세요.</p>':''}${conditions}<h4>첨부 공고문·설계서</h4>${files?'<ul>'+files+'</ul>':'<p>'+(state.loading?'첨부문서 조회 중…':'첨부파일 정보가 없습니다. 나라장터 원문을 확인하세요.')+'</p>'}${changes?'<h4>공식 변경이력 '+changes.rows.length+'건</h4><p>0건도 변경 없음 확정은 아닙니다.</p>'+changes.rows.map(row=>'<details><summary>변경 항목 보기</summary><pre>'+escape(JSON.stringify(row,null,2))+'</pre></details>').join(''):''}`
+}
+function floorMarkup(n){
+ const f=BidEligibility.bidFloor(n),row=(label,value)=>'<div class="llm-fact"><dt>'+label+'</dt><dd>'+value+'</dd></div>',won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원'
+ const rows=[row('낙찰하한율',f.rate!==null?escape(f.rate)+'%':'미제공 · 공고문 확인')]
+ if(f.prices)rows.push(row('예정가격 가능 범위',won(f.prices[0])+' ~ '+won(f.prices[1])+'<br><small>기초금액 '+won(f.base)+' × ('+escape(f.lo)+'% ~ +'+escape(f.hi)+'%)</small>'))
+ if(f.floors)rows.push(row('낙찰하한 금액 범위','<b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b><br><small>'+(f.useA?'(예정가격 − A값) × 하한율 + A값':'예정가격 × 하한율')+' · 원 단위 올림</small>'))
+ const m=f.prices&&Number.isFinite(f.lo)?BidEligibility.planPrice.summary(f):null
+ if(m)rows.push(row('예정가격 예상 분포 <small>(모델)</small>','10% '+won(m.prices[0])+' · <b>중앙 '+won(m.prices[1])+'</b> · 90% '+won(m.prices[2])+(m.floors?'<br>하한 금액: 10% '+won(m.floors[0])+' · <b>중앙 '+won(m.floors[1])+'</b> · 90% '+won(m.floors[2]):'')+'<br><small>예비가격 15개 중 무작위 4개 평균을 '+m.runs.toLocaleString('ko-KR')+'번 모의 추첨. '+(m.structure==='binned'?'±3% 범위의 예비가격 배치 규칙(아래 8개·위 7개 등분)을 개찰 결과 36건으로 확인':'이 범위의 예비가격 배치 규칙은 확인하지 못해 범위 안 균등 분포로 근사')+'. 2026-12-22 검증: 실제 개찰 43건 중 38건이 10~90% 안. 투찰 금액 추천 아님.</small>'))
+ if(f.useA&&f.parts)rows.push(row('A값',won(f.a)+'<br><small>'+f.parts.map(p=>escape(p.label)+' '+won(p.value)).join(' · ')+'</small>'))
+ if(f.netFloors)rows.push(row('순공사원가 98% 기준',won(f.netFloors[0])+' ~ '+won(f.netFloors[1])+'<br><small>기초금액 순공사원가 '+won(f.net)+' × (예정가격/기초금액) × 98%, 각각 절상. 예정가격 100억 원 미만 적격심사에서 이 금액 미만이면 탈락'+(f.floors&&f.netFloors.some((v,i)=>v>f.floors[i])?' · <b>일부 예정가격에서 하한 금액보다 높습니다</b>':'')+'</small>'))
+ return '<h4>낙찰하한율·하한 금액 범위 <small>(계산 참고 · 투찰 금액 추천 아님)</small></h4><dl class="facts">'+rows.join('')+'</dl><p><small>'+(f.reason?escape(f.reason)+(/조회하지/.test(f.reason)?' 위의 [부족한 항목만 조회]로 기초금액을 보충하면 계산합니다.':''):'실제 예정가격은 복수예비가격 15개 중 많이 뽑힌 4개의 평균이라 이 범위 안쪽에서 정해집니다. 낙찰하한율은 입찰가격 외 심사 항목을 만점으로 가정한 최저 비율이라, 수행능력 점수가 만점이 아니면 더 높게 써야 통과할 수 있습니다. 기준: 행정안전부 예규 「지방자치단체 입찰시 낙찰자 결정기준」 제393호(2026.11.2 시행). 공고문이 다르면 공고문이 우선입니다.'+(f.smallContract?' 소액수의견적의 보험료 등 감액은 규정 원문을 찾지 못했지만, 2026-12 실제 낙찰 21건과 대조했을 때 이 A값 방식과 맞았습니다. 공고문으로 확인하세요.':''))+'</small></p>'
+}
+// 상세 맨 위 "이 공고 한눈에": 아래 계산·통계를 쉬운 문장 몇 줄로 요약한다. 투찰 금액 추천이 아니다.
+const bidMoreOpen=new Set()
+function glanceMarkup(n,state={}){
+ const f=BidEligibility.bidFloor(n),p=n.pastAwards,c=p?.competitors,group=p?.groups?.find(g=>g.count),typical=group?.bidders?.median??n.competition?.bidders
+ const money=v=>v>=1e8?escape((v/1e8).toFixed(2))+'억 원':v>=1e4?'약 '+escape(Math.round(v/1e4).toLocaleString('ko-KR'))+'만 원':escape(Math.round(v).toLocaleString('ko-KR'))+'원'
+ const won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원',pct=v=>escape((v*100).toFixed(v<0.1?1:0))+'%',items=[]
+ if(p?.self){const s=p.self;items.push('<b>이미 개찰된 공고입니다.</b> 1등은 '+won(s.amount)+'(예정가격의 '+escape(s.rate.toFixed(3))+'%)을 썼고, '+escape(Math.round(s.bidders||0).toLocaleString('ko-KR'))+'곳이 참가했습니다.')}
+ let win=n.competition?.win??null
+ if(typical&&f.floorAt&&c)win=winData(n,f,winBidders.get(n.id)??Math.round(typical)).best.win
+ if(typical)items.push('<b>경쟁</b>: 비슷한 과거 공고 기준 약 <b>'+escape(Math.round(typical).toLocaleString('ko-KR'))+'곳</b>이 참가할 것으로 보입니다.'+(win!==null?' 이 정도면 가장 유리한 금액으로 써도 1등 확률은 <b>약 '+pct(win)+'</b>입니다.':''))
+ else items.push('<b>경쟁</b>: 비슷한 과거 공고 자료가 없어 참가 업체 수를 추정하지 못했습니다.')
+ if(f.floors){
+  const m=BidEligibility.planPrice.summary(f)
+  items.push('<b>탈락선</b>(이보다 낮게 쓰면 탈락): 예정가격 추첨에 따라 <b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b> 사이에서 정해집니다 ('+money(f.floors[1]-f.floors[0])+' 폭).'+(m?.floors?' 대부분(80%)은 '+won(m.floors[0])+' ~ '+won(m.floors[2])+'이고, 가장 가능성 높은 값은 약 '+won(m.floors[1])+'입니다.':''))
+ }else if(f.rate===null)items.push('<b>탈락선</b>: 이 공고는 낙찰하한율 정보가 없습니다(수의시담 등). 결정 방법은 공고문에서 확인하세요.')
+ else items.push('<b>탈락선</b>: '+escape(f.reason||'계산하지 못했습니다.')+(/조회하지/.test(f.reason||'')?' <button type="button" data-action="refresh-detail" '+(state.loading?'disabled':'')+'>'+(state.loading?'조회 중…':'기초금액 조회하기')+'</button> 조회하면 원 단위로 계산합니다.':''))
+ const bucket=p?.floorGaps?.find(b=>b.count&&typical>=b.lo&&typical<(b.hi??Infinity))
+ if(bucket||group?.rate?.median)items.push('<b>과거 1등</b>: '+(bucket?'비슷한 규모('+escape(bucket.label)+') 공고에서 1등은 탈락선보다 보통 <b>'+money(bucket.gap.median)+'</b> 위에 썼습니다'+(bucket.count<10?' (표본 '+escape(bucket.count)+'건)':'')+'. ':'')+(group?.rate?.median?'예정가격 대비로는 보통 '+escape(group.rate.median.toFixed(3))+'%입니다.':''))
+ const crowded=typical>=50
+ items.push('<b>정리</b>: '+(crowded?'탈락선은 추첨으로 수백만 원 범위에서 움직이는데 1등은 탈락선에 수만 원 차이로 붙습니다. 금액을 정확히 맞추기는 어렵고, 경쟁이 적은 공고를 고르는 쪽이 확률을 더 크게 바꿉니다.':typical?'경쟁이 적은 편이라 탈락선 범위 안에서 어떤 금액을 쓰는지가 결과에 영향을 줍니다. 아래 "자세히 보기"의 낙찰 확률 곡선을 확인하세요.':'탈락선 범위와 공고문 조건을 함께 확인하세요.'))
+ return '<div class="glance" role="region" aria-label="이 공고 한눈에"><h3>이 공고 한눈에</h3><ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul><p><small>과거 공개 개찰 결과와 모델로 만든 참고값입니다. 투찰 금액 추천이 아니고, 적격심사 점수 통과는 반영하지 않습니다.</small></p></div>'
+}
+// 목록 카드: 과거 같은 결정방법 공고의 참가업체 중앙값과 그 업체 수일 때 가격 1순위 최고 확률(서버 award-stats).
+function competeChip(n){
+ const c=n.competition;if(!c?.bidders)return ''
+ const win=c.win===null||c.win===undefined?'':' · 1순위 최고 '+escape((c.win*100).toFixed(c.win<0.1?1:0))+'%'
+ const hot=c.win!==null&&c.win!==undefined&&c.win>=0.05
+ return '<small class="compete'+(hot?' few':'')+'" title="'+escape(c.scope+' 과거 낙찰 '+c.sample+'건의 참가업체 중앙값. 확률은 그 업체 수일 때 가장 유리한 금액으로 써도 가격 1순위가 될 모델 확률(적격심사 통과 미반영, 투찰 금액 추천 아님).')+'">예상 참가 약 '+escape(Math.round(c.bidders).toLocaleString('ko-KR'))+'곳'+win+'</small>'
+}
+// 낙찰 확률 곡선(모델): 예정가격 모의 추첨 × 경쟁 업체 투찰 분포(서버가 개찰 결과로 만든 분위수). 투찰 금액 추천이 아니다.
+const winCache=new Map(),winBidders=new Map()
+function winData(n,f,N){
+ const key=n.id+':'+N+':'+f.base+':'+f.a+':'+n.pastAwards.competitors.bids
+ if(!winCache.has(key))winCache.set(key,BidEligibility.planPrice.winCurve(f,{quantiles:n.pastAwards.competitors.quantiles,bidders:N}))
+ return winCache.get(key)
+}
+function winMarkup(n){
+ const c=n.pastAwards?.competitors,f=BidEligibility.bidFloor(n)
+ if(!c||!f.floorAt)return ''
+ const typical=n.pastAwards.groups?.[0]?.bidders?.median,N=winBidders.get(n.id)??(typical?Math.round(typical):100),w=winData(n,f,N)
+ const won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원',pct=v=>escape((v*100).toFixed(v<0.01?2:1))+'%',short=v=>escape((v/1e8).toFixed(3))+'억'
+ const W=640,H=210,L=48,R=16,T=16,B=34,xs=w.curve.map(p=>p.amount),x0=xs[0],x1=xs.at(-1),ymax=Math.max(0.001,...w.curve.map(p=>p.win))*1.15
+ const X=v=>L+(v-x0)/(x1-x0||1)*(W-L-R),Y=v=>T+(1-v/ymax)*(H-T-B)
+ const path=w.curve.map((p,i)=>(i?'L':'M')+X(p.amount).toFixed(1)+' '+Y(p.win).toFixed(1)).join(' ')
+ const yt=[0,ymax/2/1.15,ymax/1.15],xt=[0,1,2,3].map(i=>x0+(x1-x0)*i/3)
+ const options=[...new Set([N,10,30,100,300,1000,...(typical?[Math.round(typical)]:[])])].sort((a,b)=>a-b)
+ const others=[10,100,1000].filter(k=>k!==N).map(k=>k+'곳 '+pct(winData(n,f,k).best.win)).join(' · ')
+ const bx=X(w.best.amount),by=Y(w.best.win),anchor=bx>W-140?'end':'start'
+ return '<h4>낙찰 확률 곡선 <small>(모델 · 투찰 금액 추천 아님)</small></h4>'
+  +'<p><label>경쟁 업체 수 가정 <select data-action="win-bidders">'+options.map(k=>'<option value="'+k+'"'+(k===N?' selected':'')+'>'+k+'곳'+(typical&&k===Math.round(typical)?' (비슷한 공고 중앙값)':'')+'</option>').join('')+'</select></label></p>'
+  +'<p>참가 '+escape(N)+'곳이면 가장 높은 낙찰 확률은 <b>'+pct(w.best.win)+'</b> ('+won(w.best.amount)+'으로 쓸 때). <small>다른 가정: '+others+'</small></p>'
+  +'<div class="win-wrap"><svg class="win-chart" data-key="'+escape(n.id+':'+N+':'+f.base+':'+f.a+':'+c.bids)+'" data-l="'+L+'" data-r="'+R+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="투찰 금액별 낙찰 확률. 최고 '+pct(w.best.win)+' ('+won(w.best.amount)+')">'
+  +yt.map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="grid"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="tick">'+pct(v)+'</text>').join('')
+  +xt.map((v,i)=>'<text x="'+X(v).toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+(i===0?'start':i===xt.length-1?'end':'middle')+'" class="tick">'+short(v)+'</text>').join('')
+  +'<path d="'+path+'" class="line"/><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="5" class="best"/><text x="'+(bx+(anchor==='end'?-9:9)).toFixed(1)+'" y="'+(by-8).toFixed(1)+'" text-anchor="'+anchor+'" class="label">최고 '+pct(w.best.win)+'</text>'
+  +'<line class="cross" y1="'+T+'" y2="'+(H-B)+'" x1="0" x2="0" visibility="hidden"/></svg><div class="win-tip" hidden></div></div>'
+  +'<details><summary>표로 보기</summary><table class="gap-table"><thead><tr><th>투찰 금액</th><th>하한 통과 확률</th><th>낙찰 확률</th></tr></thead><tbody>'+w.curve.filter((_,i)=>i%10===0||w.curve[i]===w.best).map(p=>'<tr'+(p===w.best?' class="on"':'')+'><td>'+won(p.amount)+'</td><td>'+pct(p.pass)+'</td><td>'+pct(p.win)+'</td></tr>').join('')+'</tbody></table></details>'
+  +'<p><small>예정가격을 '+escape(w.runs.toLocaleString('ko-KR'))+'번 모의 추첨하고, 경쟁 업체가 과거 개찰 '+escape(c.notices)+'건의 투찰 '+escape(c.bids.toLocaleString('ko-KR'))+'건과 같은 분포(기초금액 기준 하한 대비 비율)로 서로 독립적으로 쓴다고 가정한 가격 1순위 확률입니다. 적격심사 점수 통과·동일 금액 추첨은 반영하지 않습니다. 참가가 많을수록 어떤 금액도 확률이 1% 안팎이라, 금액보다 경쟁이 적은 공고를 고르는 데 더 쓸모 있습니다. 2026-12-22 검증(공고 하나씩 뺀 43건): 실제 낙찰금액이 모델 10~90% 범위에 40건, 곡선 전체 예측 낙찰 72회 대비 실제 61회로 다소 낙관적입니다. 경쟁이 적을 때 곡선 오른쪽 끝 값은 특히 낙관적일 수 있습니다.</small></p>'
+}
+// 저장된 낙찰 목록 요약(서버 award-stats). 실제 결과 참고용이며 투찰 금액 추천이 아니다.
+function awardsMarkup(n){
+ const p=n.pastAwards;if(!p)return ''
+ if(p.error)return '<h4>비슷한 과거 공고 낙찰률</h4><p>'+escape(p.error)+'</p>'
+ const pc=v=>v===null||v===undefined?'-':escape(v.toFixed(3))+'%',pp=v=>v===null||v===undefined?'-':(v>=0?'+':'')+escape(v.toFixed(3))+'%p',cnt=v=>v===null||v===undefined?'-':escape(Math.round(v).toLocaleString('ko-KR')),won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원',day=s=>escape(String(s).slice(0,10))
+ let html='<h4>비슷한 과거 공고 낙찰률 <small>(실제 결과 · 투찰 금액 추천 아님)</small></h4>'
+ const s=p.self
+ if(s){
+  const f=BidEligibility.bidFloor(n),lines=['낙찰률 <b>'+pc(s.rate)+'</b> · 낙찰금액 '+won(s.amount)+' · 참가 '+cnt(s.bidders)+'곳 · '+escape(s.winner)+' · 개찰 '+day(s.openedAt)]
+  if(s.plannedPrice)lines.push(s.plannedExact?'실제 예정가격 '+won(s.plannedPrice)+' (개찰 결과)'+(s.bidCount?' · 투찰 '+cnt(s.bidCount)+'곳 중 낙찰하한선 미달 '+cnt(s.belowFloor)+'곳':''):'실제 예정가격 약 '+won(s.plannedPrice)+' (낙찰금액 ÷ 낙찰률)')
+  if(f.prices&&s.plannedPrice)lines.push('계산한 예정가격 범위 '+won(f.prices[0])+' ~ '+won(f.prices[1])+' → '+(s.plannedPrice>=f.prices[0]-1&&s.plannedPrice<=f.prices[1]+1?'범위 안':'<b>범위 밖</b>'))
+  if(f.floors&&s.plannedPrice){const floor=f.floorAt(s.plannedPrice);lines.push('실제 예정가격 기준 하한 '+(s.plannedExact?'':'약 ')+won(floor)+' · 낙찰금액은 '+(s.amount>=floor?'+':'')+won(s.amount-floor)+' 차이')}
+  else if(s.floorRate!==null)lines.push('낙찰하한율 '+pc(s.floorRate)+' 대비 '+pp(s.rate-s.floorRate))
+  html+='<p><b>이 공고 낙찰 결과</b><br>'+lines.join('<br>')+'</p>'
+ }
+ const groups=(p.groups||[]).filter(g=>g.count)
+ if(!groups.length)return html+'<p>같은 낙찰자 결정방법의 저장된 과거 낙찰 결과가 없습니다'+(p.range?' ('+day(p.range.start)+' ~ '+day(p.range.end)+' 낙찰 목록 기준)':' (낙찰 목록 미수집)')+'.</p>'
+ html+='<dl class="facts">'+groups.map(g=>'<div class="llm-fact"><dt>'+escape(g.label)+' · '+cnt(g.count)+'건'+(g.count<10?' <small>(표본 적음)</small>':'')+'</dt><dd>낙찰률 중앙 <b>'+pc(g.rate.median)+'</b> <small>(10~90%: '+pc(g.rate.p10)+' ~ '+pc(g.rate.p90)+')</small>'+(g.gap?'<br>하한율보다 중앙 '+pp(g.gap.median)+' <small>(10~90%: '+pp(g.gap.p10)+' ~ '+pp(g.gap.p90)+(g.gap.below?' · 하한율 미만 '+cnt(g.gap.below)+'건':'')+')</small>':'')+'<br>참가업체 중앙 '+cnt(g.bidders.median)+'곳 <small>(10~90%: '+cnt(g.bidders.p10)+' ~ '+cnt(g.bidders.p90)+'곳)</small></dd></div>').join('')+'</dl>'
+ const gaps=(p.floorGaps||[]).filter(b=>b.count)
+ if(gaps.length){
+  const typical=groups[0].bidders.median,mark=b=>typical!==null&&typical>=b.lo&&typical<(b.hi??Infinity)
+  html+='<h5>참가업체 수별 1순위 − 하한 금액 <small>(개찰 결과를 받은 '+cnt(gaps.reduce((s,b)=>s+b.count,0))+'건 · 정확한 예정가격 기준)</small></h5><table class="gap-table"><thead><tr><th>참가업체</th><th>건수</th><th>중앙값</th><th>10~90%</th><th>최대</th></tr></thead><tbody>'+gaps.map(b=>'<tr'+(mark(b)?' class="on"':'')+'><td>'+escape(b.label)+(mark(b)?' <small>← 비슷한 공고 수준</small>':'')+'</td><td>'+cnt(b.count)+'</td><td><b>'+won(b.gap.median)+'</b><br><small>예정가격의 '+escape(b.share.median.toFixed(4))+'%</small></td><td>'+won(b.gap.p10)+' ~ '+won(b.gap.p90)+'</td><td>'+won(b.max)+'</td></tr>').join('')+'</tbody></table><p><small>1순위는 낙찰하한선 미달이 아닌 투찰 중 가장 낮은 금액입니다. 참가업체가 많을수록 하한에 바짝 붙습니다. 하한 자체가 추첨된 예정가격에 따라 움직이므로(±3% 범위에서 수백만 원 이상), 이 차이만으로 투찰 금액을 정할 수는 없습니다. 표본이 적은 구간은 참고만 하세요.</small></p>'
+ }
+ const recent=groups[0].recent
+ if(recent.length)html+='<details><summary>최근 사례 '+recent.length+'건</summary><ul>'+recent.map(r=>'<li><a href="'+escape(r.url)+'" target="_blank" rel="noopener">'+escape(r.title)+'</a> · '+escape(r.org)+' · 낙찰률 '+pc(r.rate)+' · 참가 '+cnt(r.bidders)+'곳 · '+day(r.openedAt)+'</li>').join('')+'</ul></details>'
+ return html+'<p><small>'+(p.range?day(p.range.start)+' ~ '+day(p.range.end)+' ':'')+'조달청 낙찰정보 중 이 화면에 저장된 공고와 같은 건만 묶었습니다. 낙찰률은 예정가격 대비 비율이고, 예정가격은 추첨이라 과거 분포로 다음 값을 예측할 수 없습니다. 적격심사는 수행능력 점수에 따라 통과 비율이 다릅니다.</small></p>'
 }
 async function loadNoticeDetails(id,method='POST'){
  if(detailStates.get(id)?.loading)return
@@ -124,7 +220,7 @@ function render(){
   const rows=data.filter(n=>(s!==6||aiRanking?.rankings.some(r=>r.id===n.id))&&(s!==4||BidEligibility.candidate(n,matchingProfile()).include)&&($('show-closed').checked||!BidEligibility.isClosed(n))&&(tab==='전체'||(tab==='우리 회사 후보'?BidEligibility.candidate(n,matchingProfile()).include:tab==='관심'?saved.has(n.id):tab===n.type))&&(!state||(reviews[n.id]?.status||'미검토')===state)&&[n.id,n.title,n.org,n.type].join(' ').toLowerCase().includes(q))
   const listingRanks=new Map(rows.map(n=>[n.id,BidEligibility.candidate(n,matchingProfile())]))
   const priorities=new Map(s===4?rows.map(n=>[n.id,BidEligibility.priority(n,matchingProfile())]):[])
-  rows.sort((a,b)=>s===6?(BidEligibility.preparation(a,profile).tier-BidEligibility.preparation(b,profile).tier||aiRanking.rankings.findIndex(r=>r.id===a.id)-aiRanking.rankings.findIndex(r=>r.id===b.id)):s===5?(BidEligibility.comparePriority({key:listingRanks.get(a.id).rank||[Infinity]},{key:listingRanks.get(b.id).rank||[Infinity]})||a.id.localeCompare(b.id)):s===4?(BidEligibility.comparePriority(priorities.get(a.id),priorities.get(b.id))||a.id.localeCompare(b.id)):s===3?BidEligibility.assess(b,profile).score-BidEligibility.assess(a,profile).score:s?(a.price??-1)-(b.price??-1):((Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity)))
+  rows.sort((a,b)=>s===7?((b.competition?.win??-1)-(a.competition?.win??-1)||(Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity)):s===6?(BidEligibility.preparation(a,profile).tier-BidEligibility.preparation(b,profile).tier||aiRanking.rankings.findIndex(r=>r.id===a.id)-aiRanking.rankings.findIndex(r=>r.id===b.id)):s===5?(BidEligibility.comparePriority({key:listingRanks.get(a.id).rank||[Infinity]},{key:listingRanks.get(b.id).rank||[Infinity]})||a.id.localeCompare(b.id)):s===4?(BidEligibility.comparePriority(priorities.get(a.id),priorities.get(b.id))||a.id.localeCompare(b.id)):s===3?BidEligibility.assess(b,profile).score-BidEligibility.assess(a,profile).score:s?(a.price??-1)-(b.price??-1):((Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity)))
   if(s===1)rows.reverse()
   const visible=tab==='우리 회사 후보'?rows.slice(0,candidateLimit):rows
   $('more-candidates').hidden=visible.length>=rows.length
@@ -138,7 +234,7 @@ function render(){
     const due=!Number.isFinite(deadline)?'마감 확인 필요':Date.now()>=deadline?'마감':left?'D-'+left:'오늘 마감'
     const changed=Boolean(n.supersededBy)||assessment.cancelled||changes.some(c=>c.id===n.id&&(!review.updatedAt||c.detectedAt>review.updatedAt))
     const original='https://www.g2b.go.kr/link/PNPE027_01/single/?'+new URLSearchParams({bidPbancNo:n.number,bidPbancOrd:n.order})
-    return `<article class="row" data-id="${escape(n.id)}"><button class="star ${fav?'on':''}" data-action="star" aria-label="${escape(n.org)} 관심 공고" aria-pressed="${fav}">${fav?'★':'☆'}</button><div class="name"><em class="${n.type==='소방'?'fire':''}">${escape(n.type)}</em><small>${escape(n.org)}</small><strong>${escape(n.title)}</strong><small>${escape(n.id)} · ${escape(review.status||'미검토')}</small><small>${escape(assessment.label)}</small>${tab==='우리 회사 후보'?'<small class="candidate-reasons">추천 이유: '+escape(listingRanks.get(n.id).reasons.join(' · '))+'</small>':''}${s===6?'<details open><summary>AI 비교 '+(index+1)+'순위 · '+escape(aiRanking.model)+'</summary><ul>'+aiRanking.rankings.find(r=>r.id===n.id).reasons.map(r=>'<li>'+escape(r)+'</li>').join('')+'</ul><small>공개 회사 기준 AI 비교 · 견적 준비 부족은 후순위 보정 · 자격 확정 아님</small></details>':''}${s===4&&listingRanks.get(n.id).include?'<details class="priority" open><summary><b>검토 우선순위 '+(index+1)+'위</b> · 이유 보기</summary><ul>'+priorities.get(n.id).reasons.map(reason=>'<li>'+escape(reason)+'</li>').join('')+'</ul></details>':''}${changed?'<span class="badge">변경 감지 · 재검토 필요</span>':''}</div><div><small id="price-label-${escape(n.id)}">${Number.isFinite(n.price)?'기초금액':'추정가격 · 목록 (기초금액 아님)'}</small><strong id="price-${escape(n.id)}">${Number.isFinite(n.price)?money(n.price):Number.isFinite(n.estimatedPrice)?money(n.estimatedPrice):'확인 필요'}</strong></div><div><small class="due">${due}</small><small>${escape(prep.reason)}</small><strong>${date(n.deadline)}</strong></div><button class="more" data-action="detail" aria-expanded="${open}">${open?'닫기':'상세'}</button>${open?`<div class="detail"><div id="api-${escape(n.id)}">${noticeDetailMarkup(n)}</div><div class="llm-review" id="llm-${escape(n.id)}">${analysisMarkup(n.id)}</div><form class="review"><label>검토 상태 <select name="status">${states.map(s=>`<option${s===(review.status||'미검토')?' selected':''}>${s}</option>`).join('')}</select></label><textarea name="reason" maxlength="2000" aria-label="검토 사유" placeholder="판단 근거와 추가 확인 사항 (보류·제외 시 필수)">${escape(review.reason||'')}</textarea><button>검토 저장</button></form><small>${review.updatedAt?'저장: '+date(review.updatedAt):'아직 검토 기록이 없습니다.'} · 이 브라우저에만 저장</small></div>`:''}</article>`
+    return `<article class="row" data-id="${escape(n.id)}"><button class="star ${fav?'on':''}" data-action="star" aria-label="${escape(n.org)} 관심 공고" aria-pressed="${fav}">${fav?'★':'☆'}</button><div class="name"><div class="meta"><em class="${n.type==='소방'?'fire':''}">${escape(n.type)}</em><small>${escape(n.org)}</small></div><strong>${escape(n.title)}</strong><div class="meta"><span class="state s-${escape(review.status||'미검토')}">${escape(review.status||'미검토')}</span><small>${escape(assessment.label)}</small>${competeChip(n)}<small>${escape(n.id)}</small>${changed?'<span class="badge">변경 감지 · 재검토 필요</span>':''}</div>${tab==='우리 회사 후보'?'<small class="candidate-reasons reasons-label">추천 이유</small><ul class="chips">'+listingRanks.get(n.id).reasons.filter(r=>!/^(검토 규모 상한|견적 준비)/.test(r)).map(r=>'<li>'+escape(r)+'</li>').join('')+'</ul>':''}${s===6?'<details open><summary>AI 비교 '+(index+1)+'순위 · '+escape(aiRanking.model)+'</summary><ul>'+aiRanking.rankings.find(r=>r.id===n.id).reasons.map(r=>'<li>'+escape(r)+'</li>').join('')+'</ul><small>공개 회사 기준 AI 비교 · 견적 준비 부족은 후순위 보정 · 자격 확정 아님</small></details>':''}${s===4&&listingRanks.get(n.id).include?'<details class="priority" open><summary><b>검토 우선순위 '+(index+1)+'위</b> · 이유 보기</summary><ul>'+priorities.get(n.id).reasons.map(reason=>'<li>'+escape(reason)+'</li>').join('')+'</ul></details>':''}</div><div><small id="price-label-${escape(n.id)}">${Number.isFinite(n.price)?'기초금액':'추정가격 · 목록 (기초금액 아님)'}</small><strong id="price-${escape(n.id)}">${Number.isFinite(n.price)?money(n.price):Number.isFinite(n.estimatedPrice)?money(n.estimatedPrice):'확인 필요'}</strong></div><div class="when"><span class="dday ${!Number.isFinite(deadline)||left>3?'':left<=1?'urgent':'soon'}">${due}</span><strong>${date(n.deadline)}</strong><small>${escape(prep.reason)}</small></div><button class="more" data-action="detail" aria-expanded="${open}">${open?'닫기':'상세 보기'}</button>${open?`<div class="detail"><div class="actions"><a class="primary" href="/estimate-view?${new URLSearchParams({id:n.id})}">수량·견적 초안 만들기 →</a><a href="${escape(original)}" target="_blank" rel="noopener">나라장터 원문 ↗</a><small>확인 순서: ① 우리 회사 조건 대조 ② 일정·금액·첨부 ③ 맨 아래에서 검토 상태 저장. 참가 자격은 공고문 원문으로 최종 확인하세요.</small></div><div id="api-${escape(n.id)}">${noticeDetailMarkup(n)}</div><div class="llm-review" id="llm-${escape(n.id)}">${analysisMarkup(n.id)}</div><form class="review"><label>검토 상태 <select name="status">${states.map(s=>`<option${s===(review.status||'미검토')?' selected':''}>${s}</option>`).join('')}</select></label><textarea name="reason" maxlength="2000" aria-label="검토 사유" placeholder="판단 근거와 추가 확인 사항 (보류·제외 시 필수)">${escape(review.reason||'')}</textarea><button>검토 저장</button></form><small>${review.updatedAt?'저장: '+date(review.updatedAt):'아직 검토 기록이 없습니다.'} · 이 브라우저에만 저장</small></div>`:''}</article>`
   }).join('')||(tab==='우리 회사 후보'?'<div id="empty">현재 입력 조건의 후보가 없습니다. <a href="/company">전체 목록을 확인하거나 회사 조건을 조정</a>하거나 전체 탭에서 공고를 확인하세요.</div>':'<div id="empty">조건에 맞는 공고가 없습니다.</div>')
 }
 function renderKeepingDrafts(){
@@ -160,6 +256,9 @@ $('ai-prioritize').onclick=async()=>{
 $('more-candidates').onclick=()=>{candidateLimit+=30;render()}
 $('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render()}}
 $('list').onclick=e=>{
+  // "자세히 보기"를 다시 그려도 열림 상태를 유지한다(클릭 직후 open이 바뀌므로 반대로 기록).
+  const more=e.target.closest('details.bid-more > summary')?.parentElement
+  if(more){const id=more.closest('[data-id]').dataset.id;more.open?bidMoreOpen.delete(id):bidMoreOpen.add(id);return}
   const button=e.target.closest('button[data-action]');if(!button)return
   const id=button.closest('[data-id]').dataset.id
   if(button.dataset.action==='refresh-detail'){void loadNoticeDetails(id);return}
@@ -172,6 +271,23 @@ $('list').onclick=e=>{
   render()
   if(button.dataset.action==='detail'&&opened.has(id))void loadNoticeDetails(id,'GET')
 }
+$('list').onchange=e=>{
+ const select=e.target.closest('select[data-action="win-bidders"]');if(!select)return
+ const id=select.closest('[data-id]').dataset.id,n=data.find(x=>x.id===id),panel=$('api-'+id)
+ winBidders.set(id,Number(select.value));if(n&&panel){panel.innerHTML=noticeDetailMarkup(n);panel.querySelector('select[data-action="win-bidders"]')?.focus()}
+}
+// 낙찰 확률 곡선 위 십자선·툴팁
+$('list').onpointermove=e=>{
+ const svg=e.target.closest?.('svg.win-chart');if(!svg)return
+ const w=winCache.get(svg.dataset.key);if(!w)return
+ const box=svg.getBoundingClientRect(),vx=(e.clientX-box.left)/box.width*640,L=Number(svg.dataset.l),R=Number(svg.dataset.r)
+ const i=Math.max(0,Math.min(w.curve.length-1,Math.round((vx-L)/(640-L-R)*(w.curve.length-1)))),p=w.curve[i],x=L+i/(w.curve.length-1)*(640-L-R)
+ const cross=svg.querySelector('.cross');cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('visibility','visible')
+ const tip=svg.parentElement.querySelector('.win-tip');tip.hidden=false
+ tip.textContent=Math.round(p.amount).toLocaleString('ko-KR')+'원 · 낙찰 '+(p.win*100).toFixed(2)+'% · 하한 통과 '+(p.pass*100).toFixed(0)+'%'
+ tip.style.left=Math.min(box.width-200,Math.max(0,x/640*box.width-100))+'px'
+}
+$('list').onpointerout=e=>{const svg=e.target.closest?.('svg.win-chart');if(svg&&!svg.contains(e.relatedTarget)){svg.querySelector('.cross')?.setAttribute('visibility','hidden');const tip=svg.parentElement.querySelector('.win-tip');if(tip)tip.hidden=true}}
 $('list').onsubmit=e=>{
   e.preventDefault();const form=e.target,fields=new FormData(form),status=fields.get('status'),reason=fields.get('reason').trim()
   if(['보류','제외'].includes(status)&&!reason){message('보류·제외 사유를 입력하세요.');form.elements.reason.focus();return}

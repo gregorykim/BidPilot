@@ -19,10 +19,12 @@ test('비밀번호만으로 설정·입장, 외부 origin 검증, Secure 쿠키,
    homedir:()=>dir,originConfig:{settings:()=>settings({BIDPILOT_PUBLIC_ORIGIN:'https://test.trycloudflare.com'})},
    noticeDetailService:{noticeDetails:async()=>({status:200,body:{notice:{id:'n'}}})},
    analysisService:{analysisFor:async()=>({status:200,body:{available:false}})},
-   estimateService:{applyPricing:async()=>({status:200,body:{pricing:{basisDate:'2026-12-21'}}}),state:async()=>({status:200,body:{status:'idle'}}),start:async()=>({status:202,body:{running:true}}),startComparison:async()=>({status:202,body:{running:true}}),startVision:async()=>({status:202,body:{running:true}}),startDrawingScan:async()=>({status:202,body:{running:true}})},
+   estimateService:{read:async()=>({files:[{id:'f',format:'hwp'}]}),documentView:async()=>({status:200,body:{format:'hwp',blocks:[]}}),applyPricing:async()=>({status:200,body:{pricing:{basisDate:'2026-12-21'}}}),state:async()=>({status:200,body:{status:'idle'}}),start:async()=>({status:202,body:{running:true}}),startComparison:async()=>({status:202,body:{running:true}}),startVision:async()=>({status:202,body:{running:true}}),startDrawingScan:async()=>({status:202,body:{running:true}})},
    recommendationService:{recommend:async()=>({status:200,body:{rankings:[]}})},
    collectionService:{status:()=>({running:false,due:false}),refresh:()=>({running:true}),stop(){}},
    apiUsage:{summary:()=>({requests:0})},
+   attachmentStore:{storedFile:async(id,file)=>file==='f'?{id:'f',name:'a.hwp',path:'/nonexistent'}:null},
+   companyEstimates:{list:()=>[],KINDS:['기타'],add:async(buffer,meta)=>({status:200,body:{bytes:buffer.length,meta}}),remove:async id=>({status:200,body:{id}})},
    dataStore:{readNotices:()=>({notices:[]}),readNotice:()=>({id:'n',info:[{label:'계약 방법',value:'제한경쟁'}]})}})
   let source=fs.readFileSync('server.mjs','utf8').replace(/^import .*\n/gm,'')
   source=source.replaceAll("new URL(file,import.meta.url)","'index.html'").replaceAll("new URL(asset,import.meta.url)","asset")
@@ -38,6 +40,18 @@ test('비밀번호만으로 설정·입장, 외부 origin 검증, Secure 쿠키,
   r=response();await handler(request('POST','/recommendations','https://test.trycloudflare.com','{"ids":["n"]}'),r);assert.equal(r.status,401)
   r=response();await handler(request('POST','/recommendations','https://evil.example','{"ids":["n"]}',cookie),r);assert.equal(r.status,403)
   r=response();await handler(request('POST','/recommendations','https://test.trycloudflare.com','{"ids":["n"]}',cookie),r);assert.equal(r.status,200)
+  r=response();await handler(request('POST','/company-estimates?name=a.xlsx&kind=%EA%B8%B0%ED%83%80','https://test.trycloudflare.com','xx'),r);assert.equal(r.status,401)
+  r=response();await handler(request('POST','/company-estimates?name=a.xlsx','https://evil.example','xx',cookie),r);assert.equal(r.status,403)
+  r=response();await handler(request('POST','/company-estimates?name=a.xlsx&kind=%EA%B8%B0%ED%83%80&month=2025-03&tax=unknown','https://test.trycloudflare.com','xyz',cookie),r);assert.equal(r.status,200);assert.deepEqual(JSON.parse(r.body),{bytes:3,meta:{fileName:'a.xlsx',label:null,kind:'기타',month:'2025-03',taxBasis:'unknown'}})
+  r=response();await handler({...request('POST','/company-estimates?name=a.xlsx','https://test.trycloudflare.com','',cookie),headers:{host:'127.0.0.1:8787',origin:'https://test.trycloudflare.com',cookie,'content-length':String(21*1024*1024)}},r);assert.equal(r.status,413)
+  r=response();await handler(request('GET','/company-estimates','',''),r);assert.equal(r.status,401)
+  r=response();await handler(request('GET','/estimate-document?id=n&file=x','',''),r);assert.equal(r.status,401)
+  r=response();await handler(request('GET','/document-view','',''),r);assert.equal(r.status,401)
+  r=response();await handler(request('GET','/estimate-file?id=n&file=f','','',cookie),r);assert.equal(r.status,404,'원본 내려받기 차단')
+  r=response();await handler(request('GET','/estimate-file?id=n&file=f&preview=1&page=1','','',cookie),r);assert.equal(r.status,400,'PDF가 아니면 페이지 이미지 없음')
+  r=response();await handler(request('GET','/estimate-document?id=n&file=f','','',cookie),r);assert.equal(r.status,200)
+  r=response();await handler(request('GET','/estimate-document?id=n&file=zz','','',cookie),r);assert.equal(r.status,404)
+  r=response();await handler(request('GET','/company-estimates','','',cookie),r);assert.equal(r.status,200)
   r=response();await handler(request('POST','/analysis?id=n','https://test.trycloudflare.com'),r);assert.equal(r.status,401)
   r=response();await handler(request('POST','/analysis?id=n','https://evil.example','',cookie),r);assert.equal(r.status,403)
   r=response();await handler(request('GET','/analysis?id=n',undefined,'',cookie),r);assert.equal(r.status,200)

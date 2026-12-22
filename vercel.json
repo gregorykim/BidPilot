@@ -104,6 +104,14 @@
       "destination": "/api/portal?op=estimate-file"
     },
     {
+      "source": "/company-estimates",
+      "destination": "/api/portal?op=company-estimates"
+    },
+    {
+      "source": "/company-estimates-delete",
+      "destination": "/api/portal?op=company-estimates-delete"
+    },
+    {
       "source": "/estimate-vision",
       "destination": "/api/portal?op=estimate-vision"
     },

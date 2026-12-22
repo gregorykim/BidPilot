@@ -10,6 +10,7 @@
 | 인증·라우트·API·캐시·수집 | 해당 `test/*.test.cjs`와 전체 `npm test`. 저장본 유지·재시작·차수·호출 제한·origin 경계 확인 |
 | 회사·추천·RAG | 관련 회귀 검사 + 전체 `npm test`. 원거리/과대 금액/준비기간/취소, 증빙과 참고값, 문헌 적용 범위 확인 |
 | 파서·도면 추출·매칭 | 전체 `npm test` + `npm run verify:drawings` + `npm run verify:ghp`. 새 실제 입력에서 원문·영역·미확인 범위 확인 |
+| 낙찰하한율·하한 금액 계산·예정가격 모델 | 전체 `npm test` + `npm run verify:award-floor` + `npm run verify:plan-model` + `npm run verify:win-model`(모두 저장값만, 호출 0회). 낙찰 결과가 우리 하한보다 낮거나, 업체별 미달 판정이 다르거나, ±3% 예비가격이 배치 규칙에 어긋나면 실패. 모델 백분위 분포(10~90% 약 80%)와 낙찰 확률 보정(예측 대 실제 낙찰 횟수)은 출력으로 확인 |
 | 단가·수량·반올림·견적 저장 | 전체 `npm test` + `npm run verify:pricing`. 직접 계산 대조와 수정/재조회/취소/CSV를 화면에서 확인 |
 | 여러 기능 변경·누적 구현 배포 | 전체 `npm test` + 세 가지 `verify:*`. 변경된 UI 흐름과 실행 환경 차이 확인 |
 
