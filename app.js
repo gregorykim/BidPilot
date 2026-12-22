@@ -43,6 +43,7 @@ function noticeDetailMarkup(n){
 function floorMarkup(n){
  const f=floorFor(n),row=(label,value)=>'<div class="llm-fact"><dt>'+label+'</dt><dd>'+value+'</dd></div>',won=v=>escape(Math.round(v).toLocaleString('ko-KR'))+'원'
  const rows=[row('낙찰하한율',f.rate!==null?escape(f.rate)+'%':'미제공 · 공고문 확인')]
+ if(f.base&&Number.isFinite(f.lo))rows.push(row('사정률 가능 범위 <small>(예정가격 ÷ 기초금액)</small>',escape((100+f.lo).toFixed(3))+'% ~ '+escape((100+f.hi).toFixed(3))+'%'))
  if(f.prices)rows.push(row('예정가격 가능 범위',won(f.prices[0])+' ~ '+won(f.prices[1])+'<br><small>기초금액 '+won(f.base)+' × ('+escape(f.lo)+'% ~ +'+escape(f.hi)+'%)</small>'))
  if(f.ceilings)rows.push(row('우리 회사 통과 상한 <small>(수행능력 −'+escape(Math.round(f.deficit*100)/100)+'점)</small>','<b>'+won(f.ceilings[0])+' ~ '+won(f.ceilings[1])+'</b><br><small>이보다 높게 쓰면 가격점수가 모자라 95점 미만</small>'))
  if(f.floors)rows.push(row(f.deficit?'낙찰하한 금액 범위 <small>(우리 회사 기준)</small>':'낙찰하한 금액 범위','<b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b><br><small>'+(f.useA?'(예정가격 − A값) × 하한율 + A값':'예정가격 × 하한율')+' · 원 단위 올림</small>'))
@@ -81,6 +82,18 @@ function glanceMarkup(n,state={}){
  else if(typical)items.push('<b>경쟁</b>: 비슷한 과거 공고 기준 약 <b>'+escape(Math.round(typical).toLocaleString('ko-KR'))+'곳</b>이 참가할 것으로 보입니다.'+(win!==null?' 이 정도면 가장 유리한 금액으로 써도 1등 확률은 <b>약 '+pct(win)+'</b>입니다.':''))
  else items.push('<b>경쟁</b>: 저장된 낙찰 결과에 '+(method?'<b>'+escape(method)+'</b> 방식 공고가 3건 미만이라':'같은 결정방법 공고가 없어')+' 참가 업체 수를 추정하지 않았습니다. 다른 결정방법의 참가 수는 크게 달라(예: 적격심사 중앙 약 460곳, 소액수의견적 약 54곳) 섞어 쓰지 않습니다.'+(/최저가/.test(method)?' 이 방식은 대학·산학협력단 등 발주 공고가 대부분이고, 공공 낙찰정보에서 결과가 거의 확인되지 않았습니다.':''))
  const qual=qualMarkup(n,f);if(qual)items.push(qual)
+ // 기준 숫자: 낙찰하한율·A값·사정률(예정가격 ÷ 기초금액). 업체들이 흔히 쓰는 표현으로 같은 계산을 보여준다.
+ if(f.rate!==null){
+  const r3=v=>escape(Number(v).toFixed(3))+'%',parts=['낙찰하한율 <b>'+escape(f.rate)+'%</b>']
+  if(f.base){
+   parts.push(f.useA?'A값 <b>'+won(f.a)+'</b> (기초금액의 '+r3(f.a/f.base*100)+')':f.useA===false?'A값 미적용':'A값 확인 필요')
+   const m=f.lo!==undefined&&BidEligibility.planPrice.summary(f)
+   parts.push('사정률(예정가격 ÷ 기초금액) 가능 범위 '+r3(100+f.lo)+' ~ '+r3(100+f.hi)+(m?', 모델 80% '+r3(m.ratio[0])+' ~ '+r3(m.ratio[2])+'(중앙 '+r3(m.ratio[1])+')':''))
+  }else parts.push('A값·사정률은 기초금액을 조회하면 계산합니다')
+  const a=p?.assessment;if(a&&f.base)parts.push('개찰 '+escape(a.count)+'건의 실제 사정률은 중앙 '+r3(a.median)+'(10~90%: '+r3(a.p10)+' ~ '+r3(a.p90)+')')
+  const s=p?.self;if(s?.plannedExact&&s.baseAmount)parts.push('<b>이 공고 실제 사정률 '+r3(s.plannedPrice/s.baseAmount*100)+'</b>, 1등 투찰금액은 기초금액의 '+r3(s.amount/s.baseAmount*100))
+  items.push('<b>기준 숫자</b>: '+parts.join(' · ')+'. <small>'+(f.base?'사정률이 1%p 바뀌면 탈락선은 약 '+money(f.base*0.01*f.rate/100)+'(기초금액 × 1% × 하한율) 움직입니다.':'')+' 사정률은 추첨으로 정해져 미리 알 수 없습니다(43건 검사에서 예측 단서 없음).</small>')
+ }
  if(f.floors){
   const m=BidEligibility.planPrice.summary(f)
   items.push('<b>탈락선</b>(이보다 낮게 쓰면 탈락'+(f.deficit?', 우리 회사 수행능력 −'+escape(Math.round(f.deficit*100)/100)+'점 기준':'')+'): 예정가격 추첨에 따라 <b>'+won(f.floors[0])+' ~ '+won(f.floors[1])+'</b> 사이에서 정해집니다 ('+money(f.floors[1]-f.floors[0])+' 폭).'+(m?.floors?' 대부분(80%)은 '+won(m.floors[0])+' ~ '+won(m.floors[2])+'입니다. 분포의 가운데는 약 '+won(m.floors[1])+'이지만 실제 탈락선은 보통 이 값에서 ±100만 원 안팎 벗어납니다(개찰 43건 중앙 95만 원, 예정가격의 0.45%). <b>이 값을 투찰 금액으로 쓰면 안 됩니다.</b> 43건에서 이 값으로 썼다면 1순위 0건, 하한 미달 17건이었습니다.':''))
