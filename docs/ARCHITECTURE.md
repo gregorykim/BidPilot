@@ -6,7 +6,7 @@
 
 | 영역 | 진입점 → 처리 모듈 | 저장·화면 |
 |---|---|---|
-| 로컬 앱 | `server.mjs`, `lib/origins.cjs` | `dashboard.html`/`app.js`, 비밀번호·origin 검사 |
+| 로컬 앱 | `server.mjs`, `lib/origins.cjs` | `dashboard.html`/`app.js`, 사용 설명서 `guide.html`(`/guide`), 비밀번호·origin 검사 |
 | 서버리스 화면 | `vercel.json` → `api/portal.js` | 로컬과 다른 실행 환경. 문서 기능 503 |
 | 수집 | `scripts/collect.mjs`, `refresh.mjs`, `watch.mjs` → `collection-plan.cjs`, `collector.cjs`, `windows.cjs` | `data.cjs`, 수집본·구간 캐시 |
 | 낙찰 목록·개찰 결과 | `scripts/collect-awards.mjs`(자동 수집 `refresh.mjs` 뒤에도 실행) → `awards.cjs`, `award-results.cjs`; 화면 요약 `award-stats.cjs` | `data/cache/awards/<월요일>.json`(7일 창), `data/cache/awards/notices/<공고ID>.json`(예비가격·개찰순위) |

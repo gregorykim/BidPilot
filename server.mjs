@@ -100,10 +100,10 @@ const server=createServer(async(req,res)=>{
     }
     if(req.method==='GET'){
       if(path==='/status')return send(200,JSON.stringify({setup:!existsSync(account)}),'application/json')
-      if(['/notices','/app.js','/eligibility.js','/company','/company.html','/company.js','/estimate-view','/estimate.html','/estimate.js','/estimate-math.js','/document-view','/document.js'].includes(path)){
+      if(['/notices','/app.js','/eligibility.js','/company','/company.html','/company.js','/estimate-view','/estimate.html','/estimate.js','/estimate-math.js','/document-view','/document.js','/guide'].includes(path)){
         if(!loggedIn)return send(401,'로그인이 필요합니다.')
         if(path==='/notices')return send(200,JSON.stringify(dataStore.readNotices()),'application/json')
-        const asset={'/app.js':'app.js','/eligibility.js':'eligibility.js','/company':'company.html','/company.html':'company.html','/company.js':'company.js','/estimate-view':'estimate.html','/estimate.html':'estimate.html','/estimate.js':'estimate.js','/estimate-math.js':'estimate-math.js','/document-view':'document.html','/document.js':'document.js'}[path]
+        const asset={'/app.js':'app.js','/eligibility.js':'eligibility.js','/company':'company.html','/company.html':'company.html','/company.js':'company.js','/estimate-view':'estimate.html','/estimate.html':'estimate.html','/estimate.js':'estimate.js','/estimate-math.js':'estimate-math.js','/document-view':'document.html','/document.js':'document.js','/guide':'guide.html'}[path]
         return send(200,readFileSync(new URL(asset,import.meta.url)),asset.endsWith('.html')?'text/html':'text/javascript')
       }
       if(path==='/dashboard.html'&&!loggedIn)return redirect()
