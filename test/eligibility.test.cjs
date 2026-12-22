@@ -121,12 +121,12 @@ test('win curve: zero below every floor, more competitors lower the best chance,
 test('bidFloor qualification deficit matches 예규 393 price score at the won boundary',()=>{
  const {bidFloor}=require('../eligibility.js')
  const M='적격심사제-추정가격이 4억원 미만 2억원 이상인 입찰공사(실적제한 아님, 전문공사)'
- const notice=(method=M)=>({lowerRate:'89.745',awardMethod:method,details:{amounts:{rows:[{bssamt:'287654321',rsrvtnPrceRngBgnRate:'-2',rsrvtnPrceRngEndRate:'+2',bidPrceCalclAYn:'Y',npnInsrprm:'1234567',mrfnHealthInsrprm:'2345678',rtrfundNon:'345678',odsnLngtrmrcprInsrprm:'45678',sftyMngcst:'3456789',sftyChckMngcst:'0'}]}}})
+ const notice=(method=M)=>({lowerRate:'89.745',awardMethod:method,details:{amounts:{rows:[{bssamt:'287654321',rsrvtnPrceRngBgnRate:'-2',rsrvtnPrceRngEndRate:'+2',bidPrceCalclAYn:'Y',qltyMngcstAObjYn:'N',npnInsrprm:'1234567',mrfnHealthInsrprm:'2345678',rtrfundNon:'345678',odsnLngtrmrcprInsrprm:'45678',sftyMngcst:'3456789',sftyChckMngcst:'0'}]}}})
  // 예규 별표 6 가격점수: 비율은 소수점 다섯째 자리에서 반올림, 90.25% 이상 예정가격 이하는 85점, 최저 2점. 통과 95점.
  const passes=(B,P,a,d)=>{if(B>P)return false;const r=Math.round((B-a)/(P-a)*1e4)/100,price=r>=90.25?85:Math.max(2,90-20*Math.abs(90-r));return 10-d+price>=95-1e-9}
  const base=bidFloor(notice())
  assert.deepEqual(bidFloor(notice(),{deficit:0}).floors,base.floors)
- for(const d of [0.2,0.5,1,2.5,4.9]){
+ for(const d of [0.2,0.5,1,2.5,4.9,1/1.2,0.1+0.2]){
   const f=bidFloor(notice(),{deficit:d})
   for(const P of [f.prices[0]|0,Math.floor((f.prices[0]+f.prices[1])/2),f.prices[1]|0]){
    const lo=f.floorAt(P),hi=f.ceilAt(P)
@@ -141,4 +141,13 @@ test('bidFloor qualification deficit matches 예규 393 price score at the won b
  assert.equal(other.deficit,0);assert.equal(other.ceilAt,null);assert.deepEqual(other.floors,base.floors)
  const small={...notice('소액수의견적'),lowerRate:'87.745'},sf=bidFloor(small,{deficit:2})
  assert.equal(sf.floorAt,sf.standardAt) // 하한율이 다른 공고는 그 하한율 그대로
+})
+
+test('bidFloor refuses unknown A flag and unknown 추정가격 over 100억',()=>{
+ const {bidFloor}=require('../eligibility.js')
+ const n=(row,extra={})=>({lowerRate:'89.745',...extra,details:{amounts:{rows:[{bssamt:'100000000',rsrvtnPrceRngBgnRate:'-2',rsrvtnPrceRngEndRate:'+2',...row}]}}})
+ assert.match(bidFloor(n({})).reason,/A값 적용 여부/)
+ assert.match(bidFloor(n({bidPrceCalclAYn:'Y',npnInsrprm:'1',mrfnHealthInsrprm:'1',rtrfundNon:'1',odsnLngtrmrcprInsrprm:'1',sftyMngcst:'1',sftyChckMngcst:'1'})).reason,/A값 적용 여부/)
+ assert.ok(bidFloor(n({bidPrceCalclAYn:'N'})).floorAt)
+ assert.match(bidFloor({...n({bidPrceCalclAYn:'N'}),details:{amounts:{rows:[{bssamt:'12000000000',rsrvtnPrceRngBgnRate:'-2',rsrvtnPrceRngEndRate:'+2',bidPrceCalclAYn:'N'}]}}}).reason,/100억/)
 })

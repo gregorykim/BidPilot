@@ -61,7 +61,7 @@ const floorFor=n=>BidEligibility.bidFloor(n,{deficit:deficitOf(n)})
 function qualMarkup(n,f){
  if(!f.qualification)return ''
  const e=qualEstimate(n),d=deficitOf(n),chosen=qualDeficit.has(n.id),opts=[...new Set([0,0.1,0.2,0.3,0.5,1,1.5,2,3,4,5,e.deficit??0,d])].sort((a,b)=>a-b)
- const select='<select data-action="qual-deficit" aria-label="적격심사 수행능력 부족 점수">'+opts.map(v=>'<option value="'+v+'"'+(v===d?' selected':'')+'>'+(v?'−'+v+'점':'만점(10점)')+(v===e.deficit?' · 회사 정보 추정':'')+'</option>').join('')+'</select>'
+ const select='<select data-action="qual-deficit" aria-label="적격심사 수행능력 부족 점수">'+opts.map(v=>'<option value="'+v+'"'+(v===d?' selected':'')+'>'+(v?'−'+Math.round(v*100)/100+'점':'만점(10점)')+(v===e.deficit?' · 회사 정보 추정':'')+'</option>').join('')+'</select>'
  const why=e.deficit!==null?escape(e.parts.join(', '))+'. '+escape(e.note):escape(e.reason)
  return '<b>우리 회사 적격심사</b>: 수행능력 '+select+' 기준으로 계산합니다'+(chosen?' (직접 선택)':e.deficit===null?' (만점 가정)':'')+'. <small>'+why+'</small>'
 }
@@ -100,8 +100,9 @@ function competeChip(n){
 }
 // 낙찰 확률 곡선(모델): 예정가격 모의 추첨 × 경쟁 업체 투찰 분포(서버가 개찰 결과로 만든 분위수). 투찰 금액 추천이 아니다.
 const winCache=new Map(),winBidders=new Map()
+const winKey=(n,f,N)=>n.id+':'+N+':'+f.base+':'+f.a+':'+f.deficit+':'+n.pastAwards.competitors.bids
 function winData(n,f,N){
- const key=n.id+':'+N+':'+f.base+':'+f.a+':'+f.deficit+':'+n.pastAwards.competitors.bids
+ const key=winKey(n,f,N)
  if(!winCache.has(key))winCache.set(key,BidEligibility.planPrice.winCurve(f,{quantiles:n.pastAwards.competitors.quantiles,bidders:N}))
  return winCache.get(key)
 }
@@ -120,13 +121,13 @@ function winMarkup(n){
  return '<h4>낙찰 확률 곡선 <small>(모델 · 투찰 금액 추천 아님)</small></h4>'
   +'<p><label>경쟁 업체 수 가정 <select data-action="win-bidders">'+options.map(k=>'<option value="'+k+'"'+(k===N?' selected':'')+'>'+k+'곳'+(typical&&k===Math.round(typical)?' (비슷한 공고 중앙값)':'')+'</option>').join('')+'</select></label></p>'
   +'<p>참가 '+escape(N)+'곳이면 가장 높은 낙찰 확률은 <b>'+pct(w.best.win)+'</b> ('+won(w.best.amount)+'으로 쓸 때). <small>다른 가정: '+others+'</small></p>'
-  +'<div class="win-wrap"><svg class="win-chart" data-key="'+escape(n.id+':'+N+':'+f.base+':'+f.a+':'+c.bids)+'" data-l="'+L+'" data-r="'+R+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="투찰 금액별 낙찰 확률. 최고 '+pct(w.best.win)+' ('+won(w.best.amount)+')">'
+  +'<div class="win-wrap"><svg class="win-chart" data-key="'+escape(winKey(n,f,N))+'" data-l="'+L+'" data-r="'+R+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="투찰 금액별 낙찰 확률. 최고 '+pct(w.best.win)+' ('+won(w.best.amount)+')">'
   +yt.map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="grid"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="tick">'+pct(v)+'</text>').join('')
   +xt.map((v,i)=>'<text x="'+X(v).toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+(i===0?'start':i===xt.length-1?'end':'middle')+'" class="tick">'+short(v)+'</text>').join('')
   +'<path d="'+path+'" class="line"/><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="5" class="best"/><text x="'+(bx+(anchor==='end'?-9:9)).toFixed(1)+'" y="'+(by-8).toFixed(1)+'" text-anchor="'+anchor+'" class="label">최고 '+pct(w.best.win)+'</text>'
   +'<line class="cross" y1="'+T+'" y2="'+(H-B)+'" x1="0" x2="0" visibility="hidden"/></svg><div class="win-tip" hidden></div></div>'
   +'<details><summary>표로 보기</summary><table class="gap-table"><thead><tr><th>투찰 금액</th><th>하한 통과 확률</th><th>낙찰 확률</th></tr></thead><tbody>'+w.curve.filter((_,i)=>i%10===0||w.curve[i]===w.best).map(p=>'<tr'+(p===w.best?' class="on"':'')+'><td>'+won(p.amount)+'</td><td>'+pct(p.pass)+'</td><td>'+pct(p.win)+'</td></tr>').join('')+'</tbody></table></details>'
-  +'<p><small>예정가격을 '+escape(w.runs.toLocaleString('ko-KR'))+'번 모의 추첨하고, 경쟁 업체가 과거 개찰 '+escape(c.notices)+'건의 투찰 '+escape(c.bids.toLocaleString('ko-KR'))+'건과 같은 분포(기초금액 기준 하한 대비 비율)로 서로 독립적으로 쓴다고 가정한 가격 1순위 확률입니다. 적격심사 점수 통과·동일 금액 추첨은 반영하지 않습니다. 참가가 많을수록 어떤 금액도 확률이 1% 안팎이라, 금액보다 경쟁이 적은 공고를 고르는 데 더 쓸모 있습니다. 2026-12-22 검증(공고 하나씩 뺀 43건): 실제 낙찰금액이 모델 10~90% 범위에 40건, 곡선 전체 예측 낙찰 72회 대비 실제 61회로 다소 낙관적입니다. 경쟁이 적을 때 곡선 오른쪽 끝 값은 특히 낙관적일 수 있습니다.</small></p>'
+  +'<p><small>예정가격을 '+escape(w.runs.toLocaleString('ko-KR'))+'번 모의 추첨하고, 경쟁 업체가 과거 개찰 '+escape(c.notices)+'건의 투찰 '+escape(c.bids.toLocaleString('ko-KR'))+'건과 같은 분포(기초금액 기준 하한 대비 비율)로 서로 독립적으로 쓴다고 가정한 가격 1순위 확률입니다. 적격심사는 위 요약 상자에서 고른 우리 회사 수행능력 점수만 반영하고 경쟁 업체는 만점으로 봅니다. 동일 금액 추첨은 반영하지 않습니다. 참가가 많을수록 어떤 금액도 확률이 1% 안팎이라, 금액보다 경쟁이 적은 공고를 고르는 데 더 쓸모 있습니다. 2026-12-22 검증(공고 하나씩 뺀 43건): 실제 낙찰금액이 모델 10~90% 범위에 40건, 곡선 전체 예측 낙찰 72회 대비 실제 61회로 다소 낙관적입니다. 경쟁이 적을 때 곡선 오른쪽 끝 값은 특히 낙관적일 수 있습니다.</small></p>'
 }
 // 저장된 낙찰 목록 요약(서버 award-stats). 실제 결과 참고용이며 투찰 금액 추천이 아니다.
 function awardsMarkup(n){
@@ -145,7 +146,7 @@ function awardsMarkup(n){
  }
  const groups=(p.groups||[]).filter(g=>g.count)
  if(!groups.length)return html+'<p>같은 낙찰자 결정방법의 저장된 과거 낙찰 결과가 없습니다'+(p.range?' ('+day(p.range.start)+' ~ '+day(p.range.end)+' 낙찰 목록 기준)':' (낙찰 목록 미수집)')+'.</p>'
- html+='<dl class="facts">'+groups.map(g=>'<div class="llm-fact"><dt>'+escape(g.label)+' · '+cnt(g.count)+'건'+(g.count<10?' <small>(표본 적음)</small>':'')+'</dt><dd>낙찰률 중앙 <b>'+pc(g.rate.median)+'</b> <small>(10~90%: '+pc(g.rate.p10)+' ~ '+pc(g.rate.p90)+')</small>'+(g.gap?'<br>하한율보다 중앙 '+pp(g.gap.median)+' <small>(10~90%: '+pp(g.gap.p10)+' ~ '+pp(g.gap.p90)+(g.gap.below?' · 하한율 미만 '+cnt(g.gap.below)+'건':'')+')</small>':'')+'<br>참가업체 중앙 '+cnt(g.bidders.median)+'곳 <small>(10~90%: '+cnt(g.bidders.p10)+' ~ '+cnt(g.bidders.p90)+'곳)</small></dd></div>').join('')+'</dl>'
+ html+='<dl class="facts">'+groups.map(g=>'<div class="llm-fact"><dt>'+escape(g.label)+' · '+cnt(g.count)+'건'+(g.count<10?' <small>(표본 적음)</small>':'')+'</dt><dd>낙찰률 중앙 <b>'+pc(g.rate.median)+'</b> <small>(10~90%: '+pc(g.rate.p10)+' ~ '+pc(g.rate.p90)+')</small>'+'<br>참가업체 중앙 '+cnt(g.bidders.median)+'곳 <small>(10~90%: '+cnt(g.bidders.p10)+' ~ '+cnt(g.bidders.p90)+'곳)</small></dd></div>').join('')+'</dl>'
  const gaps=(p.floorGaps||[]).filter(b=>b.count)
  if(gaps.length){
   const typical=groups[0].bidders.median,mark=b=>typical!==null&&typical>=b.lo&&typical<(b.hi??Infinity)

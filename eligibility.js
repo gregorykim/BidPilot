@@ -149,18 +149,22 @@ function bidFloor(notice,{deficit=0}={}){
  const prices=[base*(100+lo)/100,base*(100+hi)/100],net=num(r.bssAmtPurcnstcst)
  const netFloors=Number.isFinite(net)&&net>0&&prices[1]<1e10?prices.map(p=>Math.ceil(Math.ceil(net*p/base-1e-9)*98/100-1e-9)):null
  if(out.rate===null)return {...out,base,lo,hi,prices,net,netFloors,reason:'낙찰하한율이 제공되지 않았습니다.'}
- if(Number(notice.estimatedPrice)>=1e10)return {...out,base,lo,hi,prices,net,netFloors,reason:'추정가격 100억 원 이상 공사는 A값에 표준시장단가(90%)가 포함되는데 기초금액 자료에 없어 하한 금액을 계산하지 않았습니다.'}
+ // 추정가격을 모르면 예정가격 상한(부가세 포함이라 추정가격보다 크다)이 100억 미만일 때만 계산한다.
+ const estimated=Number(notice.estimatedPrice)
+ if(Number.isFinite(estimated)&&notice.estimatedPrice!==null&&notice.estimatedPrice!==''?estimated>=1e10:prices[1]>=1e10)return {...out,base,lo,hi,prices,net,netFloors,reason:'추정가격 100억 원 이상 공사는 A값에 표준시장단가(90%)가 포함되는데 기초금액 자료에 없어 하한 금액을 계산하지 않았습니다.'}
+ if(!['Y','N'].includes(r.bidPrceCalclAYn)||(r.bidPrceCalclAYn==='Y'&&!['Y','N'].includes(r.qltyMngcstAObjYn)))return {...out,base,lo,hi,prices,net,netFloors,reason:'A값 적용 여부가 제공되지 않아 하한 금액을 계산하지 않았습니다.'}
  const useA=r.bidPrceCalclAYn==='Y',parts=useA?[...A_PARTS,...(r.qltyMngcstAObjYn==='Y'?[['qltyMngcst','품질관리비']]:[])].map(([k,label])=>({label,value:num(r[k])})):[]
  if(parts.some(p=>!Number.isFinite(p.value)))return {...out,base,lo,hi,prices,net,netFloors,reason:'A값 항목 일부가 비어 있어 하한 금액을 계산하지 않았습니다.'}
  const a=parts.reduce((s,p)=>s+p.value,0),rateMilli=Math.round(out.rate*1000)
  // Integer-ish math so 원 단위 올림이 부동소수 오차로 1원 커지지 않게 한다.
  const at=milli=>p=>Math.ceil(Math.round((p-a)*milli)/100000+a-1e-9),standardAt=at(rateMilli)
- const qualification=LOCAL_QUALIFICATION.test(notice.awardMethod||'')&&rateMilli===89745,d=qualification?Math.max(0,Math.round(Number(deficit)*10)/10||0):0
+ const qualification=LOCAL_QUALIFICATION.test(notice.awardMethod||'')&&rateMilli===89745,d=qualification?Math.max(0,Number(deficit)||0):0
  const common={...out,base,lo,hi,prices,net,netFloors,useA,a,parts,standardAt,qualification,deficit:d,smallContract:/소액수의/.test(notice.awardMethod||'')}
  if(d>=5)return {...common,reason:'수행능력이 5점 이상 모자라면 가격점수를 만점 받아도 95점이 되지 않아 적격심사를 통과할 수 없습니다.'}
  // 우리 회사 하한·상한(투찰 금액 B가 통과하는 범위). 상한은 그 금액까지 통과(포함)한다.
  // 투찰률(%)은 0.01 단위이므로 필요한 최저·최고 투찰률을 그 단위로 올림·내림한 뒤 반올림 경계(±0.005%)로 바꾼다.
- const shift=Math.round(50*d),floorAt=d>0?at(Math.ceil((89750+shift)/10)*10-5):standardAt,ceilAt=d>0?p=>at(Math.floor((90250-shift)/10)*10+5)(p)-1:null
+ // 1e-9: 0.1점 단위 입력의 부동소수 오차로 격자 한 칸이 밀리지 않게 한다. 부족분은 반올림하지 않는다(0.83점을 0.8점으로 보면 통과로 잘못 표시).
+ const shift=50*d,floorAt=d>0?at(Math.ceil((89750+shift)/10-1e-9)*10-5):standardAt,ceilAt=d>0?p=>at(Math.floor((90250-shift)/10+1e-9)*10+5)(p)-1:null
  return {...common,floors:prices.map(floorAt),floorAt,ceilAt,ceilings:ceilAt?prices.map(ceilAt):null}
 }
 // 예정가격 분포 모델(몬테카를로). 예정가격 = 복수예비가격 15개 중 추첨된 4개의 평균.
@@ -208,8 +212,8 @@ function qualificationEstimate(notice,profile={},today=new Date().toISOString().
  else if(String(profile.performance3Years??'')!==''&&perf>=0&&estimate>0){
   const ratio=perf/estimate,grade=[.6,.5,.4,.3].findIndex(t=>ratio>=t),points=(general?[4.8,3.8,2.8,1.8,0.8]:[5,4,3,2,1])[grade<0?4:grade]
   const full=general?4.8:5,scale=bracket===7?4/full:1
-  experience=Math.round((full-points)*scale*100)/100
-  parts.push('시공경험 −'+experience+'점 (최근 3년 실적이 추정가격의 '+Math.round(ratio*100)+'%)')
+  experience=(full-points)*scale
+  parts.push('시공경험 −'+Math.round(experience*100)/100+'점 (최근 3년 실적이 추정가격의 '+Math.round(ratio*100)+'%)')
  }else missing.push('최근 3년 실적 합계')
  const rating=String(profile.creditRating||'').toUpperCase().replace(/[°O0]$/,'').trim(),valid=!profile.creditValidUntil||profile.creditValidUntil>=today
  let management=null
@@ -219,7 +223,7 @@ function qualificationEstimate(notice,profile={},today=new Date().toISOString().
   if(score===null)missing.push('신용등급 형식('+rating+')');else{management=Math.round((5-score)*100)/100;parts.push('경영상태 −'+management+'점 (신용등급 '+rating+')')}
  }else missing.push(rating?'유효한 신용등급(유효기간 지남)':'신용등급')
  if(missing.length)return {deficit:null,parts,reason:'회사 정보에 '+missing.join(', ')+'이(가) 없어 추정하지 않았습니다.'}
- return {deficit:Math.round((experience+management)*10)/10,parts,note:'접근성·특별신인도·결격 감점은 반영하지 않았습니다'+(bracket===7||general?' (접근성 점수를 받는다고 가정)':'')+'.'}
+ return {deficit:Math.round((experience+management)*1e6)/1e6,parts,note:'접근성·특별신인도·결격 감점은 반영하지 않았습니다'+(bracket===7||general?' (접근성 점수를 받는다고 가정)':'')+'.'}
 }
 function drawPercentile(prices,planned){
  let below=0,equal=0,total=0
