@@ -14,6 +14,7 @@
 |---|---|
 | [시작 안내](../README.md) | 실행 방법과 기능 개요 |
 | [환경 설정](../SETUP.md) | API·LLM·파서·미리보기·운영 점검 |
+| [고정 주소 터널](named-tunnel.md) | Cloudflare 이름 있는 터널로 주소 고정(수동 절차, 미검증) |
 | [첨부 수량·견적](quantity-estimate.md) | 지원 형식·읽기 범위·중단/재개·수량 근거 |
 | [장비·자재 자료](material-price-sources.md) | 공식 엑셀 조회·확보 상태, 정확 규격·연월·세금 기준 |
 | [품셈·단가](estimate-pricing.md) | 직원 수정, 계산 범위, 출처·기준연도 갱신 |
