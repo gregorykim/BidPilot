@@ -66,3 +66,54 @@ test('견적 준비 기간을 확보한 후보가 임박 후보보다 먼저 오
  assert.equal(preparation({...base,deadline:new Date(now+3*86400000).toISOString()},p,now).tier,0)
  assert.equal(preparation(base,p,now).tier,2)
 })
+test('낙찰하한 금액 범위: 예비가격 범위와 A값을 반영하고 빈 값은 0으로 바꾸지 않음',()=>{
+ const {bidFloor}=require('../eligibility.js')
+ const row={bssamt:'344046000',rsrvtnPrceRngBgnRate:'-3',rsrvtnPrceRngEndRate:'+3',bidPrceCalclAYn:'Y',npnInsrprm:'3665622',mrfnHealthInsrprm:'2774297',rtrfundNon:'1774933',odsnLngtrmrcprInsrprm:'364542',sftyMngcst:'6954388',sftyChckMngcst:'0',qltyMngcst:'0',qltyMngcstAObjYn:'Y',bssAmtPurcnstcst:'299027645'}
+ const r=bidFloor({lowerRate:'89.745',details:{amounts:{rows:[row]}}})
+ assert.equal(r.a,15533782);assert.deepEqual(r.prices,[333724620,354367380])
+ // (333,724,620 − 15,533,782) × 0.89745 + 15,533,782 = 301,094,149.56 → 올림
+ assert.deepEqual(r.floors,[301094150,319619995])
+ assert.equal(bidFloor({lowerRate:'89.745',details:{amounts:{rows:[{...row,bidPrceCalclAYn:'N'}]}}}).floors[0],Math.ceil(333724620*0.89745))
+ assert.match(bidFloor({lowerRate:'89.745',details:{amounts:{rows:[{...row,npnInsrprm:''}]}}}).reason,/A값/)
+ assert.equal(bidFloor({lowerRate:'1',details:{amounts:{rows:[row]}}}).rate,null)
+ assert.match(bidFloor({lowerRate:'89.745'}).reason,/조회하지/)
+ assert.match(bidFloor({lowerRate:'89.745',details:{amounts:{rows:[{...row,bssamt:''}]}}}).reason,/공개되지/)
+ // 순공사원가 98%: 299,027,645 × (예정가격/기초금액) 절상 × 0.98 절상
+ assert.deepEqual(r.prices.map(r.floorAt),r.floors)
+ assert.deepEqual(r.netFloors,[Math.ceil(Math.ceil(299027645*0.97)*0.98),Math.ceil(Math.ceil(299027645*1.03)*0.98)])
+ const big=bidFloor({lowerRate:'87.495',estimatedPrice:12e9,details:{amounts:{rows:[row]}}});assert.equal(big.floors,undefined);assert.match(big.reason,/표준시장단가/)
+ assert.equal(bidFloor({lowerRate:'89.745',awardMethod:'소액수의견적-소액수의견적(2인 이상 견적 제출)',details:{amounts:{rows:[row]}}}).smallContract,true)
+})
+
+test('plan price model: ±3% reserves follow the 8-below/7-above bins, draws stay in range, results are reproducible',()=>{
+ const {planPrice,bidFloor}=require('../eligibility.js')
+ const r=planPrice.reserves(-3,3,planPrice.rng(7)).sort((a,b)=>a-b)
+ assert.equal(r.filter(x=>x<0).length,8)
+ r.slice(0,8).forEach((x,i)=>assert.ok(x>=-3+i*3/8&&x<=-3+(i+1)*3/8))
+ r.slice(8).forEach((x,i)=>assert.ok(x>=i*3/7&&x<=(i+1)*3/7))
+ const a=planPrice.simulate({lo:-3,hi:3,runs:5000}),b=planPrice.simulate({lo:-3,hi:3,runs:5000})
+ assert.deepEqual(a.ratios,b.ratios);assert.ok(a.ratios[0]>=97&&a.ratios.at(-1)<=103)
+ assert.ok(Math.abs(planPrice.quantile(a.ratios,.5)-100)<0.2)
+ assert.equal(planPrice.simulate({lo:-2,hi:2,runs:10}).structure,'uniform')
+ const f=bidFloor({lowerRate:'89.745',details:{amounts:{rows:[{bssamt:'100000000',rsrvtnPrceRngBgnRate:'-3',rsrvtnPrceRngEndRate:'+3',bidPrceCalclAYn:'N'}]}}})
+ assert.equal(planPrice.passProbability(f,f.floors[0]-1,a),0);assert.equal(planPrice.passProbability(f,f.floors[1],a),1)
+ const mid=planPrice.passProbability(f,f.floorAt(100000000),a);assert.ok(mid>0.4&&mid<0.6)
+ // 15개가 모두 같은 값이면 어떤 조합도 같은 평균 → 백분위 0.5
+ assert.equal(planPrice.drawPercentile(Array(15).fill(100),100),0.5)
+ const m=planPrice.summary(f);assert.deepEqual(m.floors,m.prices.map(f.floorAt))
+})
+
+test('win curve: zero below every floor, more competitors lower the best chance, no competitors means passing is winning',()=>{
+ const {planPrice,bidFloor}=require('../eligibility.js')
+ const f=bidFloor({lowerRate:'89.745',details:{amounts:{rows:[{bssamt:'100000000',rsrvtnPrceRngBgnRate:'-3',rsrvtnPrceRngEndRate:'+3',bidPrceCalclAYn:'N'}]}}})
+ const quantiles=Array.from({length:201},(_,i)=>0.985+i*0.03/200)
+ const cdf=planPrice.cdfFrom(quantiles);assert.equal(cdf(0.9),0);assert.equal(cdf(1.1),1);assert.ok(Math.abs(cdf(1)-0.5)<1e-9)
+ const ten=planPrice.winCurve(f,{quantiles,bidders:10,runs:2000}),many=planPrice.winCurve(f,{quantiles,bidders:500,runs:2000})
+ assert.ok(ten.best.win>many.best.win)
+ const cases=planPrice.scenarios(f,{runs:500}),ctx={cases,cdf,f0:f.floorAt(f.base),bidders:0}
+ assert.equal(planPrice.winProbability(Math.min(...cases.map(c=>c.F))-1,ctx),0)
+ const B=f.floorAt(f.base);assert.equal(planPrice.winProbability(B,ctx),planPrice.passProbability(f,B,{ratios:cases.map(c=>c.P/f.base*100)}))
+ // 유효 투찰이 하나도 없으면(유찰) 낙찰금액이 없으므로 상한은 1보다 작을 수 있다.
+ const top=planPrice.winningAmountCdf(Infinity,{...ctx,bidders:5});assert.ok(top>0.5&&top<=1)
+ assert.ok(planPrice.winningAmountCdf(Infinity,{...ctx,bidders:500})>top)
+})

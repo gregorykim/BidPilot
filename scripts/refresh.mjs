@@ -15,3 +15,12 @@ for(const script of ['collect.mjs']){
  })
  if(code!==0){process.exitCode=code;break}
 }
+
+// 공고 수집 뒤 낙찰 목록·개찰 결과를 하루 상한 안에서 이어 받는다. 실패해도 공고 수집 결과는 그대로 둔다.
+if(!process.exitCode&&process.env.BIDPILOT_AWARDS!=='0'){
+ const code=await new Promise(resolve=>{
+  current=spawn(process.execPath,[fileURLToPath(new URL('./collect-awards.mjs',import.meta.url))],{stdio:'inherit'})
+  current.on('error',()=>resolve(1));current.on('close',code=>resolve(code??1))
+ })
+ if(code!==0)console.error('낙찰 자료 수집은 실패했지만 공고 수집 결과는 유지합니다.')
+}

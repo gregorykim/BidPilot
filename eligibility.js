@@ -128,7 +128,123 @@ function comparePriority(a,b){
  for(let i=0;i<a.key.length;i++){if(a.key[i]<b.key[i])return -1;if(a.key[i]>b.key[i])return 1}
  return 0
 }
-const api={assess,candidate,priority,comparePriority,isClosed,preparation,recommendationProfile}
+// Reference only: possible 예정가격 range (기초금액 × 예비가격 범위) and the matching 낙찰하한 금액 range. Never a bid recommendation.
+// 행정안전부 예규 「지방자치단체 입찰시 낙찰자 결정기준」 제393호(2026.11.2 시행), 추정가격 100억 원 미만 공사:
+//  A = 국민연금·건강보험·퇴직공제부금·노인장기요양·산업안전보건관리비·안전관리비·품질관리비. (입찰가격−A)/(예정가격−A)는 소수점 다섯째 자리 반올림이라
+//  하한율 89.745% = 그 비율의 반올림 경계이고, 하한 = A + (예정가격−A) × 하한율 을 원 단위 올림한 금액이다.
+//  100억 원 이상은 A에 표준시장단가 90%가 더해지지만 기초금액 자료에 없으므로 계산하지 않는다.
+//  예정가격 100억 원 미만은 순공사원가×(예정가격/기초금액)(절상)×98%(절상) 미만 입찰도 탈락한다.
+const A_PARTS=[['npnInsrprm','국민연금'],['mrfnHealthInsrprm','건강보험'],['rtrfundNon','퇴직공제부금'],['odsnLngtrmrcprInsrprm','노인장기요양보험'],['sftyMngcst','산업안전보건관리비'],['sftyChckMngcst','안전관리비']]
+function bidFloor(notice){
+ const num=v=>v===undefined||v===null||String(v).trim()===''?null:Number(String(v).replace(/[,+%\s]/g,'')),rate=num(notice.lowerRate)
+ const out={rate:Number.isFinite(rate)&&rate>=50&&rate<=100?rate:null}
+ const rows=notice.details?.amounts?.rows||[]
+ if(rows.length!==1)return {...out,reason:rows.length?'기초금액 자료가 여러 건이라 계산하지 않았습니다.':'기초금액을 아직 조회하지 않았습니다.'}
+ const r=rows[0],base=num(r.bssamt),lo=num(r.rsrvtnPrceRngBgnRate),hi=num(r.rsrvtnPrceRngEndRate)
+ if(!(base>0))return {...out,reason:'기초금액이 아직 공개되지 않았습니다.'}
+ if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>=hi)return {...out,base,reason:'예비가격 범위가 제공되지 않았습니다.'}
+ const prices=[base*(100+lo)/100,base*(100+hi)/100],net=num(r.bssAmtPurcnstcst)
+ const netFloors=Number.isFinite(net)&&net>0&&prices[1]<1e10?prices.map(p=>Math.ceil(Math.ceil(net*p/base-1e-9)*98/100-1e-9)):null
+ if(out.rate===null)return {...out,base,lo,hi,prices,net,netFloors,reason:'낙찰하한율이 제공되지 않았습니다.'}
+ if(Number(notice.estimatedPrice)>=1e10)return {...out,base,lo,hi,prices,net,netFloors,reason:'추정가격 100억 원 이상 공사는 A값에 표준시장단가(90%)가 포함되는데 기초금액 자료에 없어 하한 금액을 계산하지 않았습니다.'}
+ const useA=r.bidPrceCalclAYn==='Y',parts=useA?[...A_PARTS,...(r.qltyMngcstAObjYn==='Y'?[['qltyMngcst','품질관리비']]:[])].map(([k,label])=>({label,value:num(r[k])})):[]
+ if(parts.some(p=>!Number.isFinite(p.value)))return {...out,base,lo,hi,prices,net,netFloors,reason:'A값 항목 일부가 비어 있어 하한 금액을 계산하지 않았습니다.'}
+ const a=parts.reduce((s,p)=>s+p.value,0),rateMilli=Math.round(out.rate*1000)
+ // Integer-ish math so 원 단위 올림이 부동소수 오차로 1원 커지지 않게 한다.
+ const floorAt=p=>Math.ceil(Math.round((p-a)*rateMilli)/100000+a-1e-9),floors=prices.map(floorAt)
+ return {...out,base,lo,hi,prices,net,netFloors,useA,a,parts,floors,floorAt,smallContract:/소액수의/.test(notice.awardMethod||'')}
+}
+// 예정가격 분포 모델(몬테카를로). 예정가격 = 복수예비가격 15개 중 추첨된 4개의 평균.
+// 2026-12-22 개찰 결과 43건에서 확인한 구조:
+//  - 범위 ±3%: 기초금액 아래 8개, 위 7개. 각 쪽 범위를 개수만큼 등분한 구간마다 1개씩, 구간 안에서는 고르게 놓인다(36/36건 일치).
+//  - 그 밖의 범위(±2% 7건): 구간 규칙이 맞지 않아 범위 안 균등 분포로 근사한다.
+//  - 추첨된 4개는 값 순위·번호 모두 치우침이 보이지 않아 15개 중 무작위 4개로 본다.
+const N=15,PICK=4 // 예정가격 모델(아래). 브라우저와 Node가 같이 쓴다.
+// 재현 가능한 의사난수(테스트·화면 값이 매번 같도록)
+function rng(seed=1){let s=seed>>>0;return ()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+const binned=(lo,hi)=>lo===-3&&hi===3
+// 기초금액 대비 % 편차 15개
+function reserves(lo,hi,random){
+ if(binned(lo,hi)){
+  const out=[],below=8,above=7
+  for(let i=0;i<below;i++)out.push(lo+(i+random())*(-lo/below))
+  for(let i=0;i<above;i++)out.push((i+random())*(hi/above))
+  return out
+ }
+ return Array.from({length:N},()=>lo+random()*(hi-lo))
+}
+function drawMean(values,random){
+ const pool=[...values];let sum=0
+ for(let i=0;i<PICK;i++){const j=i+Math.floor(random()*(N-i));[pool[i],pool[j]]=[pool[j],pool[i]];sum+=pool[i]}
+ return sum/PICK
+}
+// 사정률(예정가격 ÷ 기초금액 × 100) 표본을 오름차순으로 돌려준다.
+function simulate({lo,hi,runs=20000,seed=1}){
+ if(!(Number.isFinite(lo)&&Number.isFinite(hi)&&lo<hi))throw Error('예비가격 범위가 필요합니다.')
+ const random=rng(seed),out=new Float64Array(runs)
+ for(let k=0;k<runs;k++)out[k]=100+drawMean(reserves(lo,hi,random),random)
+ return {structure:binned(lo,hi)?'binned':'uniform',ratios:out.sort()}
+}
+const quantile=(sorted,p)=>sorted[Math.min(sorted.length-1,Math.floor(p*sorted.length))]
+// 실제 예비가격 15개가 주어졌을 때 가능한 1,365개 조합 평균 중 실제 예정가격의 위치(추첨 무작위성 점검용).
+function drawPercentile(prices,planned){
+ let below=0,equal=0,total=0
+ for(let a=0;a<N;a++)for(let b=a+1;b<N;b++)for(let c=b+1;c<N;c++)for(let d=c+1;d<N;d++){const m=Math.floor((prices[a]+prices[b]+prices[c]+prices[d])/4);total++;if(m<planned)below++;else if(m===planned)equal++}
+ return (below+equal/2)/total
+}
+// 이 금액으로 썼을 때 하한 이상일 확률: 하한 금액은 예정가격이 오를수록 오르므로, 시뮬레이션 예정가격마다 하한을 계산해 센다.
+function passProbability(floor,amount,sim){
+ if(!floor?.floorAt)return null
+ let pass=0;for(const r of sim.ratios)if(floor.floorAt(Math.floor(floor.base*r/100))<=amount)pass++
+ return pass/sim.ratios.length
+}
+function planSummary(floor,{runs=20000}={}){
+ if(!floor?.base||!Number.isFinite(floor.lo))return null
+ const sim=simulate({lo:floor.lo,hi:floor.hi,runs}),ps=[.1,.5,.9]
+ const prices=ps.map(p=>Math.floor(floor.base*quantile(sim.ratios,p)/100))
+ return {structure:sim.structure,runs,ratio:ps.map(p=>quantile(sim.ratios,p)),prices,floors:floor.floorAt?prices.map(floor.floorAt):null}
+}
+// 경쟁 업체 투찰 모델: 업체들은 예정가격을 모르므로 "예정가격 = 기초금액일 때의 하한 금액(f0)" 대비 비율 x로 쓴다고 본다.
+// x의 분포(분위수 표)는 저장된 개찰 결과에서 만든다(award-stats). 업체끼리, 그리고 추첨과 서로 독립이라고 가정한다.
+function cdfFrom(quantiles){
+ const m=quantiles.length-1
+ return x=>{
+  if(x<=quantiles[0])return 0;if(x>=quantiles[m])return 1
+  let lo=0,hi=m;while(hi-lo>1){const mid=(lo+hi)>>1;if(quantiles[mid]<=x)lo=mid;else hi=mid}
+  const span=quantiles[hi]-quantiles[lo];return (lo+(span>0?(x-quantiles[lo])/span:0))/m
+ }
+}
+// 모의 예정가격마다 하한(F)과 예정가격(P)을 미리 계산해 둔다.
+function scenarios(floor,{runs=2000,seed=1}={}){
+ const sim=simulate({lo:floor.lo,hi:floor.hi,runs,seed})
+ return Array.from(sim.ratios,r=>{const P=Math.floor(floor.base*r/100);return {P,F:floor.floorAt(P)}})
+}
+// 금액 B로 썼을 때 낙찰(가격 1순위) 확률: B가 하한 이상·예정가격 이하이고, 경쟁 N곳 중 [하한, B) 사이에 쓴 곳이 없을 확률.
+// 적격심사 통과(수행능력 점수)와 동일 금액 추첨은 반영하지 않는다.
+function winProbability(B,{cases,cdf,f0,bidders}){
+ let sum=0
+ for(const c of cases){if(B<c.F||B>c.P)continue;const q=Math.max(0,cdf(Math.min(B,c.P)/f0)-cdf(c.F/f0));sum+=Math.pow(1-q,bidders)}
+ return sum/cases.length
+}
+function winCurve(floor,{quantiles,bidders,runs=8000,points=121,seed=1}){
+ if(!floor?.floorAt||!quantiles?.length||!(bidders>=0))return null
+ const cases=scenarios(floor,{runs,seed}),cdf=cdfFrom(quantiles),f0=floor.floorAt(floor.base),F=cases.map(c=>c.F).sort((a,b)=>a-b)
+ // 범위는 하한이 나올 수 있는 구간까지만 본다. 그보다 위는 2026-12-22 검증에서 예측 낙찰 31회 대 실제 0회로 모델이 맞지 않았다.
+ const lo=F[0],hi=quantile(F,0.999),step=(hi-lo)/(points-1),ctx={cases,cdf,f0,bidders}
+ const curve=Array.from({length:points},(_,i)=>{const amount=Math.round(lo+i*step);let pass=0;for(const c of cases)if(amount>=c.F&&amount<=c.P)pass++;return {amount,pass:pass/cases.length,win:winProbability(amount,ctx)}})
+ // 모의 추첨 잡음을 줄이려 낙찰 확률을 이웃 5점 이동평균으로 다듬고, 최고점도 다듬은 곡선에서 고른다.
+ const smooth=curve.map((p,i)=>{const near=curve.slice(Math.max(0,i-2),i+3);return {...p,win:near.reduce((s,q)=>s+q.win,0)/near.length}})
+ const best=smooth.reduce((a,b)=>b.win>a.win?b:a)
+ return {curve:smooth,best,bidders,runs,f0}
+}
+// 검증용: 낙찰금액(유효 투찰 최저가) W가 w 이하일 확률.
+function winningAmountCdf(w,{cases,cdf,f0,bidders}){
+ let sum=0
+ for(const c of cases){if(w<c.F)continue;const q=Math.max(0,cdf(Math.min(w,c.P)/f0)-cdf(c.F/f0));sum+=1-Math.pow(1-q,bidders)}
+ return sum/cases.length
+}
+const planPrice={simulate,reserves,quantile,drawPercentile,passProbability,summary:planSummary,rng,cdfFrom,scenarios,winProbability,winCurve,winningAmountCdf}
+const api={planPrice,bidFloor,assess,candidate,priority,comparePriority,isClosed,preparation,recommendationProfile}
 if(typeof module!=='undefined'&&module.exports)module.exports=api
 else root.BidEligibility=api
 })(typeof globalThis!=='undefined'?globalThis:this)
