@@ -87,10 +87,10 @@ module.exports=async function portal(req,res){
     return res.writeHead(result.status).end(JSON.stringify(result.body))
   }
   if(req.method==='GET'){
-    if(['notices','app','eligibility','company','company-script','estimate-view','estimate-script','estimate-math','guide'].includes(op)){
+    if(['notices','app','eligibility','company','company-script','estimate-view','estimate-script','estimate-math','guide','state-script'].includes(op)){
       if(!logged)return res.writeHead(401).end('로그인이 필요합니다.')
       res.setHeader('Content-Type',['company','estimate-view','guide'].includes(op)?'text/html; charset=utf-8':op!=='notices'?'text/javascript; charset=utf-8':'application/json; charset=utf-8')
-      return res.end(op!=='notices'?readFileSync(join(process.cwd(),({eligibility:'eligibility.js',app:'app.js',company:'company.html','company-script':'company.js','estimate-view':'estimate.html','estimate-script':'estimate.js','estimate-math':'estimate-math.js',guide:'guide.html'})[op]),'utf8'):JSON.stringify(readNotices()))
+      return res.end(op!=='notices'?readFileSync(join(process.cwd(),({eligibility:'eligibility.js',app:'app.js',company:'company.html','company-script':'company.js','estimate-view':'estimate.html','estimate-script':'estimate.js','estimate-math':'estimate-math.js',guide:'guide.html','state-script':'state.js'})[op]),'utf8'):JSON.stringify(readNotices()))
     }
     if(op==='status'){
       res.setHeader('Content-Type','application/json')

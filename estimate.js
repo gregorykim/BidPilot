@@ -71,7 +71,16 @@ function render(){
  $('compare').disabled=Boolean(result.running)||!result.items?.some(i=>!i.comparison.ai&&i.comparison.references.length)
  $('export').disabled=$('export-csv').disabled=!result.items?.length
 }
-function persist(){try{localStorage.setItem(key,JSON.stringify(overrides))}catch{$('feedback').textContent='브라우저 저장에 실패했습니다. 작성한 값은 CSV로 내보내세요.'}}
+// 입력할 때마다 서버로 보내지 않고 잠깐 모아서 저장한다.
+let saveTimer=null
+function persist(){
+ clearTimeout(saveTimer);const k=key,value={...overrides}
+ flush=()=>{flush=null;BidState.save('estimates',value,k).then(ok=>{if(!ok)$('feedback').textContent='수정값을 저장하지 못했습니다. 작성한 값은 엑셀로 내보내세요.'})}
+ saveTimer=setTimeout(()=>flush?.(),500)
+}
+let flush=null
+// 페이지를 닫기 직전 아직 보내지 않은 수정값을 보낸다.
+addEventListener('pagehide',()=>{clearTimeout(saveTimer);flush?.()})
 $('items').oninput=e=>{
  if(e.target.dataset.normField){
   const row=e.target.closest('[data-id]'),itemId=row.dataset.id,m=e.target.dataset.normMaterial,f=e.target.dataset.normField,o=overrides[itemId]||{}
@@ -111,7 +120,7 @@ async function load(){
  const next=JSON.stringify([data.fingerprint,data.status,data.comparisonReviewed,data.visionReviewed,data.drawingScan?.status,data.drawingScan?.completedPages,data.drawingScan?.failedPages,data.updatedAt,data.pricing?.version,data.pricing?.basisDate,data.files?.map(f=>f.status),data.items?.length,data.error])
  if(next!==signature&&!document.activeElement?.matches('[data-field], [data-norm-field], [data-norm-recipe], [data-official-pick], [data-company-pick], #pricing-date')){
   result=data;signature=next;const nextKey='bpEstimateDraft:'+id+':'+(data.fingerprint||'idle')
-  if(key!==nextKey){key=nextKey;try{overrides=JSON.parse(localStorage.getItem(key)||'{}');if(!overrides||typeof overrides!=='object'||Array.isArray(overrides))overrides={}}catch{overrides={}}}
+  if(key!==nextKey){key=nextKey;const v=BidState.state?.estimates?.[key];overrides=v&&typeof v==='object'&&!Array.isArray(v)?{...v}:{}}
   render()
  }
  }catch(error){$('feedback').textContent=error.message}
@@ -142,7 +151,7 @@ function download(data,type,ext){const blob=new Blob([data],{type}),url=URL.crea
 $('export').onclick=()=>download(BidEstimate.xlsx(totals()),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.xlsx')
 $('export-csv').onclick=()=>download(BidEstimate.csv(totals()),'text/csv;charset=utf-8','.csv')
 void loadCompany()
-if(!id)$('feedback').textContent='공고번호가 없습니다.';else{void load();setInterval(load,3000)}
+if(!id)$('feedback').textContent='공고번호가 없습니다.';else BidState.init().catch(error=>{$('feedback').textContent=error.message}).then(()=>{void load();setInterval(load,3000)})
 
 function drawingReference(r){
  const box=r.bbox?'<span style="position:absolute;border:3px solid #d94c18;left:'+r.bbox[0]*100+'%;top:'+r.bbox[1]*100+'%;width:'+(r.bbox[2]-r.bbox[0])*100+'%;height:'+(r.bbox[3]-r.bbox[1])*100+'%;pointer-events:none"></span>':''

@@ -2,16 +2,24 @@
 const $=id=>document.getElementById(id)
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const safeURL=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}}
-const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
-const savedValue=load('jhBids',[]),saved=new Set(Array.isArray(savedValue)?savedValue:[]),opened=new Set()
-let profile=load('bpProfile',{}),reviews=load('bpReviews',{}),tab='우리 회사 후보',data=[],changes=[]
-if(!profile||typeof profile!=='object'||Array.isArray(profile))profile={}
-if(!reviews||typeof reviews!=='object'||Array.isArray(reviews))reviews={}
+// 회사 정보·검토 상태·관심 공고는 BidState(state.js)가 회사 단위로 저장한다.
+const saved=new Set(),opened=new Set()
+let profile={},reviews={},tab='우리 회사 후보',data=[],changes=[]
 let candidateLimit=30,recommendationDefaults=null,aiRanking=null
 const matchingProfile=()=>BidEligibility.recommendationProfile(profile,recommendationDefaults)
 const states=['미검토','검토','보류','제외']
 const message=value=>$('feedback').textContent=value
-function persist(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{message('저장하지 못했습니다. 브라우저 저장 공간과 설정을 확인하세요.');return false}}
+const saveFailed=()=>message(BidState.mode==='server'?'서버에 저장하지 못했습니다. 로그인 상태와 서버를 확인하세요.':'저장하지 못했습니다. 브라우저 저장 공간과 설정을 확인하세요.')
+// 로그인한 회사가 있으면 회사 정보의 빈 회사명·사업자번호를 그 회사로 채운다(다른 회사의 공개 참고값이 섞이지 않게).
+function applyState({company,state}){
+ profile=company?{...state.profile,companyName:state.profile.companyName||company.name,businessNumber:state.profile.businessNumber||company.businessNumber}:state.profile
+ reviews=state.reviews;saved.clear();for(const id of state.saved)saved.add(id)
+ const name=company?.name||profile.companyName||'회사 정보 미입력'
+ $('company-name').textContent=name;$('company-initial').textContent=[...name.replace(/\(주\)|주식회사|\s/g,'')].slice(0,2).join('')||'BP'
+ $('company-meta').textContent=[company?.region||profile.region,company?.businessNumber||profile.businessNumber].filter(Boolean).join(' · ')
+ document.title=name+' · 맞춤 입찰'
+ $('company-summary').textContent=name+' · '+(profile.region||'소재지 미확인')+' · '+(profile.version>=2?'사용자 증빙 입력 (공식 API 확인 아님)':'회사 증빙 등록 필요')+(BidState.mode==='server'?' · 회사 공용 저장':' · 이 브라우저에만 저장')
+}
 function showUsage(u){
  if(!u)return
  $('api-usage').innerHTML='<p style="color:#52667c">'+escape(u.date)+' · 외부 요청 '+u.requests+'회 · 오류 '+u.errors+'회'+(u.pauseUntil?' · 요청 중지: '+date(u.pauseUntil)+'까지':'')+'</p><ul>'+Object.entries(u.operations).map(([op,v])=>'<li>'+escape(op)+': '+v.requests+'회 (오류 '+v.errors+'회)</li>').join('')+'</ul>'
@@ -298,9 +306,9 @@ $('list').onclick=e=>{
   if(button.dataset.action==='refresh-detail'){void loadNoticeDetails(id);return}
   if(button.dataset.action==='analyze'){if(!detailStates.get(id)?.loading)void loadAnalysis(id,'POST');return}
   if(button.dataset.action==='star'){
-    const next=new Set(saved);next.has(id)?next.delete(id):next.add(id)
-    if(!persist('jhBids',[...next]))return
-    saved.clear();for(const value of next)saved.add(value)
+    const on=!saved.has(id)
+    void BidState.save('saved',on,id).then(ok=>{if(!ok)return saveFailed();on?saved.add(id):saved.delete(id);render()})
+    return
   }else opened.has(id)?opened.delete(id):opened.add(id)
   render()
   if(button.dataset.action==='detail'&&opened.has(id))void loadNoticeDetails(id,'GET')
@@ -325,12 +333,12 @@ $('list').onpointerout=e=>{const svg=e.target.closest?.('svg.win-chart');if(svg&
 $('list').onsubmit=e=>{
   e.preventDefault();const form=e.target,fields=new FormData(form),status=fields.get('status'),reason=fields.get('reason').trim()
   if(['보류','제외'].includes(status)&&!reason){message('보류·제외 사유를 입력하세요.');form.elements.reason.focus();return}
-  const id=form.closest('[data-id]').dataset.id,next={...reviews,[id]:{status,reason,updatedAt:new Date().toISOString()}}
-  if(persist('bpReviews',next)){reviews=next;message('검토 결과를 저장했습니다.');render()}
+  const id=form.closest('[data-id]').dataset.id,value={status,reason,updatedAt:new Date().toISOString()}
+  void BidState.save('reviews',value,id).then(ok=>{if(!ok)return saveFailed();reviews={...reviews,[id]:value};message('검토 결과를 저장했습니다.');render()})
 }
-$('company-summary').textContent=(profile.companyName||'(주)진현이엔지')+' · '+(profile.region||'소재지 미확인')+' · '+(profile.version>=2?'사용자 증빙 입력 (공식 API 확인 아님)':'회사 증빙 등록 필요')
 $('query').oninput=$('sort').onchange=$('reviewFilter').onchange=$('show-closed').onchange=render
-window.addEventListener('storage',event=>{if(event.key==='bpProfile'){profile=load('bpProfile',{});if(opened.size)message('회사 정보가 변경됐습니다. 목록 탭을 다시 선택하면 새 조건으로 필터링합니다.');else render()}})
+// 다른 탭(회사 정보)이나 다른 직원이 바꾼 값을 화면으로 돌아올 때 다시 읽는다. 검토 메모를 쓰는 중이면 목록을 다시 그리지 않는다.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;BidState.init().then(s=>{applyState(s);if(opened.size)message('회사 저장값을 다시 읽었습니다. 목록 탭을 다시 선택하면 반영됩니다.');else render()}).catch(()=>{})})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 // Do not rerender periodically while the user is editing a review.
 setInterval(()=>{if(opened.size===0)render()},60000)
@@ -355,5 +363,5 @@ async function collectionStatus(method='GET'){
  }catch{$('collection-status').textContent='수집 상태를 확인하지 못했습니다. 저장된 공고는 계속 볼 수 있습니다.'}
 }
 $('collection-refresh').onclick=()=>collectionStatus('POST')
-void loadNotices().then(()=>collectionStatus())
+void BidState.init().then(applyState).catch(error=>message(error.message)).then(loadNotices).then(()=>collectionStatus())
 setInterval(()=>collectionStatus(),30000)

@@ -2,7 +2,6 @@
 const form=document.getElementById('company-form'),licenseList=document.getElementById('licenses'),message=document.getElementById('message')
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 let company={},officialSnapshot=null
-try{const stored=JSON.parse(localStorage.getItem('bpProfile')||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))company=stored}catch{message.textContent='저장된 회사 정보를 읽지 못했습니다. 입력 후 다시 저장하세요.'}
 const fields=['companyName','businessNumber','address','region','verifiedAt','registryProof','performanceTrade','performanceYear','performance3Years','performance5Years','capacityAmount','capacityYear','creditRating','creditValidUntil','performanceProof','performanceVerifiedAt','creditProof','creditVerifiedAt','preferredRegions','preferredTrades','preparationDays','preferredMinAmount','preferredMaxAmount','jointVenture','availableFrom','constraints']
 const licenseFields=['name','code','specialty','proof','verifiedAt','validUntil','validity']
 function addLicense(value={}){
@@ -10,15 +9,24 @@ function addLicense(value={}){
  row.innerHTML=`${value.source==='g2b-api'?'<p><small>나라장터 등록업종에서 가져옴 · 주력분야와 유효기간은 별도 확인</small></p>':''}<div class="grid"><label>면허명<input data-field="name" maxlength="120" value="${escape(value.name)}"></label><label>업종코드<input data-field="code" maxlength="30" value="${escape(value.code)}"></label><label>주력분야<input data-field="specialty" maxlength="300" value="${escape(value.specialty)}"></label><label>증빙명·문서번호<input data-field="proof" maxlength="300" value="${escape(value.proof)}"></label><label>증빙 확인일<input data-field="verifiedAt" type="date" value="${escape(value.verifiedAt)}"></label><label>만료일 적용<select data-field="validity"><option value="unknown">유효기간 확인 필요</option><option value="dated"${value.validity==='dated'?' selected':''}>만료일 있음</option><option value="none"${value.validity==='none'?' selected':''}>증빙상 만료일 없음</option></select></label><label>유효기간 만료일<input data-field="validUntil" type="date" value="${escape(value.validUntil)}"></label></div><button type="button" class="secondary" data-remove>이 면허 입력행 지우기</button>`
  licenseList.append(row)
 }
-for(const key of fields)form.elements[key].value=company[key]??({companyName:'(주)진현이엔지',businessNumber:'119-81-35103',jointVenture:'unknown',preparationDays:'3'}[key]||'')
-const legacy=String(company.licenses||'').split(',').map(s=>s.trim()).filter(Boolean).map(name=>({name}))
-for(const row of Array.isArray(company.qualifications)&&company.qualifications.length?company.qualifications:legacy.length?legacy:[{}])addLicense(row)
+// 저장값을 읽어 입력칸을 채운다. 회사명·사업자번호가 비어 있으면 로그인한 회사 값을 넣는다.
+function fill({company:account,state}){
+ company=state.profile
+ for(const key of fields)form.elements[key].value=company[key]??({companyName:account?.name||'',businessNumber:account?.businessNumber||'',jointVenture:'unknown',preparationDays:'3'}[key]||'')
+ // 로그인한 회사의 사업자번호는 바꿀 수 없다(다른 회사 자료를 이 회사 정보로 저장하지 않게).
+ form.elements.businessNumber.readOnly=Boolean(account);if(account)form.elements.businessNumber.value=account.businessNumber
+ const legacy=String(company.licenses||'').split(',').map(s=>s.trim()).filter(Boolean).map(name=>({name}))
+ licenseList.replaceChildren()
+ for(const row of Array.isArray(company.qualifications)&&company.qualifications.length?company.qualifications:legacy.length?legacy:[{}])addLicense(row)
+ summary()
+}
 licenseList.onclick=e=>{if(e.target.hasAttribute('data-remove'))e.target.closest('.license').remove()}
 document.getElementById('add-license').onclick=()=>addLicense()
 const today=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10)
 function validDate(value){return Boolean(value)&&Number.isFinite(Date.parse(value))&&value<=today()}
 function confirmed(q){return q.proof&&validDate(q.verifiedAt)&&(q.validity==='none'||q.validity==='dated'&&q.validUntil&&q.validUntil>=today())}
 function summary(){
+ document.getElementById('storage-scope').textContent=BidState.mode==='server'?'이 회사로 로그인한 직원이 함께 보는 서버에 저장합니다.':'이 브라우저에만 저장합니다. 다른 PC나 다른 주소에서는 보이지 않습니다.'
  const rows=Array.isArray(company.qualifications)?company.qualifications:[],usable=rows.filter(confirmed)
  document.getElementById('matching-summary').textContent='입력 출처: 사용자 증빙 입력 · 공식 API 확인 아님. 소재지: '+(company.registryProof&&validDate(company.verifiedAt)?company.region||'미입력':'확인 필요')+' / 증빙 확인된 면허 '+usable.length+'건 / 미확인·만료 면허 '+(rows.length-usable.length)+'건. 실적·시공능력·선호 조건은 현재 참고 기록용입니다.'
  document.getElementById('saved-at').textContent=company.updatedAt?'최근 저장 '+new Date(company.updatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'아직 저장하지 않았습니다.'
@@ -37,9 +45,10 @@ form.onsubmit=e=>{
  next.specialties=usable.map(q=>q.specialty).filter(Boolean).join(', ')
  if(officialSnapshot)next.officialSnapshot=officialSnapshot
  next.updatedAt=new Date().toISOString()
- try{localStorage.setItem('bpProfile',JSON.stringify(next));company=next;summary();message.textContent='회사 정보를 저장했습니다. 증빙이 부족하거나 만료된 면허는 확인 필요로 남습니다.'}catch{message.textContent='저장하지 못했습니다. 브라우저 저장 설정과 공간을 확인하세요.'}
+ BidState.save('profile',next).then(ok=>{if(!ok){message.textContent=BidState.mode==='server'?'서버에 저장하지 못했습니다. 로그인 상태와 서버를 확인하세요.':'저장하지 못했습니다. 브라우저 저장 설정과 공간을 확인하세요.';return};company=next;summary();message.textContent='회사 정보를 저장했습니다. 증빙이 부족하거나 만료된 면허는 확인 필요로 남습니다.'})
 }
-summary()
+// 공개 참고값·과거 투찰은 저장값과 사업자번호를 읽은 뒤 조회한다.
+BidState.init().then(s=>{fill(s);void loadPublicReferences();void loadCompanyBids()}).catch(error=>{message.textContent=error.message})
 document.getElementById('lookup-company').onclick=async function(){
  const panel=document.getElementById('official-result'),number=form.elements.businessNumber.value.trim()
  if(!/^\d{3}-?\d{2}-?\d{5}$/.test(number)){panel.textContent='기본정보 입력란의 사업자번호를 확인하세요.';return}
@@ -79,10 +88,10 @@ async function loadPublicReferences(){
   const payload=await response.json();if(!response.ok)throw Error(payload.error||'공개 참고자료 조회 실패')
   if(normalize(form.elements.businessNumber.value)!==payload.businessNumber)return
   panel.innerHTML=referenceMarkup(payload)
-  const stored=JSON.parse(localStorage.getItem('bpProfile')||'{}')
+  const stored=BidState.state?.profile||{}
   if(stored.businessNumber&&normalize(stored.businessNumber)!==payload.businessNumber)return
-  company={...stored,publicReferences:payload}
-  try{localStorage.setItem('bpProfile',JSON.stringify(company))}catch{message.textContent='공개 참고값은 표시했지만 브라우저에 저장하지 못했습니다.'}
+  const next={...stored,publicReferences:payload}
+  if(await BidState.save('profile',next))company=next;else message.textContent='공개 참고값은 표시했지만 저장하지 못했습니다.'
  }catch(error){panel.textContent=error.message==='Failed to fetch'?'공개 참고자료를 불러오지 못했습니다. 서버를 재시작하고 다시 확인하세요.':error.message}
 }
 // 과거 투찰 복기: 저장된 개찰 결과에서 우리 회사 투찰을 찾는다(서버 /company-bids, 외부 호출 없음).
@@ -105,7 +114,6 @@ async function loadCompanyBids(){
  }catch(error){panel.textContent=error.message==='Failed to fetch'?'과거 투찰 기록을 불러오지 못했습니다.':error.message}
 }
 form.elements.businessNumber.addEventListener('change',()=>{void loadPublicReferences();void loadCompanyBids()})
-void loadPublicReferences();void loadCompanyBids()
 
 function applyOfficial(){
  const payload=officialSnapshot;if(!payload)return

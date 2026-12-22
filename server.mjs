@@ -1,8 +1,6 @@
 import {createServer} from 'node:http'
-import {randomBytes,scryptSync,timingSafeEqual} from 'node:crypto'
-import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
-import {homedir} from 'node:os'
-import {join} from 'node:path'
+import {randomBytes} from 'node:crypto'
+import {readFileSync} from 'node:fs'
 
 import analysisService from './lib/analysis-service.cjs'
 import referenceStore from './lib/company-references.cjs'
@@ -17,15 +15,25 @@ import apiUsage from './lib/api-usage.cjs'
 import dataStore from './lib/data.cjs'
 import awardStats from './lib/award-stats.cjs'
 import originConfig from './lib/origins.cjs'
+import tenants from './lib/tenants.cjs'
 import companyEstimates from './lib/company-estimates.cjs'
 
-const home=process.env.BIDPILOT_ACCOUNT_DIR||join(homedir(),'.bidpilot')
-const account=join(home,'account.json')
 const {port,local:origin,publicOrigin,allowedOrigins}=originConfig.settings()
 const secret=()=>randomBytes(32).toString('hex')
-const derive=(password,salt)=>scryptSync(password,salt,64)
-let session='',expires=0,attempts=[]
-const server=createServer(async(req,res)=>{
+// 로그인마다 세션을 따로 둔다(다른 사람이 로그인해도 먼저 들어온 사람이 쫓겨나지 않음). 값: {company|admin, expires}
+const sessions=new Map()
+let attempts=[]
+function sessionOf(req){
+  const token=(req.headers.cookie||'').split(/; */).find(c=>c.startsWith('bp='))?.slice(3)
+  const s=token&&sessions.get(token)
+  if(s&&Date.now()>=s.expires){sessions.delete(token);return null}
+  return s?{...s,token}:null
+}
+// 공개 회사 참고자료(AI 검토·AI 순위의 입력)가 있는 회사만 AI 기능을 쓴다. 다른 회사에 이 회사 자료로 만든 결과를 보여주지 않는다.
+const referenceCompany=String(JSON.parse(readFileSync(new URL('data/company-references.json',import.meta.url),'utf8')).businessNumber||'').replace(/\D/g,'')
+const aiAllowed=company=>company===referenceCompany
+const server=createServer((req,res)=>{const s=sessionOf(req);return tenants.context.run({company:s?.company||null},()=>handle(req,res,s))})
+async function handle(req,res,current){{
   res.setHeader('Cache-Control','no-store')
   res.setHeader('X-Frame-Options','DENY')
   res.setHeader('X-Content-Type-Options','nosniff')
@@ -41,8 +49,26 @@ const server=createServer(async(req,res)=>{
   try{
     if(req.headers.host!==new URL(origin).host&&(!publicOrigin||req.headers.host!==new URL(publicOrigin).host))return send(403)
     const secure=publicOrigin&&req.headers.origin===publicOrigin?'; Secure':''
-    const loggedIn=Date.now()<expires && (req.headers.cookie||'').split(/; */).includes('bp='+session)
+    const loggedIn=Boolean(current?.company),admin=Boolean(current?.admin)
     const path=new URL(req.url,origin).pathname
+    const readJSON=async(limit)=>{let body='';for await(const chunk of req){body+=chunk;if(body.length>limit)return {tooLarge:true}};try{return {value:JSON.parse(body)}}catch{return {}}}
+    if(path==='/state'&&['GET','POST'].includes(req.method)){
+      if(!loggedIn)return send(401,JSON.stringify({error:'로그인이 필요합니다.'}),'application/json')
+      if(req.method==='GET'){const c=tenants.find(current.company);return send(c?200:404,JSON.stringify(c?{company:{id:c.id,name:c.name,businessNumber:c.businessNumber,region:c.region,legacyImport:Boolean(c.legacyImport),ai:aiAllowed(c.id)},state:tenants.readState(c.id)}:{error:'회사를 찾지 못했습니다.'}),'application/json')}
+      if(!allowedOrigins.includes(req.headers.origin))return send(403)
+      const body=await readJSON(2*1024*1024);if(body.tooLarge)return send(413);if(!body.value)return send(400)
+      const result=tenants.updateState(current.company,body.value)
+      return send(result.status,JSON.stringify(result.body),'application/json')
+    }
+    if(path==='/admin'||path.startsWith('/admin/')){
+      if(!admin)return path==='/admin'&&req.method==='GET'?redirect():send(401,JSON.stringify({error:'관리자 로그인이 필요합니다.'}),'application/json')
+      if(req.method==='GET'&&path==='/admin')return send(200,readFileSync(new URL('admin.html',import.meta.url)),'text/html')
+      if(req.method==='GET'&&path==='/admin/companies')return send(200,JSON.stringify({companies:tenants.adminList()}),'application/json')
+      if(req.method!=='POST'||!allowedOrigins.includes(req.headers.origin))return send(403)
+      const body=await readJSON(4096);if(body.tooLarge)return send(413);if(!body.value)return send(400)
+      const result=path==='/admin/companies'?tenants.manage(body.value):path==='/admin/password'?tenants.changeAdmin(String(body.value.password||'')):{status:404,body:{}}
+      return send(result.status,JSON.stringify(result.body),'application/json')
+    }
     if(path==='/collection-status'&&['GET','POST'].includes(req.method)){
       if(!loggedIn)return send(401)
       if(req.method==='POST'&&!allowedOrigins.includes(req.headers.origin))return send(403)
@@ -89,6 +115,7 @@ const server=createServer(async(req,res)=>{
       const result=await companyRegistry.lookupCompany(new URL(req.url,origin).searchParams.get('bizno'))
       return send(result.status,JSON.stringify(result.body),'application/json')
     }
+    if((path==='/analysis'||path==='/recommendations')&&loggedIn&&!aiAllowed(current.company))return send(403,JSON.stringify({error:'이 회사의 공개 참고자료가 아직 없어 AI 검토·AI 순위를 제공하지 않습니다.'}),'application/json')
     if(req.method==='GET'&&path==='/analysis'){
       if(!loggedIn)return send(401,JSON.stringify({error:'비밀번호를 입력해 다시 진입하세요.'}),'application/json')
       const result=await analysisService.analysisFor(new URL(req.url,origin).searchParams.get('id'),{cachedOnly:true})
@@ -99,13 +126,14 @@ const server=createServer(async(req,res)=>{
       return send(200,JSON.stringify({estimates:companyEstimates.list(),kinds:companyEstimates.KINDS}),'application/json')
     }
     if(req.method==='GET'){
-      if(path==='/status')return send(200,JSON.stringify({setup:!existsSync(account)}),'application/json')
-      if(['/notices','/app.js','/eligibility.js','/company','/company.html','/company.js','/estimate-view','/estimate.html','/estimate.js','/estimate-math.js','/document-view','/document.js','/guide'].includes(path)){
+      if(path==='/status')return send(200,JSON.stringify({setup:!tenants.adminExists(),companies:tenants.list().map(c=>({id:c.id,name:c.name}))}),'application/json')
+      if(['/notices','/app.js','/eligibility.js','/company','/company.html','/company.js','/estimate-view','/estimate.html','/estimate.js','/estimate-math.js','/document-view','/document.js','/guide','/state.js'].includes(path)){
         if(!loggedIn)return send(401,'로그인이 필요합니다.')
         if(path==='/notices')return send(200,JSON.stringify(dataStore.readNotices()),'application/json')
-        const asset={'/app.js':'app.js','/eligibility.js':'eligibility.js','/company':'company.html','/company.html':'company.html','/company.js':'company.js','/estimate-view':'estimate.html','/estimate.html':'estimate.html','/estimate.js':'estimate.js','/estimate-math.js':'estimate-math.js','/document-view':'document.html','/document.js':'document.js','/guide':'guide.html'}[path]
+        const asset={'/app.js':'app.js','/eligibility.js':'eligibility.js','/company':'company.html','/company.html':'company.html','/company.js':'company.js','/estimate-view':'estimate.html','/estimate.html':'estimate.html','/estimate.js':'estimate.js','/estimate-math.js':'estimate-math.js','/document-view':'document.html','/document.js':'document.js','/guide':'guide.html','/state.js':'state.js'}[path]
         return send(200,readFileSync(new URL(asset,import.meta.url)),asset.endsWith('.html')?'text/html':'text/javascript')
       }
+      if(admin&&['/','/dashboard.html','/index.html'].includes(path))return redirect('/admin')
       if(path==='/dashboard.html'&&!loggedIn)return redirect()
       if(!['/','/dashboard.html','/index.html'].includes(path))return send(404)
       const file=loggedIn?'dashboard.html':'index.html'
@@ -167,7 +195,7 @@ const server=createServer(async(req,res)=>{
       return send(result.status,JSON.stringify(result.body),'application/json')
     }
     if(path==='/logout'){
-      if(loggedIn){session='';expires=0}
+      if(current)sessions.delete(current.token)
       res.setHeader('Set-Cookie','bp=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'+secure)
       return redirect()
     }
@@ -181,25 +209,28 @@ const server=createServer(async(req,res)=>{
     if(attempts.length>=6)return redirect('/?limit')
     attempts.push(Date.now())
     const fields=new URLSearchParams(body)
-    const pw=fields.get('pw')||''
+    const pw=fields.get('pw')||'',company=fields.get('company')||''
+    let next
+    // 처음 한 번은 관리자 비밀번호를 정한다. 그 뒤 회사는 관리자 페이지에서 추가한다.
     if(path==='/setup'){
-      if(existsSync(account))return send(403)
+      if(tenants.adminExists())return send(403)
       if(!pw)return redirect('/?setup')
-      const salt=secret(), hash=derive(pw,salt).toString('hex')
-      mkdirSync(home,{recursive:true,mode:0o700})
-      writeFileSync(account,JSON.stringify({salt,hash}),{flag:'wx',mode:0o600})
+      tenants.setupAdmin(pw)
+      next={admin:true}
     }else{
-      if(!existsSync(account))return redirect()
-      const record=JSON.parse(readFileSync(account,'utf8'))
-      if(!timingSafeEqual(derive(pw,record.salt),Buffer.from(record.hash,'hex')))return redirect('/?invalid')
+      if(!tenants.adminExists())return redirect()
+      if(company==='admin'){if(!tenants.verifyAdmin(pw))return redirect('/?invalid');next={admin:true}}
+      else{if(!tenants.verifyCompany(company,pw))return redirect('/?invalid');next={company}}
     }
     attempts=[]
-    session=secret()
-    expires=Date.now()+8*3600000
-    res.setHeader('Set-Cookie','bp='+session+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800'+secure)
-    redirect()
+    if(current)sessions.delete(current.token)
+    for(const [t,v] of sessions)if(Date.now()>=v.expires)sessions.delete(t)
+    const token=secret()
+    sessions.set(token,{...next,expires:Date.now()+8*3600000})
+    res.setHeader('Set-Cookie','bp='+token+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800'+secure)
+    redirect(next.admin?'/admin':'/')
   }catch{send(500,'계정 파일 또는 페이지를 확인하세요.')}
-})
+}}
 server.on('error',err=>{console.error(err.message);process.exitCode=1})
 server.on('close',()=>collectionService.stop())
 server.listen(port,'127.0.0.1',()=>{console.log('BidPilot '+origin);collectionService.start()})

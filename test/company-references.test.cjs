@@ -16,7 +16,7 @@ test('자동 참고값 저장은 사용자가 입력한 증빙·금액을 덮어
  const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:''});return nodes.get(id)}
  let written
  await vm.runInNewContext('(async()=>{'+source.slice(begin,end)+';await loadPublicReferences()})()',{
-  Map,JSON,Number,String,URLSearchParams,company:{},form:{elements:{businessNumber:{value:'119-81-35103'}}},document:{getElementById:node},message:{textContent:''},escape:value=>String(value??''),fetch:async()=>({ok:true,status:200,json:async()=>data}),localStorage:{getItem:()=>JSON.stringify(stored),setItem:(k,v)=>{written=JSON.parse(v)}}
+  Map,JSON,Number,String,URLSearchParams,company:{},form:{elements:{businessNumber:{value:'119-81-35103'}}},document:{getElementById:node},message:{textContent:''},escape:value=>String(value??''),fetch:async()=>({ok:true,status:200,json:async()=>data}),BidState:{state:{profile:stored},save:async(key,value)=>{assert.equal(key,'profile');written=value;return true}},assert
  })
  assert.equal(written.capacityAmount,'999');assert.equal(written.registryProof,'사용자 증빙');assert.equal(written.qualifications[0].name,'직접 입력한 면허')
  assert.equal(written.publicReferences.referenceOnly,true);assert.equal(written.publicReferences.eligibleForMatching,false)

@@ -16,8 +16,9 @@ section{align-self:center;padding:54px clamp(25px,5vw,66px)}
 h1{font-size:28px;margin:0}
 section p,small{color:#60758a;margin:5px 0 28px}
 label{font-weight:bold;display:block;margin:18px 0 6px}
-input,button{font:inherit;border-radius:10px;padding:13px 15px;width:100%;border:1px solid #cad6df;color:inherit;background:white}
-input:focus{outline:3px solid #b1e8df;border-color:#098476}
+input,button,select{font:inherit;border-radius:10px;padding:13px 15px;width:100%;border:1px solid #cad6df;color:inherit;background:white}
+select{border-radius:10px;padding:13px 15px;width:100%;border:1px solid #cad6df;color:inherit;background:white}
+input:focus,select:focus{outline:3px solid #b1e8df;border-color:#098476}
 button{cursor:pointer;background:#00786d;color:white;font-weight:bold;border:0;margin:24px 0 15px}
 button:hover{background:#006459}
 div{position:relative}
@@ -31,7 +32,7 @@ small{display:block;text-align:center;margin:0}
 <main>
 <aside>
 <b><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#69e3c8"/><path d="M6 17 28 6 17 28 15 19 23 11 13 17Z" fill="#102e43"/></svg>BidPilot</b>
-<p>(주)진현이엔지</p><h2>우리 회사에 맞는<br>입찰공고를 한눈에</h2>
+<p>회사별 입찰 도우미</p><h2>우리 회사에 맞는<br>입찰공고를 한눈에</h2>
 <svg class="art" viewBox="0 0 400 215" fill="none" stroke="#75dcc9" aria-hidden="true">
 <defs><pattern id="w" width="14" height="17" patternUnits="userSpaceOnUse"><path d="M4 4v7h5V4" opacity=".45"/></pattern></defs>
 <path fill="url(#w)" d="M-5 220V144H70V90H130V220M160 220V125H223V55H302V220M325 220V108H410V220"/>
@@ -39,15 +40,17 @@ small{display:block;text-align:center;margin:0}
 <path d="M-5 185Q94 158 167 101T365 23" stroke-dasharray="5 6"/><circle cx="365" cy="23" r="6" fill="#85efce"/><circle cx="365" cy="23" r="14"/>
 </svg></aside>
 <section>
-<h1>비밀번호 입력</h1><p>입찰 현황을 열려면 비밀번호를 입력하세요.</p>
+<h1>로그인</h1><p>회사를 고르고 비밀번호를 입력하세요.</p>
 <form method="post" action="/login">
+<div id="company-field" hidden><label for="company">회사</label>
+<select id="company" name="company"></select></div>
 <label for="pw">비밀번호</label>
 <div><input id="pw" name="pw" type="password" autocomplete="current-password" required>
 <button type="button" aria-controls="pw" aria-label="비밀번호 표시 전환">보기</button></div>
 <p id="msg" role="alert"></p>
 <button type="submit" disabled>입장하기</button>
 </form>
-<small>개인 전용 · 이 PC에서만 접속 가능</small>
+<small>비밀번호로 보호 · 이 PC에서만 접속 가능</small>
 </section></main>
 <script>
 const pw=document.querySelector('#pw'),submit=document.querySelector('[type=submit]')
@@ -60,14 +63,21 @@ if(location.protocol==='file:'){
   message.innerHTML='BidPilot.cmd 실행 후 <a href="http://127.0.0.1:8787/">로그인 페이지 열기</a>'
   document.querySelectorAll('input').forEach(input=>input.disabled=true)
 }else{
-  fetch('/status').then(r=>r.json()).then(({setup,error})=>{
+  fetch('/status').then(r=>r.json()).then(({setup,companies})=>{
     if(setup){
-      document.querySelector('h1').textContent='비밀번호 설정'
-      document.querySelector('section p').textContent='처음 한 번만 비밀번호를 설정하세요.'
       submit.textContent='비밀번호 설정하고 시작하기'
       pw.autocomplete='new-password'
       pw.placeholder='비밀번호'
+      document.querySelector('section p').textContent='처음 한 번만 관리자 비밀번호를 설정하세요. 회사는 그다음 관리자 페이지에서 추가합니다.'
+      document.querySelector('h1').textContent='관리자 비밀번호 설정'
       document.querySelector('form').action='/setup'
+    }else if(Array.isArray(companies)){
+      // 회사 목록을 주는 로컬 서버만 회사 선택을 보여준다(Vercel 배포는 비밀번호 하나).
+      const select=document.querySelector('#company'),last=localStorage.getItem('bpLastCompany')
+      for(const c of [...companies,{id:'admin',name:'관리자'}])select.add(new Option(c.name,c.id,false,c.id===last))
+      document.querySelector('#company-field').hidden=false
+      select.onchange=()=>{try{localStorage.setItem('bpLastCompany',select.value)}catch{}}
+      if(!companies.length)message.textContent='등록된 회사가 없습니다. 관리자로 들어가 회사를 추가하세요.'
     }
     submit.disabled=false
   }).catch(()=>message.textContent='BidPilot.cmd로 서버를 실행하세요.')

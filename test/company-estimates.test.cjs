@@ -23,3 +23,8 @@ test('회사 과거 견적은 비공개 폴더에 저장하고 단가를 후보�
   assert.deepEqual(fs.readdirSync(path.join(dir,'company-estimates')),[])
  }finally{if(old===undefined)delete process.env.BIDPILOT_PRIVATE_DIR;else process.env.BIDPILOT_PRIVATE_DIR=old;fs.rmSync(dir,{recursive:true,force:true})}
 })
+test('회사 과거 견적 폴더는 로그인한 회사별로 나뉜다',()=>{
+ const store=require('../lib/company-estimates.cjs'),tenants=require('../lib/tenants.cjs'),path=require('node:path')
+ const a=tenants.context.run({company:'1111111111'},()=>store.root()),b=tenants.context.run({company:'2222222222'},()=>store.root())
+ assert.notEqual(a,b);assert.equal(path.basename(path.dirname(a)),'1111111111');assert.equal(path.basename(path.dirname(b)),'2222222222')
+})

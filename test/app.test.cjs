@@ -6,11 +6,13 @@ test('공고 문자열 이스케이프, 보류 사유 검증, 브라우저 저�
  const nodes=new Map(),storage=new Map()
  const node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',innerHTML:'',textContent:'',selectedIndex:0,elements:{region:{},licenses:{},verifiedAt:{},specialties:{}}});return nodes.get(id)}
  const context=vm.createContext({BidEligibility:require('../eligibility.js'),console,URL,URLSearchParams,Date,Set,Map,JSON,Number,String,Infinity,
-  document:{getElementById:node},window:{addEventListener(){}},setInterval(){},
+  document:{getElementById:node,addEventListener(){}},window:{addEventListener(){}},setInterval(){},
   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
   FormData:class{constructor(form){this.values=form.values}get(k){return this.values[k]}},
   fetch:async()=>({ok:true,json:async()=>({source:'sample',collectedAt:'2026-12-17T00:00:00+09:00',notices:[{id:'n-000',number:'n',order:'000',title:'<img src=x onerror=alert(1)>',org:'학교',type:'기계설비',price:null,url:'javascript:alert(1)',note:'확인',deadline:null,attachmentsFallback:[{name:'첨부문서',url:'javascript:alert(1)'}]}]})})})
- vm.runInContext(fs.readFileSync('app.js','utf8'),context)
+ {const f=context.fetch;context.fetch=async(url,o)=>String(url)==='/state'?{ok:false,status:404}:f(url,o)}
+ vm.runInContext(fs.readFileSync('state.js','utf8')+fs.readFileSync('app.js','utf8'),context)
+ for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve))
  await new Promise(resolve=>setImmediate(resolve))
  vm.runInContext("tab='전체';render()",context)
  vm.runInContext("data.push({id:'expired-000',title:'마감된 테스트 공고',org:'학교',type:'기계설비',deadline:'2000-01-01T00:00:00Z'});render()",context)
@@ -31,10 +33,10 @@ test('공고 문자열 이스케이프, 보류 사유 검증, 브라우저 저�
  assert.match(node('list').innerHTML,/href="#"/)
  const form={values:{status:'보류',reason:''},elements:{reason:{focus(){}}},closest:()=>({dataset:{id:'n-000'}})}
  node('list').onsubmit({preventDefault(){},target:form});assert.equal(storage.has('bpReviews'),false)
- form.values.reason='실적 조건 확인 중';node('list').onsubmit({preventDefault(){},target:form})
+ form.values.reason='실적 조건 확인 중';node('list').onsubmit({preventDefault(){},target:form});await new Promise(resolve=>setImmediate(resolve))
  assert.equal(JSON.parse(storage.get('bpReviews'))['n-000'].status,'보류')
  context.localStorage.setItem=()=>{throw Error('storage full')}
- form.values.status='제외';node('list').onsubmit({preventDefault(){},target:form})
+ form.values.status='제외';node('list').onsubmit({preventDefault(){},target:form});await new Promise(resolve=>setImmediate(resolve))
  assert.equal(JSON.parse(storage.get('bpReviews'))['n-000'].status,'보류');assert.match(node('feedback').textContent,/저장하지 못했습니다/)
  const before=node('list').innerHTML
  context.fetch=async(url,options)=>{
@@ -63,9 +65,11 @@ test('회사 후보는 목록 추천순 30건씩 표시하고 상세 펼치기�
  const profile={region:'서울특별시 강서구',qualifications:[{code:'6202'}]}
  const notices=Array.from({length:35},(_,i)=>({id:'n'+i+'-000',number:'n'+i,order:'000',title:'학교 기계설비 공사 '+i,siteRegion:'서울특별시 송파구',type:'기계설비',estimatedPrice:1000+i,deadline:'2099-01-01T00:00:00Z'}))
  const context=vm.createContext({BidEligibility:require('../eligibility.js'),console,URL,URLSearchParams,Date,Set,Map,JSON,Number,String,Infinity,
- document:{getElementById:node},window:{addEventListener(){}},setInterval(){},localStorage:{getItem:k=>k==='bpProfile'?JSON.stringify(profile):null},
+ document:{getElementById:node,addEventListener(){}},window:{addEventListener(){}},setInterval(){},localStorage:{getItem:k=>k==='bpProfile'?JSON.stringify(profile):null},
  fetch:async(url,options)=>{calls.push({url,method:options.method||'GET'});return {ok:true,status:200,json:async()=>url==='/notices'?{source:'g2b',notices,collectedAt:new Date().toISOString()}:url.startsWith('/notice-details')?{storedOnly:true,notice:{...notices[0],info:[{label:'계약 방법',value:'제한경쟁'}]}}:url.startsWith('/analysis')?{available:false}:{running:false,due:false,supported:true}}}})
- vm.runInContext(fs.readFileSync('app.js','utf8'),context)
+ {const f=context.fetch;context.fetch=async(url,o)=>String(url)==='/state'?{ok:false,status:404}:f(url,o)}
+ vm.runInContext(fs.readFileSync('state.js','utf8')+fs.readFileSync('app.js','utf8'),context)
+ for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve))
  await new Promise(resolve=>setImmediate(resolve))
  assert.match(node('count').textContent,/35건 · 상위 30건/);assert.equal((node('list').innerHTML.match(/<article /g)||[]).length,30)
  assert.match(node('list').innerHTML,/추천 이유/);assert.match(node('list').innerHTML,/추정가격 · 목록/)

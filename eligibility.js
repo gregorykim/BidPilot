@@ -57,7 +57,8 @@ function recommendationProfile(profile={},defaults){
  if(!defaults)return profile
  const number=String(profile.businessNumber||'').replaceAll('-','')
  if(number&&number!==defaults.businessNumber)return profile
- if(!number&&profile.companyName&&!String(profile.companyName).includes('진현이엔지'))return profile
+ const bare=v=>String(v||'').replace(/\(주\)|주식회사|\s/g,'')
+ if(!number&&profile.companyName&&bare(profile.companyName)!==bare(defaults.companyName))return profile
  const ownTrades=Boolean(tokens(profile.preferredTrades).length||tokens(profile.licenses).length||(profile.qualifications||[]).some(q=>q.code||q.name))
  return {...profile,region:profile.region||defaults.region,preferredTrades:ownTrades?profile.preferredTrades:defaults.preferredTrades,recommendationMaxEstimatedPrice:profile.recommendationMaxEstimatedPrice??defaults.recommendationMaxEstimatedPrice,scaleYear:defaults.scaleYear,scaleSource:defaults.scaleSource}
 }

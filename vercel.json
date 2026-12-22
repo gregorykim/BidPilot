@@ -3,7 +3,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/portal.js": {
-      "includeFiles": "{index.html,dashboard.html,app.js,eligibility.js,company.html,company.js,estimate.html,estimate.js,estimate-math.js,guide.html,data/*.json,data/knowledge/*.json,lib/*.cjs}"
+      "includeFiles": "{index.html,dashboard.html,app.js,eligibility.js,company.html,company.js,estimate.html,estimate.js,estimate-math.js,guide.html,state.js,data/*.json,data/knowledge/*.json,lib/*.cjs}"
     }
   },
   "rewrites": [
@@ -38,6 +38,10 @@
     {
       "source": "/analysis",
       "destination": "/api/portal?op=analysis"
+    },
+    {
+      "source": "/state.js",
+      "destination": "/api/portal?op=state-script"
     },
     {
       "source": "/guide",

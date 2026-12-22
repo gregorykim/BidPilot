@@ -1,6 +1,6 @@
 # 고정 주소로 열기 (Cloudflare 이름 있는 터널)
 
-`./publish.sh`는 Cloudflare 임시 터널(Quick Tunnel)을 써서 실행할 때마다 `*.trycloudflare.com` 주소가 바뀐다. 코드 반영은 `./publish.sh --reload`로 주소를 유지할 수 있지만([시작 안내](../README.md)), publish.sh 자체나 PC를 재시작하면 새 주소가 된다. 브라우저 저장 기록(회사 정보·검토 상태·관심 공고)은 주소별로 분리되므로, 주소를 계속 쓰려면 이 문서의 이름 있는 터널을 쓴다.
+`./publish.sh`는 Cloudflare 임시 터널(Quick Tunnel)을 써서 실행할 때마다 `*.trycloudflare.com` 주소가 바뀐다. 코드 반영은 `./publish.sh --reload`로 주소를 유지할 수 있지만([시작 안내](../README.md)), publish.sh 자체나 PC를 재시작하면 새 주소가 된다. 회사 정보·검토 상태는 서버에 회사별로 저장되므로 주소가 바뀌어도 남지만, 직원이 새 주소를 다시 받아 로그인해야 한다. 주소를 계속 쓰려면 이 문서의 이름 있는 터널을 쓴다.
 
 아직 저장소 스크립트는 이 방식을 자동화하지 않는다. 아래는 수동 설정 절차다.
 
@@ -63,7 +63,7 @@ BIDPILOT_PUBLIC_ORIGIN=https://bid.example.com
 node --env-file-if-exists=.env server.mjs
 ```
 
-비밀번호 계정 파일(`~/.bidpilot/account.json`)은 publish.sh 첫 실행 때 만든 것을 그대로 쓴다. 없으면 `./publish.sh`를 한 번 실행해 설정하거나 `scripts/setup-password.mjs`를 쓴다.
+관리자·회사 계정 파일(`~/.bidpilot/account.json`, `companies.json`)은 그대로 쓴다. 처음이면 로그인 화면에서 관리자 비밀번호를 정하고 `/admin`에서 회사를 추가한다.
 
 ## 6. 터널 실행
 
@@ -92,7 +92,7 @@ sudo cloudflared service install
 |---|---|---|
 | 주소 | 실행할 때마다 바뀜 (`--reload`는 유지) | 고정 |
 | 필요한 것 | `cloudflared`만 | Cloudflare 계정, 도메인 |
-| 브라우저 저장 기록 | 주소가 바뀌면 분리됨 | 유지 |
+| 로그인 상태(쿠키) | 주소가 바뀌면 다시 로그인 | 유지 |
 | 서버 자동 재시작 | publish.sh가 감시 | 직접 실행 (필요하면 systemd 등) |
 
 ## 되돌리기

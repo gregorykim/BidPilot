@@ -30,7 +30,7 @@ const s=net.createServer();s.once("error",()=>{console.error("포트가 사용 �
 account_file=$(node --input-type=module -e 'import {homedir} from "node:os";import {join} from "node:path";console.log(join(process.env.BIDPILOT_ACCOUNT_DIR||join(homedir(),".bidpilot"),"account.json"))')
 if [[ ! -f "$account_file" ]]; then
   if [[ ! -t 0 ]]; then echo '처음에는 터미널에서 실행해 비밀번호를 설정하세요.' >&2; exit 1; fi
-  read -r -s -p '미리보기 비밀번호 설정: ' preview_password
+  read -r -s -p '관리자 비밀번호 설정 (회사는 /admin에서 추가): ' preview_password
   printf '\n'
   read -r -s -p '비밀번호 확인: ' preview_confirm
   printf '\n'
