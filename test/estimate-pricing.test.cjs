@@ -54,3 +54,55 @@ test('실제 중앙대 59행은 5건만 추가 연결하며 미산정 54건·연
  const csv=math.csv(t)
  assert.ok(csv.includes('원단가 기준연월 미상'));assert.ok(csv.includes('세금 기준'));assert.ok(csv.includes('노무비의 3%'))
 })
+test('조달청 정기자재단가 대응표는 등록한 표기만 연결하고 재질·두께·외경 환산이 필요한 품목은 보류',()=>{
+ const {materialFor}=require('../lib/material-pricing.cjs'),date='2026-12-21'
+ const hit=(name,spec,unit)=>materialFor(item('x',name,spec,unit),date)
+ for(const [name,spec,unit,price] of [['일반배관용 스테인리스 강관','SUS관 (K-TYPE), D20','M',2970],['U자형볼트','절연, Φ65','개',1430],['PULL BOX','150x150x100','EA',2856],['풀박스','100 ×100 ×100','개',2864],['경질비닐전선관','HI  16 mm','M',345],['케이블','F-CV 4.0/3C','M',3618],['디퓨저','원형, Φ250, AL','EA',33360],['앵커볼트','M19×L150','EA',982]]){
+  const m=hit(name,spec,unit);assert.equal(m.unitPrice,price,spec);assert.equal(m.taxBasis,'unknown');assert.match(m.matchEvidence,/검증 대응표/);assert.match(m.yearLabel,/2026-11-20/);assert.match(m.location,/정기자재코드 \d{16}/)
+ }
+ for(const [name,spec,unit] of [['U자형볼트/너트','절연, D40','EA'],['U자형볼트','절연, Φ32','개'],['풀박스','100x100x75','EA'],['일반배관용 스테인리스 강관','SUS관 (K-TYPE), D40','M'],['일반배관용 스테인리스 강관','SUS관 (K-TYPE), D20','EA'],['동배관(L-TYPE)','Ø 15.88mm','M'],['EPDM 고무발포 관보온','Ø 15.88mm','M'],['맹후렌지 (10KG)','D 65','EA'],['디퓨저','원형, Φ250','EA'],['케이블','F-CV 4.0/4C','M']])assert.equal(hit(name,spec,unit),null,name+' '+spec)
+ assert.equal(materialFor(item('x','U자형볼트','절연, Φ65','개'),'2026-11-19'),null);assert.equal(materialFor(item('x','U자형볼트','절연, Φ65','개'),'2027-01-01'),null)
+})
+test('정기자재단가 규격 문구가 1건만 일치하면 연결하고 단위·기간·다른 규격은 보류',()=>{
+ const {materialFor}=require('../lib/material-pricing.cjs'),date='2026-12-21',hit=(name,spec,unit,d=date)=>materialFor(item('x',name,spec,unit),d)
+ const fitting=hit('용접식강관이음쇠','용접식강관이음쇠, ∮65mm, 흑엘보, 용접, S#40','개')
+ assert.equal(fitting.unitPrice,4420);assert.equal(fitting.taxBasis,'unknown');assert.match(fitting.location,/정기자재코드 \d+/);assert.match(fitting.matchEvidence,/1건만 일치/)
+ assert.equal(hit('용접식강관이음쇠','용접식강관이음쇠, ∮65mm, 흑엘보, 용접','개').unitPrice,3400)
+ assert.equal(hit('육각볼트','M16*100','개').unitPrice,442)
+ for(const [name,spec,unit,d] of [['용접식강관이음쇠','용접식강관이음쇠, ∮65mm, 흑엘보, 용접, S#40','M'],['용접식강관이음쇠','용접식강관이음쇠, ∮65mm, 흑엘보, 용접, S#40','개','2027-01-01'],['용접식강관이음쇠','용접식강관이음쇠, ∮66mm, 흑엘보, 용접, S#40','개'],['흑강관옥내배관(#40)','D65','M'],['동배관(L-TYPE)','Ø 15.88mm','M']])assert.equal(hit(name,spec,unit,d),null,spec)
+})
+test('정기자재단가 후보는 숫자·품명이 겹치는 목록만 주고 단가는 직원 선택 전까지 적용하지 않음',()=>{
+ const {officialCandidates}=require('../lib/material-pricing.cjs'),date='2026-12-21'
+ const insulation=officialCandidates(item('x','관보온(아티론.슈퍼매직)','25TxD15','M'),date)
+ assert.equal(insulation[0].spec,'관보온재, 아티론, 난연, Φ15×25mm');assert.ok(insulation.every(c=>/관보온재/.test(c.spec)&&c.unit==='m'))
+ assert.ok(officialCandidates(item('x','패킹','패킹, 플랜지용, ∮25mm','개'),date).every(c=>!c.spec.startsWith('플랜지')))
+ assert.deepEqual(officialCandidates(item('x','강관배관해체','D25','M'),date),[])
+ assert.deepEqual(officialCandidates(item('x','관보온(아티론.슈퍼매직)','25TxD15','M'),'2027-01-01'),[])
+ const r=pricing.attach({items:[item('a','관보온(아티론.슈퍼매직)','25TxD15','M',10),item('b','인건비','보온공','인',1)]},{basisDate:date})
+ assert.equal(r.items[0].pricing.unitPrice,null);assert.ok(r.items[0].pricing.materialCandidates.length);assert.deepEqual(r.items[1].pricing.materialCandidates,[]);assert.equal(r.pricing.materialCandidates,1)
+ const c=r.items[0].pricing.materialCandidates[0],t=math.calculate(r.items,{a:{unitPrice:String(c.price),officialCode:c.code,taxBasis:c.taxBasis,priceSource:'직원 선택'}})
+ assert.equal(t.rows[0].amount,17200);assert.equal(t.taxUnknown,1);assert.equal(t.rows[0].officialCode,c.code);assert.ok(math.csv(t).includes('unknown'))
+ assert.equal(math.calculate(r.items,{a:{unitPrice:'1000'}}).taxUnknown,0)
+})
+test('정기자재단가 후보는 내역에 적힌 재질과 같은 재질 표기가 있는 행만 제시',()=>{
+ const {officialCandidates}=require('../lib/material-pricing.cjs'),date='2026-12-21',specs=(name,spec,unit)=>officialCandidates(item('x',name,spec,unit),date).map(c=>c.spec)
+ assert.ok(specs('가스용백관','D 50','M').every(s=>!/폴리에틸렌/.test(s)))
+ assert.ok(specs('AL천정텍스(불연천장재)','600*600','M2').every(s=>!/석고|SMC/.test(s)))
+ const black=specs('흑강관옥내배관(#40)','D65','M');assert.ok(black.length);assert.ok(black.every(s=>s.includes('흑관')))
+ assert.ok(specs('육각볼트','육각볼트, 스테인리스, M20*130mm','개').every(s=>s.includes('스테인리스')))
+ const valve=specs('가스용 황동볼밸브','D 20','EA');assert.ok(valve.length);assert.ok(valve.every(s=>s.includes('황동')))
+ assert.ok(specs('전선관','16C','M').length>=2)
+})
+test('견적 초안 xlsx는 엑셀로 열리고 금액 수식·미산정 빈칸·수식 문자 텍스트를 유지',()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{execFileSync}=require('node:child_process'),math=require('../estimate-math.js'),{python}=require('../lib/document-parser.cjs')
+ const item=(id,name,quantity,unitPrice)=>({id,name,spec:'=HYPERLINK("x")',unit:'EA',quantity,unitPrice,source:{fileName:'내역.xlsx',sheet:'내역',cells:{},location:'내역!D'+id,quote:'q'},comparison:{status:'미확인',references:[]},notes:[],pricing:{}})
+ const t=math.calculate([item('1','배관',2,1500.5),item('2','밸브',3,null)],{})
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'bid-xlsx-')),file=path.join(dir,'a.xlsx')
+ try{
+  fs.writeFileSync(file,math.xlsx(t))
+  const out=JSON.parse(execFileSync(python(),['-c',"import openpyxl,sys,json;w=openpyxl.load_workbook(sys.argv[1]);s=w.active;print(json.dumps([s.title,s.max_row,s['A1'].value,s['G2'].value,s['G3'].value,s['B2'].value,s['G4'].value,s['A4'].value,s.freeze_panes]))",file],{encoding:'utf8'}))
+  const values=JSON.parse(execFileSync(python(),['-c',"import openpyxl,sys,json;s=openpyxl.load_workbook(sys.argv[1],data_only=True).active;print(json.dumps([s['G2'].value,s['G4'].value]))",file],{encoding:'utf8'}))
+  assert.deepEqual(out,['견적초안',4,'품명','=E2*F2',null,'=HYPERLINK("x")','=SUM(G2:G3)','단가 입력 항목 소계','A2'])
+  assert.deepEqual(values,[3001,3001])
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+})
